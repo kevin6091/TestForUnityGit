@@ -47,7 +47,7 @@ public class PlayerController : CreatureController
 
         Stat.MoveSpeed = 10.0f;
 
-        for (int i = 0; i < 7; i++)
+        for (int i = 0; i < 2; i++)
         {
             EmployeeController employee = (Managers.Resource.Instantiate("Employee/Employee")).GetComponent<EmployeeController>();
             Managers.Employee.AddEmployee(employee);

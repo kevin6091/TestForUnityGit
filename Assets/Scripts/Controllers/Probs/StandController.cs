@@ -39,9 +39,12 @@ public class StandController : ProbController
             Stacker.Push(Managers.Item.CreateItem(Define.ItemType.Pizza).gameObject);
         }
 
-        Stacker.emptyEvent += OnStackerEmpty;
-        Stacker.pushEvent += OnStackerPush;
-        Work.Stacker = Stacker;
+        //Work.ConditionCheck = IsEmptyEmployee;
+    }
+
+    bool IsEmptyEmployee()
+    {
+        return Holder.IsEmpty;
     }
 
     private void OnWaitingLineTopReached()

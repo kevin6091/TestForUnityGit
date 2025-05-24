@@ -38,16 +38,5 @@ public abstract class ProbController : MonoBehaviour
 
         Obstacle.carving = true;
         Work = transform.GetComponentInChildren<Work>();
-        
-    }
-
-    protected void OnStackerEmpty()
-    {
-        Work.OnStackerEmpty();
-    }
-
-    protected void OnStackerPush()
-    {
-        Work.OnStackerPush();
     }
 }

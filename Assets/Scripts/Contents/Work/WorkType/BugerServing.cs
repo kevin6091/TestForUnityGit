@@ -8,18 +8,4 @@ public class BugerServing : Work
     {
         
     }
-    protected override void OnTriggerEnter(Collider other)
-    {
-        CheckPlayer();
-    }
-
-    protected override void OnTriggerStay(Collider other)
-    {
-
-    }
-
-    protected override void OnTriggerExit(Collider other)
-    {
-
-    }
 }

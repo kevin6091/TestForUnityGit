@@ -6,7 +6,7 @@ using UnityEngine;
 public class GeneratorController : ProbController
 {
     public Stacker Stacker { get; private set; } = null;
-    public float GenerateSpeed { get; set; } =  5f;
+    public float GenerateSpeed { get; set; } =  1.0f;
     public int MaxCount { get; set; } = 6;
 
     private Coroutine _Coroutine = null;
@@ -18,7 +18,17 @@ public class GeneratorController : ProbController
         StateMachine.RegisterState<StateIdleGenerator>(Define.State.Idle, this);
         StateMachine.RegisterState<StateWaitGenerator>(Define.State.Wait, this);
         State = Define.State.Idle;
+
+        //Test
+        Work.Stacker = Stacker;
+        Work.ConditionCheck = IsStackerEmpty;
     }
+
+    public bool IsStackerEmpty()
+    {
+        return !Stacker.IsEmpty;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if(other.gameObject.tag == "Player")

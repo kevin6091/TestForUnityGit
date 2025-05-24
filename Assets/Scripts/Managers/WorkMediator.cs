@@ -18,7 +18,7 @@ public class WorkMediator : BaseManager
 
             // 알바를 Work로 이동시키는 코루틴 실행
             work.MoveToWorkCoroutine = work.StartCoroutine(work.Co_MoveToWorkRoutine(employee, eacaperoutine));
-            work.StartCoroutine(work.Co_CheckIsWorking(eacaperoutine));
+            //work.StartCoroutine(work.Co_CheckIsWorking(eacaperoutine, employee));
         }
     }
 }
