@@ -13,7 +13,7 @@ public class PlayerController : CreatureController
     private IKController _IKController = null;
     public Stacker _stacker { get; private set; } = null;
 
-    public int MaxCount { get; set; } = 6;  // 추후에 수정 요망
+    public int _maxCount { get; set; } = 6;  // 추후에 수정 요망
 
     public override void Init()
     {
