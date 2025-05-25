@@ -12,31 +12,45 @@ public class Buger : Work
 
     void Update()
     {
-        // Todo : Test 
-        if(Worker == Define.Worker.None && (((GameScene)Managers.Scene.CurrentScene).GamePlayer.transform.position - transform.position).magnitude < 2.0f)
-        {
-            ArrivedWork(Define.Worker.Player);
-            StartCoroutine(Co_WorkRoutine(null));
-            Managers.Resource.Instantiate("Test/WorkDoneParticleRed", transform);
-        }
+
     }
 
-    public override IEnumerator Co_WorkRoutine(IEnumerator employeeWorkDoneRoutine)
+    public override IEnumerator Co_WorkRoutine(IEnumerator employeeWorkDoneRoutine, EmployeeController employee)
     {
-        if (Worker == Define.Worker.Employee)
+        #region Buger Generator 
+        // BugerGenerator Stacker -> Employee Stacker
+
+        while (ConditionCheck() == true && employee.Stat.MaxStackSize > employee.Stacker.Count)
         {
-            if(employeeWorkDoneRoutine != null)
-                StartCoroutine(employeeWorkDoneRoutine);
-            Managers.Resource.Instantiate("Test/WorkDoneParticle", transform);
+            if (Stacker.IsEmpty == false)
+                employee.Stacker.Push(Stacker.Pop());
+
+            yield return new WaitForSeconds(0.1f);
         }
+        #endregion
 
-        yield return new WaitForSeconds(0.5f);
+        AddWork();
 
-        if(Worker == Define.Worker.Employee)
-            Managers.Work.AddWork(this);
-        
-        Worker = Define.Worker.None;
-        IsWorking = false;
+        // Todo : Work ³ª´©ÀÚ..
+        #region BugerStacker
+        // Employee Stacker -> Stand Stacker
+        StandController standController = Managers.Prob.GetNearestProb(Define.ProbType.Stand, employee.transform.position) as StandController;
+        employee.Target.TargetObj = standController.Holder.gameObject;
+        employee.Target.Range = 0.5f;
+        employee.State = Define.State.Move;
+
+        while (employee.Stacker.IsEmpty == false)
+        {
+            if (employee.State == Define.State.Idle)
+                standController.Stacker.Push(employee.Stacker.Pop());
+            yield return new WaitForSeconds(0.1f);
+        }
+        #endregion
+
+        if (employeeWorkDoneRoutine != null)
+            StartCoroutine(employeeWorkDoneRoutine);
+        Managers.Resource.Instantiate("Test/WorkDoneParticle", transform);
+
 
         yield break;
     }

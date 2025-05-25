@@ -5,20 +5,30 @@ using UnityEngine;
 
 public class GeneratorController : ProbController
 {
-    public Stacker _stacker { get; private set; } = null;
-    public float _generateSpeed { get; set; } =  5f;
-    public int _maxCount { get; set; } = 6;
+    public Stacker Stacker { get; private set; } = null;
+    public float GenerateSpeed { get; set; } =  1.0f;
+    public int MaxCount { get; set; } = 6;
 
     private Coroutine _coroutine = null;
     public override void Init()
     {
         base.Init();
 
-        _stacker = GetComponentInChildren<Stacker>();
+        Stacker = GetComponentInChildren<Stacker>();
         StateMachine.RegisterState<StateIdleGenerator>(Define.State.Idle, this);
         StateMachine.RegisterState<StateWaitGenerator>(Define.State.Wait, this);
         State = Define.State.Idle;
+
+        //Test
+        Work.Stacker = Stacker;
+        Work.ConditionCheck = IsStackerEmpty;
     }
+
+    public bool IsStackerEmpty()
+    {
+        return !Stacker.IsEmpty;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if(other.gameObject.tag == "Player")
@@ -41,21 +51,21 @@ public class GeneratorController : ProbController
         while (true) {
             yield return null;
 
-            if (_stacker.IsEmpty)    // Stacker is empty
+            if (Stacker.IsEmpty)    // Stacker is empty
             {
                 continue;
             }
 
-            if (!p._stacker.IsEmpty && (_stacker.ItemType != p._stacker.ItemType || p._maxCount <= p._stacker.Count)) 
+            if (!p.Stacker.IsEmpty && (Stacker.ItemType != p.Stacker.ItemType || p.MaxCount <= p.Stacker.Count)) 
                 // Cannot push Item to Player
             {
                 continue;
             }
 
-            GameObject gameObject = _stacker.Pop();
+            GameObject gameObject = Stacker.Pop();
             if (gameObject != null)
             {
-                p._stacker.Push(gameObject);
+                p.Stacker.Push(gameObject);
                 yield return new WaitForSeconds(0.1f);
             }
 

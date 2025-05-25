@@ -11,16 +11,16 @@ using UnityEngine.AI;
 public class PlayerController : CreatureController
 {
     private IKController _IKController = null;
-    public Stacker _stacker { get; private set; } = null;
+    public Stacker Stacker { get; private set; } = null;
 
-    public int _maxCount { get; set; } = 6;  // 추후에 수정 요망
+    public int MaxCount { get; set; } = 6;  // 추후에 수정 요망
 
     public override void Init()
     {
         base.Init(); 
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
-        _stacker = GetComponentInChildren<Stacker>();
+        Stacker = GetComponentInChildren<Stacker>();
 
         StateMachine.RegisterState<StateIdlePlayer>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMovePlayer>(Define.State.Move, this);
@@ -47,7 +47,7 @@ public class PlayerController : CreatureController
 
         Stat.MoveSpeed = 10.0f;
 
-        for (int i = 0; i < 7; i++)
+        for (int i = 0; i < 2; i++)
         {
             EmployeeController employee = (Managers.Resource.Instantiate("Employee/Employee")).GetComponent<EmployeeController>();
             Managers.Employee.AddEmployee(employee);
@@ -81,12 +81,12 @@ public class PlayerController : CreatureController
 
     public void LeanStacker(Quaternion targetRotation, float time, float waitTime = 0f)
     {
-        StartCoroutine(_stacker.Co_Lean(targetRotation, time, waitTime));
+        StartCoroutine(Stacker.Co_Lean(targetRotation, time, waitTime));
     }
 
     public void UpdateArm()
     {
-        if (0 == _stacker.Count)
+        if (0 == Stacker.Count)
         {
             float curWeight = _IKController.Weight;
             curWeight = Mathf.Max(curWeight - Time.deltaTime * 5f, 0f);

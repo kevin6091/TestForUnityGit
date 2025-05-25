@@ -8,9 +8,4 @@ public class BugerServing : Work
     {
         
     }
-
-    void Update()
-    {
-        
-    }
 }

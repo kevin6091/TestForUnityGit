@@ -8,9 +8,4 @@ public class Counter : Work
     {
         
     }
-
-    void Update()
-    {
-        
-    }
 }

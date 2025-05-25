@@ -8,9 +8,4 @@ public class Trash : Work
     {
         
     }
-
-    void Update()
-    {
-        
-    }
 }
