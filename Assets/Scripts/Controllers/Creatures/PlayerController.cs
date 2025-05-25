@@ -13,9 +13,19 @@ public class PlayerController : CreatureController
     private IKController _IKController = null;
     private Stacker _stacker = null;
 
+    int money = 0;
+    int preMoney = 0;
+
+    bool ConditionCheck()
+    {
+        return money != preMoney;
+    }
+
     public override void Init()
     {
-        base.Init(); 
+        base.Init();
+
+        Managers.Event.AutoTriggerDict[Define.Events.MoneyGain].Trigger = ConditionCheck;
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
         _stacker = GetComponentInChildren<Stacker>();
@@ -65,12 +75,15 @@ public class PlayerController : CreatureController
 
     private void Update()
     {
+        preMoney = money;
         if(Input.GetKeyDown(KeyCode.Space))
         {
+            money += 1;
+        }
 
-            Debug.Log("StartCoroutine2");
-            StartCoroutine("Co_Test"); 
-            Debug.Log("StartCoroutine After");
+        if (Input.GetKey(KeyCode.G))
+        {
+            money += 1;
         }
     }
 
