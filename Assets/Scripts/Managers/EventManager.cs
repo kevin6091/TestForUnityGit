@@ -1,4 +1,3 @@
-using Define;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,16 +5,44 @@ using UnityEngine;
 
 public class AutoEvent
 {
-    public EventState EventState { get; set; } = EventState.Exit;
+    public Define.EventState EventState { get; set; } = Define.EventState.Exit;
 
-    public Action<EventState> Action = null;
+    public Action<Define.EventState> Action = null;
     public Func<bool> Trigger { get; set; } = null;
 }
 
 public class EventManager : BaseManager
 {
-    public Dictionary<Define.Events, AutoEvent> AutoTriggerDict = new Dictionary<Define.Events, AutoEvent>();
-    public Dictionary<Define.Events, Action> ManualTriggerDict = new Dictionary<Define.Events, Action>();
+    private Dictionary<Define.Events, AutoEvent> _autoTriggerDict = new Dictionary<Define.Events, AutoEvent>();
+    private Dictionary<Define.Events, Action> _manualTriggerDict = new Dictionary<Define.Events, Action>();
+
+    public void SubscribeManual(Define.Events eventType, Action listner)
+    {
+        _manualTriggerDict[eventType] -= listner;
+        _manualTriggerDict[eventType] += listner;
+    }
+
+    public void UnsubscribeManual(Define.Events eventType, Action listner)
+    {
+        _manualTriggerDict[eventType] -= listner;
+    }
+
+
+    public void SubscribeAuto(Define.Events eventType, Action<Define.EventState> listner)
+    {
+        _autoTriggerDict[eventType].Action -= listner;
+        _autoTriggerDict[eventType].Action += listner;
+    }
+
+    public void UnsubscribeAuto(Define.Events eventType, Action<Define.EventState> listner)
+    {
+        _autoTriggerDict[eventType].Action -= listner;
+    }
+
+    public void SetTriggerAuto(Define.Events eventType, Func<bool> trigger)
+    {
+        _autoTriggerDict[eventType].Trigger = trigger;
+    }
 
     public override void Init()
     {
@@ -23,8 +50,8 @@ public class EventManager : BaseManager
 
         for(int i = 0; i< (int)Define.Events.END; ++i)
         {
-            AutoTriggerDict.Add((Define.Events)i, new AutoEvent());
-            ManualTriggerDict.Add((Define.Events)i, null);
+            _autoTriggerDict.Add((Define.Events)i, new AutoEvent());
+            _manualTriggerDict.Add((Define.Events)i, null);
         }
 
         object obj = new AutoEvent();
@@ -35,7 +62,7 @@ public class EventManager : BaseManager
 
     public override void OnUpdate()
     {
-        foreach (AutoEvent autoEvent in AutoTriggerDict.Values)
+        foreach (AutoEvent autoEvent in _autoTriggerDict.Values)
         {
             if(autoEvent.Trigger == null)
             {
@@ -44,26 +71,26 @@ public class EventManager : BaseManager
 
             if(autoEvent.Trigger())
             {
-                if(autoEvent.EventState == EventState.Exit)
+                if(autoEvent.EventState == Define.EventState.Exit)
                 {
-                    autoEvent.Action?.Invoke(EventState.Enter);
-                    autoEvent.EventState = EventState.Enter;
+                    autoEvent.Action?.Invoke(Define.EventState.Enter);
+                    autoEvent.EventState = Define.EventState.Enter;
                 }
 
                 else
                 {
-                    autoEvent.Action?.Invoke(EventState.Stay);
-                    autoEvent.EventState = EventState.Stay;
+                    autoEvent.Action?.Invoke(Define.EventState.Stay);
+                    autoEvent.EventState = Define.EventState.Stay;
                 }
             }
 
             else
             {
-                if (autoEvent.EventState == EventState.Enter ||
-                    autoEvent.EventState == EventState.Stay)
+                if (autoEvent.EventState == Define.EventState.Enter ||
+                    autoEvent.EventState == Define.EventState.Stay)
                 {
-                    autoEvent.Action?.Invoke(EventState.Exit);
-                    autoEvent.EventState = EventState.Exit;
+                    autoEvent.Action?.Invoke(Define.EventState.Exit);
+                    autoEvent.EventState = Define.EventState.Exit;
                 }
             }
         }
@@ -75,12 +102,12 @@ public class EventManager : BaseManager
 
         for(int i = 0; i < (int)Define.Events.END; ++i)
         {
-            AutoEvent autoEvent = AutoTriggerDict[(Define.Events)i];
+            AutoEvent autoEvent = _autoTriggerDict[(Define.Events)i];
             autoEvent.Action = null;
             autoEvent.Trigger = null;
             autoEvent.EventState = EventState.Exit;
 
-            ManualTriggerDict[(Define.Events)i] = null;
+            _manualTriggerDict[(Define.Events)i] = null;
         }
     }
 }

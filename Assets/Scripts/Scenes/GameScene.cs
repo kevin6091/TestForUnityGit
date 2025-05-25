@@ -24,7 +24,7 @@ public class GameScene : BaseScene
         GamePlayer = GameObject.Find("Player").GetComponent<PlayerController>();
 
 
-        Managers.Event.AutoTriggerDict[Define.Events.MoneyGain].Action += OnGainMoney;
+        Managers.Event._autoTriggerDict[Define.Events.MoneyGain].Action += OnGainMoney;
     }
 
     void OnGainMoney(Define.EventState state)

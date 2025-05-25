@@ -25,7 +25,7 @@ public class PlayerController : CreatureController
     {
         base.Init();
 
-        Managers.Event.AutoTriggerDict[Define.Events.MoneyGain].Trigger = ConditionCheck;
+        Managers.Event._autoTriggerDict[Define.Events.MoneyGain].Trigger = ConditionCheck;
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
         _stacker = GetComponentInChildren<Stacker>();
