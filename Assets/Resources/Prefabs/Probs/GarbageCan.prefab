@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3348722174010032623}
   - component: {fileID: 218546635988100936}
   m_Layer: 0
-  m_Name: Garbage Can
+  m_Name: GarbageCan
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

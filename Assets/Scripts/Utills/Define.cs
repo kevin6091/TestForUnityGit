@@ -28,6 +28,8 @@ namespace Define
     {
         Stand,
         Table,
+        Generator,
+        GarbageCan,
         END,
     }
 
