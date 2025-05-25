@@ -40,18 +40,31 @@ public class GameScene : BaseScene
 
         table1.transform.position = new Vector3(9f, 0f, 0f); 
         table2.transform.position = new Vector3(3f, 0f, 0f); 
-        table3.transform.position = new Vector3(6f, 0f, 0f); 
+        table3.transform.position = new Vector3(6f, 0f, 0f);
+
+        GameObject generator = Managers.Prob.CreateProb(Define.ProbType.Generator);
+
+        generator.transform.position = new Vector3(0, 0, -2);
+
+        GameObject can = Managers.Prob.CreateProb(Define.ProbType.GarbageCan);
+
+        can.transform.position = new Vector3(0, 0, 3);
 
         GameObject standGameObject = Managers.Prob.CreateProb(Define.ProbType.Stand);
         standGameObject.transform.position = new Vector3(6f, 0f, -6f);
 
-        //for(int i = 0; i < 10; ++i)
-        //{
-        //    GameObject go = Managers.Resource.Instantiate("Customer");
-        //    Vector3 pos = new Vector3(Random.Range(-20f, 20f), 0f, Random.Range(-20f, 20f));
-        //    go.transform.position = pos;
-        //    customerObjects.Add(go);
-        //}
+        for (int i = 0; i < 10; ++i)
+        {
+            GameObject go = Managers.Resource.Instantiate("Customer");
+            Vector3 pos = new Vector3(Random.Range(-20f, 20f), 0f, Random.Range(-20f, 20f));
+            go.transform.position = pos;
+            customerObjects.Add(go);
+        }
+
+        for(int i = 0; i < 2; ++i)
+        {
+            Managers.Employee.GenerateEmployee();
+        }
     }
 
     public IEnumerator Co_Test()
