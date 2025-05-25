@@ -44,6 +44,11 @@ public class EventManager : BaseManager
         _autoTriggerDict[eventType].Trigger = trigger;
     }
 
+    public void TriggerEvent(Define.Events eventType)
+    {
+        _manualTriggerDict[eventType]?.Invoke();
+    }
+
     public override void Init()
     {
         base.Init();
