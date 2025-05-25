@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5724a024cb359c942a2b30c71ee6f70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TargetTransform: {fileID: 6385153422354527178}
+  _targetTransform: {fileID: 6385153422354527178}
 --- !u!65 &218546635988100936
 BoxCollider:
   m_ObjectHideFlags: 0
