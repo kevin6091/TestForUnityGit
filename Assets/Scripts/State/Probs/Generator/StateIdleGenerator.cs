@@ -31,13 +31,13 @@ public class StateIdleGenerator : StateGenerator
     {
         while(true)
         {
-            yield return new WaitForSeconds(Context.GenerateSpeed);
+            yield return new WaitForSeconds(Context._generateSpeed);
             
             GameObject gameObject = Managers.Item.CreateItem(Define.ItemType.Pizza).gameObject;
             gameObject.transform.position = Context.transform.position;
-            Context.Stacker.Push(gameObject);
+            Context._stacker.Push(gameObject);
 
-            if (Context.Stacker.Count >= Context.MaxCount)
+            if (Context._stacker.Count >= Context._maxCount)
             {
                 Context.State = Define.State.Wait;
             }
