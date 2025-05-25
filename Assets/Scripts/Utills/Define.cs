@@ -16,6 +16,14 @@ namespace Define
         END,
     }
 
+    public enum EventState
+    {
+        Enter,
+        Stay,
+        Exit,
+    }
+
+    #region TYPE
     public enum ItemType
     {
         Pizza,
@@ -40,6 +48,7 @@ namespace Define
         Customer,
         END,
     }
+    #endregion
 
     public enum Sequence
     {
@@ -114,6 +123,12 @@ namespace Define
         Player,
         Employee,
         None,
+    }
+
+    public enum Events
+    {
+        MoneyGain,
+        END,
     }
 }
 

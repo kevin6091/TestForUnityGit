@@ -17,7 +17,7 @@ public class PlayerController : CreatureController
 
     public override void Init()
     {
-        base.Init(); 
+        base.Init();
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
         Stacker = GetComponentInChildren<Stacker>();
