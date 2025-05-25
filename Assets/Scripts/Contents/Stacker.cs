@@ -8,6 +8,7 @@ using UnityEngine;
 public class Stacker : MonoBehaviour
 {
     private Stack<GameObject> _stack = new Stack<GameObject>();
+    public int MaxSize { get; set; } = 999;
 
     /* Local Space Offsets */
     [SerializeField]
@@ -32,10 +33,8 @@ public class Stacker : MonoBehaviour
             switch(_state)
             {
                 case StackerState.IDLE:
-
                     break;
                 case StackerState.Lean:
-
                     break;
             }
         }
@@ -43,6 +42,12 @@ public class Stacker : MonoBehaviour
 
     public int Count { get { return _stack.Count; } }
     public bool IsEmpty { get { return Count == 0; } }
+
+    //  time == 물건을 하나씩 빼서 전달하는 시간
+    public void TransferOtherStacker(Stacker other, float time)
+    {
+        StartCoroutine(Co_TransferOtherStacker(other, time));
+    }
 
     public enum StackerState
     {
@@ -55,9 +60,13 @@ public class Stacker : MonoBehaviour
         for (int i = 0; i < transform.childCount; ++i)
         {
             if (transform.GetChild(i).name == "LeftHandSocket")
+            {
                 LeftHandSocket = transform.GetChild(i);
+            }
             else if (transform.GetChild(i).name == "RightHandSocket")
+            {
                 RightHandSocket = transform.GetChild(i);
+            }
         }
     }
 
@@ -155,7 +164,9 @@ public class Stacker : MonoBehaviour
             }
 
             if (ratio >= 1f - Mathf.Epsilon)
+            {
                 yield break;
+            }
 
             yield return null;
         }
@@ -178,10 +189,24 @@ public class Stacker : MonoBehaviour
             gameObject.transform.localPosition = Vector3.Lerp(startLocalPos, _offsetFromParent, ratio) + curAdditonalForce;
 
             if (ratio >= 1f - Mathf.Epsilon)
+            {
                 yield break;
+            }
 
             yield return null;
         }
+    }
+
+    private IEnumerator Co_TransferOtherStacker(Stacker other, float time)
+    {
+        while(!IsEmpty &&
+            other.MaxSize > other.Count)
+        {
+            other.Push(Pop());
+            yield return new WaitForSeconds(time);
+        }
+
+        yield break;
     }
 
     //  Todo : Player의 경우에만 충돌로인한 오브젝트와의 협업이 이루어져야함

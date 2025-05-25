@@ -65,6 +65,10 @@ public class PlayerController : CreatureController
         transform.rotation = Quaternion.LookRotation(dir);
     }
 
+
+
+
+
     public void OnKeyboard()
     {
         State curState = StateMachine.CurState;
