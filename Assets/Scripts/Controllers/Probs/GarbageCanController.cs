@@ -4,24 +4,93 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Unity.Collections;
 using UnityEngine;
 
 class GarbageCanController : ProbController
 {
-    public Stacker Stacker { get; private set; } = null;
+    private Coroutine _currentCoroutine = null;
+    [SerializeField]
+    private Transform _targetTransform = null;
+
+    private const float _lerpTime = 0.2f;
     public override void Init()
     {
         base.Init();
 
-        Stacker = GetComponentInChildren<Stacker>();
+        if(_targetTransform == null)
+        {
+            Debug.Log("TargetTransform is Null!");
+        }
 
-        StateMachine.RegisterState<StateIdleGenerator>(Define.State.Idle, this);
-        State = Define.State.Idle;
     }
     protected override void Update()
     {
-        StateMachine.Execute();
     }
 
+    public void OnTriggerEnter(Collider other) 
+        // 현 코드는 플레이어에 대해서만 동작
+        // Employee에 대해서도 동작하도록 수정할 필요 또는 Employee가 동작하도록 코드 추가할 필요 있음
+    {
+        if (other.gameObject.tag == "Player")
+        {
+            Stacker stacker = other.gameObject.GetComponentInChildren<Stacker>();
+            if (stacker == null)
+                return;
+
+            _currentCoroutine = StartCoroutine(Co_DeleteItem(stacker));
+        }
+    }
+
+    public void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.tag == "Player")
+        {
+            StopCoroutine(_currentCoroutine);
+            _currentCoroutine = null;
+        }
+    }
+
+    public IEnumerator Co_DeleteItem(Stacker stacker)
+    {
+        while(!stacker.IsEmpty)
+        {
+            GameObject gameObject = stacker.Pop();
+            CoroutineHelper.MyStartCoroutine(gameObject, Co_MoveToPoint(gameObject, _targetTransform, _lerpTime), false);
+            Managers.Item.DestoyItem(gameObject, _lerpTime);
+            
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        yield return null;
+    }
+
+    public IEnumerator Co_MoveToPoint(GameObject gameObject, Transform targetTransform, float lerpTime) 
+        // 이후 범용 함수가 있다면 그것으로 교체
+    {
+        float accTime = 0f;
+        float maxTime = lerpTime;
+
+        Vector3 startPos = gameObject.transform.position;
+        Vector3 targetPos = targetTransform.position;
+
+        Vector3 additionalForce = new Vector3(0f, 2f, 0);
+
+        while (true)
+        {
+            accTime += Time.deltaTime;
+            float ratio = Mathf.Min(accTime / maxTime, 1f);
+            Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
+
+            gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio) + curAdditonalForce;
+
+            if (ratio >= 1f - Mathf.Epsilon)
+                break;
+
+            yield return null;
+        }
+        
+        yield break;
+    }
 }
 
