@@ -67,7 +67,6 @@ public class PlayerController : CreatureController
     {
         if(Input.GetKeyDown(KeyCode.Space))
         {
-
             Debug.Log("StartCoroutine2");
             StartCoroutine("Co_Test"); 
             Debug.Log("StartCoroutine After");

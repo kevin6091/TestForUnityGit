@@ -113,11 +113,7 @@ public class CustomerController : CreatureController
 
         Target.Range = 0f;
 
-        while(!Stacker.IsEmpty)
-        {
-            table.Stacker.Push(Stacker.Pop());
-        }
-
+        Stacker.TransferOtherStacker(table.Stacker, 0f);
 
         State = Define.State.Eat;
         float accTime = 0f;

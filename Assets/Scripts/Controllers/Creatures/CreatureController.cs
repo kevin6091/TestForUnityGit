@@ -22,7 +22,6 @@ public abstract class CreatureController : MonoBehaviour
 
     protected StateMachine _stateMachine = null;
     public StateMachine StateMachine { get { return _stateMachine; } private set { _stateMachine = value; } }
-
     public Define.State NextState { get; set; } = Define.State.END;
 
     public Define.State State
