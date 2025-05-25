@@ -95,7 +95,7 @@ GameObject:
   - component: {fileID: 1793214897289046212}
   - component: {fileID: 9090803791071736871}
   m_Layer: 0
-  m_Name: Generator
+  m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
