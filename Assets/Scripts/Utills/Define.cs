@@ -124,6 +124,7 @@ namespace Define
     public enum Events
     {
         MoneyGain,
+        GemGain,
         END,
     }
 }

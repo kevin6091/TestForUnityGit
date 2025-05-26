@@ -22,6 +22,8 @@ public class GameScene : BaseScene
         StartCoroutine(Co_TestMoveToStand());
 
         GamePlayer = GameObject.Find("Player").GetComponent<PlayerController>();
+
+        Managers.PlayData.SetAutoSave(true, 30f);
     }
 
     public override void Clear()
