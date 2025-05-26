@@ -15,6 +15,7 @@ public class EventManager : BaseManager
 {
     private Dictionary<Define.Events, AutoEvent> _autoTriggerDict = new Dictionary<Define.Events, AutoEvent>();
     private Dictionary<Define.Events, Action> _manualTriggerDict = new Dictionary<Define.Events, Action>();
+    private Dictionary<Define.Events, Delegate> _paramTriggerDict = new Dictionary<Define.Events, Delegate>();
 
     public void SubscribeManual(Define.Events eventType, Action listner)
     {
@@ -48,6 +49,22 @@ public class EventManager : BaseManager
         _manualTriggerDict[eventType]?.Invoke();
     }
 
+    public void TriggerEvent<T>(Define.Events eventType, T param)
+    {
+        if (_paramTriggerDict.TryGetValue(eventType, out Delegate del))
+        {
+            Action<T> action = del as Action<T>;
+            if (action != null)
+            {
+                action.Invoke(param);
+            }
+            else
+            {
+                Debug.LogError($"이벤트 {eventType}의 타입이 일치하지 않습니다! 기대: Action<{typeof(T).Name}>");
+            }
+        }
+    }
+
     public override void Init()
     {
         base.Init();
@@ -56,6 +73,7 @@ public class EventManager : BaseManager
         {
             _autoTriggerDict.Add((Define.Events)i, new AutoEvent());
             _manualTriggerDict.Add((Define.Events)i, null);
+            _paramTriggerDict.Add((Define.Events)i, null);
         }
 
         object obj = new AutoEvent();
@@ -71,7 +89,7 @@ public class EventManager : BaseManager
             if(autoEvent.Trigger == null)
             {
                 continue;
-            }    
+            }
 
             if(autoEvent.Trigger())
             {
