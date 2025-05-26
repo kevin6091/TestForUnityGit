@@ -539,7 +539,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 844915846039910666, guid: e12222aac5687f54d97f6bf2e81372c4, type: 3}
       propertyPath: orthographic size
-      value: 15
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e12222aac5687f54d97f6bf2e81372c4, type: 3}
