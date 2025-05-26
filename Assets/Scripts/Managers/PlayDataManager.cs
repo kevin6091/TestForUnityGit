@@ -19,6 +19,18 @@ public class PlayDataManager : BaseManager
         LoadAll();
     }
 
+    public void SetAutoSave(bool autoSave, float time)
+    {
+        if(autoSave)
+        {
+            CoroutineHelper.MyStartCoroutine(this, Co_AutoSave(time), false);
+        }
+        else
+        {
+            CoroutineHelper.MyStopCoroutine(this, Co_AutoSave(time));
+        }
+    }
+
     public void SaveAll()
     {
         SaveUpgradeData();
@@ -85,6 +97,15 @@ public class PlayDataManager : BaseManager
 
             TextAsset textAsset = Resources.Load<TextAsset>($"DefaultPlayData/{fileName}");
             return JsonUtility.FromJson<Loader>(textAsset.text);
+        }
+    }
+
+    private IEnumerator Co_AutoSave(float time)
+    {
+        while(true)
+        {
+            SaveAll();
+            yield return new WaitForSeconds(time);
         }
     }
 }
