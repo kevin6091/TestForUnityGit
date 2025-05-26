@@ -9,7 +9,7 @@ public class CustomerController : CreatureController
 {
     IKController _IKController = null;
     public Stacker Stacker { get; private set; } = null;
-    public Needs<Define.ItemType> Needs { get; private set; } = null;
+    public Needs Needs { get; private set; } = null;
 
     public override void Init()
     {
@@ -18,7 +18,7 @@ public class CustomerController : CreatureController
         _IKController = gameObject.GetOrAddComponent<IKController>();
         Stacker = GetComponentInChildren<Stacker>();
 
-        Needs = new Needs<Define.ItemType>(Define.ItemType.Pizza, UnityEngine.Random.Range(3, 5));
+        Needs = new Needs(Define.ItemType.Pizza, UnityEngine.Random.Range(3, 5));
 
         StateMachine.RegisterState<StateIdleCustomer>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMoveCustomer>(Define.State.Move, this);
@@ -138,7 +138,7 @@ public class CustomerController : CreatureController
                 {
                     ProbController nearestStand = Managers.Prob.GetNearestProb(Define.ProbType.Stand, transform.position);
                     (nearestStand as StandController).WaitingLine.Enqueue(this);
-                    Needs = new Needs<Define.ItemType>(Define.ItemType.Pizza, UnityEngine.Random.Range(3, 5));
+                    Needs = new Needs(Define.ItemType.Pizza, UnityEngine.Random.Range(3, 5));
                     emptySeat.HoldObject = null;
                     yield break;
                 }

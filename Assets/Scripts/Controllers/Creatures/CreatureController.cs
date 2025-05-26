@@ -293,7 +293,16 @@ public abstract class CreatureController : MonoBehaviour
             Anim.SetLayerWeight(lowerBodyLayer, separteWeight);
             Anim.SetLayerWeight(baseLayer, baseWeight);
 
-            if(1f <= ratio)
+            if(separteWeight <= Mathf.Epsilon)
+            {
+                Anim.SetFloat("SeparateWeight", 0f);
+            }
+            else
+            {
+                Anim.SetFloat("SeparateWeight", 1f);
+            }
+
+            if (1f <= ratio)
             {
                 yield break;
             }

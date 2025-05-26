@@ -101,7 +101,7 @@ public class Stacker : MonoBehaviour
             parent = _stack.Peek().transform;
         }
 
-        gameObject.transform.SetParent(parent, true);
+        gameObject.transform.SetParent(parent);
         //  TODO: Scale 깨지는 버그있음 이유 모름 스케일따로 안건드는데
         gameObject.transform.localScale = new Vector3(1f, 1f, 1f);
         StartCoroutine(Co_MoveToStackingPosition(gameObject));
@@ -147,7 +147,6 @@ public class Stacker : MonoBehaviour
             startRotates[i] = objects[i].transform.localRotation;
             objects[i].transform.localRotation = Quaternion.identity;
             targetRotates[i] = Quaternion.Slerp(minRotate, targetRotation, 10f / i);
-
         }
 
         float accTime = 0f;
@@ -177,7 +176,28 @@ public class Stacker : MonoBehaviour
         float accTime = 0f;
         float maxTime = 0.2f;
 
-        Vector3 startLocalPos = gameObject.transform.localPosition;
+        //Vector3 startLocalPos = gameObject.transform.localPosition;
+        //float startWorldY = gameObject.transform.position.y;
+        //Vector3 additionalForce = new Vector3(0f, 2f, 0);
+
+        //while (true)
+        //{
+        //    accTime += Time.deltaTime;
+        //    float ratio = Mathf.Min(accTime / maxTime, 1f);
+
+        //    Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
+        //    gameObject.transform.localPosition = Vector3.Lerp(startLocalPos, _offsetFromParent, ratio);
+        //    gameObject.transform.position += curAdditonalForce;
+
+        //    if (ratio >= 1f - Mathf.Epsilon)
+        //    {
+        //        yield break;
+        //    }
+
+        //    yield return null;
+        //}
+
+        Vector3 startPos = gameObject.transform.position;
         Vector3 additionalForce = new Vector3(0f, 2f, 0);
 
         while (true)
@@ -186,7 +206,8 @@ public class Stacker : MonoBehaviour
             float ratio = Mathf.Min(accTime / maxTime, 1f);
 
             Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
-            gameObject.transform.localPosition = Vector3.Lerp(startLocalPos, _offsetFromParent, ratio) + curAdditonalForce;
+            Vector3 targetPos = gameObject.transform.parent.position + _offsetFromParent + curAdditonalForce;
+            gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
 
             if (ratio >= 1f - Mathf.Epsilon)
             {
