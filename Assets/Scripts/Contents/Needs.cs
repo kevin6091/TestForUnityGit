@@ -2,15 +2,17 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static TreeEditor.TreeEditorHelper;
 
-public class Needs<T>
+public class Needs
 {
-    public Needs(T type, int numNeeds)
+    public Needs(Define.ItemType type, int numNeeds)
     {
+        NeedType = type;
         NumNeeds = numNeeds;
     }
 
-    public T NeedType { get; private set; }
+    public Define.ItemType NeedType { get; private set; }
     public int NumNeeds { get; private set; } = 0;
     public bool IsEnough { get { return NumNeeds == 0; } }
 
