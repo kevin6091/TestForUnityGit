@@ -44,14 +44,13 @@ public class StateIdleStand : StateStand
             {
                 GameObject gameObject = Context.Stacker.Pop();
                 _lastCustomer.Stacker.Push(gameObject);
-            }
-        }
 
-        if(_lastCustomer != null &&
-            _lastCustomer.Needs.IsEnough)
-        {
-            Context.WaitingLine.Dequeue();
-            _lastCustomer = null;
+                if (_lastCustomer.Needs.IsEnough)
+                {
+                    Context.WaitingLine.Dequeue();
+                    _lastCustomer = null;
+                }
+            }            
         }
     }
 
