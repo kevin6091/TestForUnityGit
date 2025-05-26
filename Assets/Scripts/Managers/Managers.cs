@@ -99,7 +99,6 @@ public class Managers : MonoBehaviour
         Sound.Clear();
         Sequence.Clear();
         Input.Clear();
-        PlayData.Clear();
         Item.Clear();
         Event.Clear();
         Scene.Clear();

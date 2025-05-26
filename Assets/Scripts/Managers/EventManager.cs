@@ -27,7 +27,6 @@ public class EventManager : BaseManager
         _manualTriggerDict[eventType] -= listner;
     }
 
-
     public void SubscribeAuto(Define.Events eventType, Action<Define.EventState> listner)
     {
         _autoTriggerDict[eventType].Action -= listner;
