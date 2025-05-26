@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &5393316635464658494
+--- !u!1 &7441053646242860018
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,23 +8,22 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2604473337210587016}
-  - component: {fileID: 8537566857965102525}
-  - component: {fileID: 4700537283555392846}
+  - component: {fileID: 3872805722055494640}
+  - component: {fileID: 3909292128053761269}
   m_Layer: 0
-  m_Name: Buger
+  m_Name: BugerServing_Kiosk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2604473337210587016
+--- !u!4 &3872805722055494640
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5393316635464658494}
+  m_GameObject: {fileID: 7441053646242860018}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.066551, y: 3.1260395, z: 5.944485}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -33,28 +32,15 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8537566857965102525
+--- !u!114 &3909292128053761269
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5393316635464658494}
+  m_GameObject: {fileID: 7441053646242860018}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59001c1546a15ae44b0a1f054084c5d7, type: 3}
+  m_Script: {fileID: 11500000, guid: 4c3feceaddbf2544cbb82410c4331fa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &4700537283555392846
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5393316635464658494}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 0.28890455, z: 0.99910307}
-  m_Center: {x: 0, y: 0.08935046, z: 0.00044846535}

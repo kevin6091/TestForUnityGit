@@ -12,7 +12,9 @@ public class WorkManager : BaseManager
 
     public Work TryPeekToWorks { get { return ToWorks.Count() > 0 ? ToWorks.Peek() : null; } }
     public Work DeQueueToWorks { get { Work ele = ToWorks.Dequeue(); OuterWork.Add(ele); return ele; } }
-
+    public Action<Define.WorkType, Work> ActionAddNextWork;
+    
+    // Todo : For Debug
     private List<Work> OuterWork = new List<Work>();
 
     public GameObject Root
@@ -30,11 +32,17 @@ public class WorkManager : BaseManager
     {
         switch(workType)
         {
-            case Define.WorkType.Buger:
-                AddWork(InstantiateWork<Buger>("Buger"));
+            case Define.WorkType.BugerGenerator:
+                AddWork(InstantiateWork<BugerGenerator>("BugerGenerator"));
                 break;
-            case Define.WorkType.BugerServing:
-                AddWork(InstantiateWork<BugerServing>("BugerServing"));
+            case Define.WorkType.BugerServing_Stand:
+                AddWork(InstantiateWork<BugerServing_Stand>("BugerServing_Stand"));
+                break;
+            case Define.WorkType.BugerServing_DT:
+                AddWork(InstantiateWork<BugerServing_DT>("BugerServing_DT"));
+                break;
+            case Define.WorkType.BugerServing_Kiosk:
+                AddWork(InstantiateWork<BugerServing_Kiosk>("BugerServing_Kiosk"));
                 break;
             case Define.WorkType.Counter:
                 AddWork(InstantiateWork<Counter>("Counter"));

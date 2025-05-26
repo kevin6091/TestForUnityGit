@@ -6,10 +6,12 @@ using UnityEngine;
 public class GeneratorController : ProbController
 {
     public Stacker Stacker { get; private set; } = null;
-    public float GenerateSpeed { get; set; } = 1.0f;
+    public float GenerateSpeed { get; set; } = 0.5f;
     public int MaxCount { get; set; } = 6;
-
     private Coroutine _coroutine = null;
+
+    [field: SerializeField] Work BugerGenerator { get; set; } = null;
+
     public override void Init()
     {
         base.Init();
@@ -19,9 +21,9 @@ public class GeneratorController : ProbController
         StateMachine.RegisterState<StateWaitGenerator>(Define.State.Wait, this);
         State = Define.State.Idle;
 
-        //Test
-        Work.Stacker = Stacker;
-        Work.ConditionCheck = IsStackerEmpty;
+        // Work Init
+        BugerGenerator.Stacker = Stacker;
+        BugerGenerator.ConditionCheck = IsStackerEmpty;
     }
 
     public bool IsStackerEmpty()
