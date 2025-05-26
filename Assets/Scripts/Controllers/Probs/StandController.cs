@@ -33,12 +33,6 @@ public class StandController : ProbController
         //  Todo : Refactoring
         WaitingLine.Offset = WaitingLine.transform.forward * -1f * 2f;
 
-        //  Todo : Test
-        for (int i = 0; i < 100; ++i)
-        {
-            Stacker.Push(Managers.Item.CreateItem(Define.ItemType.Pizza).gameObject);
-        }
-
         //Work.ConditionCheck = IsEmptyEmployee;
     }
 

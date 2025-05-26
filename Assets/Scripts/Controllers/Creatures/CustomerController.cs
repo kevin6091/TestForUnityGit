@@ -29,6 +29,10 @@ public class CustomerController : CreatureController
 
         State = Define.State.Idle;
 
+        Agent.radius = 0.1f;
+
+        Managers.UI.MakeWorldSpaceUI<UI_Needs>(transform);
+
         //  Sync Hand Socket Stacker
         for (int i = 0; i < transform.childCount; ++i)
         {
@@ -47,7 +51,7 @@ public class CustomerController : CreatureController
 
         if (Needs.IsEnough)
         {
-            StartCoroutine(Co_FindEmptyTable());            
+            StartCoroutine(Co_FindEmptyTable());
         }
     }
 
@@ -113,11 +117,7 @@ public class CustomerController : CreatureController
 
         Target.Range = 0f;
 
-        while(!Stacker.IsEmpty)
-        {
-            table.Stacker.Push(Stacker.Pop());
-        }
-
+        Stacker.TransferOtherStacker(table.Stacker, 0f);
 
         State = Define.State.Eat;
         float accTime = 0f;

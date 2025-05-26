@@ -36,6 +36,33 @@ public class UIManager : BaseManager
             canvas.sortingOrder = 0;
         }
     }
+    public T MakeWorldSpaceUI<T>(Transform parent = null, string name = null) where T : UI_Base
+    {
+        if (string.IsNullOrEmpty(name))
+            name = typeof(T).Name;
+
+        GameObject gameObject = Managers.Resource.Instantiate($"UI/WorldSpace/{name}");
+        if (parent != null)
+            gameObject.transform.SetParent(parent);
+
+        Canvas canvas = gameObject.GetOrAddComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        canvas.worldCamera = Camera.main;
+
+        return Util.GetOrAddComponent<T>(gameObject);
+    }
+
+    public T MakeSubItem<T> (Transform parent = null, string name = null) where T : UI_Base
+    {
+        if(string.IsNullOrEmpty(name))
+            name = typeof(T).Name;
+
+        GameObject gameObject = Managers.Resource.Instantiate($"UI/SubItem/{name}");
+        if (parent != null)
+            gameObject.transform.SetParent(parent);
+
+        return Util.GetOrAddComponent<T>(gameObject);
+    }
 
 	public T ShowSceneUI<T>(string name = null) where T : UI_Scene
 	{

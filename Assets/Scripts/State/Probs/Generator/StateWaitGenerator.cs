@@ -19,7 +19,7 @@ public class StateWaitGenerator : StateGenerator
     {
         base.Execute();
 
-        if(Context._stacker.Count < Context._maxCount)
+        if(Context.Stacker.Count < Context.MaxCount)
         {
             Context.State = Define.State.Idle;
         }

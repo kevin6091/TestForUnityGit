@@ -20,6 +20,8 @@ public class EmployeeController : CreatureController
 
         State = Define.State.Idle;
 
+        Agent.radius = 0.1f;
+
         //  Sync Hand Socket Stacker
         for (int i = 0; i < transform.childCount; ++i)
         {

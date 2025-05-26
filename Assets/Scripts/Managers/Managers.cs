@@ -10,9 +10,11 @@ public class Managers : MonoBehaviour
 {
     private static Managers s_instance;
     private DataManager _data = new DataManager();
+    private EventManager _event = new EventManager();
     private InputManager _input = new InputManager();
     private ItemManager _item = new ItemManager();
     private PathManager _path = new PathManager();
+    private PlayDataManager _playData = new PlayDataManager();
     private PoolManager _pool = new PoolManager();
     private ProbManager _prob = new ProbManager();
     private ResourceManager _resource = new ResourceManager();
@@ -27,9 +29,11 @@ public class Managers : MonoBehaviour
     
     private static Managers Instance { get { Init(); return s_instance; } }
     public static DataManager Data { get { return Instance._data; } }
+    public static EventManager Event { get { return Instance._event; } }
     public static InputManager Input { get { return Instance._input; } }
     public static ItemManager Item { get { return Instance._item; } }
     public static PathManager Path { get { return Instance._path; } }
+    public static PlayDataManager PlayData { get { return Instance._playData; } }
     public static PoolManager Pool { get { return Instance._pool; } }
     public static ProbManager Prob { get { return Instance._prob; } }
     public static ResourceManager Resource { get { return Instance._resource; } }
@@ -52,6 +56,7 @@ public class Managers : MonoBehaviour
         Input.OnUpdate();
         Path.OnUpdate();
         WorkMediator.OnUpdate();
+        Event.OnUpdate();
     }
 
     static void Init()
@@ -79,7 +84,9 @@ public class Managers : MonoBehaviour
         Tile.Init(new Vector2Int(100, 100));
         Sound.Init();
         Pool.Init();
+        PlayData.Init();
         Data.Init();
+        Event.Init();
         Input.Init();
         Item.Init();
         WorkMediator.Init();
@@ -93,6 +100,7 @@ public class Managers : MonoBehaviour
         Sequence.Clear();
         Input.Clear();
         Item.Clear();
+        Event.Clear();
         Scene.Clear();
         UI.Clear();
         Pool.Clear();

@@ -11,16 +11,16 @@ using UnityEngine.AI;
 public class PlayerController : CreatureController
 {
     private IKController _IKController = null;
-    public Stacker _stacker { get; private set; } = null;
+    public Stacker Stacker { get; private set; } = null;
 
-    public int _maxCount { get; set; } = 6;  // 추후에 수정 요망
+    public int MaxCount { get; set; } = 6;  // 추후에 수정 요망
 
     public override void Init()
     {
-        base.Init(); 
+        base.Init();
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
-        _stacker = GetComponentInChildren<Stacker>();
+        Stacker = GetComponentInChildren<Stacker>();
 
         StateMachine.RegisterState<StateIdlePlayer>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMovePlayer>(Define.State.Move, this);
@@ -46,24 +46,30 @@ public class PlayerController : CreatureController
         //Test
 
         Stat.MoveSpeed = 10.0f;
-
-        for (int i = 0; i < 2; i++)
-        {
-            EmployeeController employee = (Managers.Resource.Instantiate("Employee/Employee")).GetComponent<EmployeeController>();
-            Managers.Employee.AddEmployee(employee);
-        }
     }
 
     void JoyStickMove(object[] objects)
     {
         Vector3 dir = ((Vector3)objects[0]).normalized;
 
+        Transform camTransform = Camera.main.transform;
+        Vector3 camForward = camTransform.forward;
+        Vector3 camRight = camTransform.right;
+
         dir = new Vector3(dir.x, 0.0f, dir.y);
 
+        camForward.y = 0; 
+        camRight.y = 0;
+        camForward.Normalize();
+        camRight.Normalize();
+
+        Vector3 moveDirection = dir.x * camRight + dir.z * camForward;
+
         NavMeshAgent nma = GetComponent<NavMeshAgent>();
-        nma.Move(dir * Time.deltaTime * Stat.MoveSpeed);
-        transform.rotation = Quaternion.LookRotation(dir);
+        nma.Move(moveDirection * Time.deltaTime * Stat.MoveSpeed);
+        transform.rotation = Quaternion.LookRotation(moveDirection);
     }
+
 
     public void OnKeyboard()
     {
@@ -77,12 +83,12 @@ public class PlayerController : CreatureController
 
     public void LeanStacker(Quaternion targetRotation, float time, float waitTime = 0f)
     {
-        StartCoroutine(_stacker.Co_Lean(targetRotation, time, waitTime));
+        StartCoroutine(Stacker.Co_Lean(targetRotation, time, waitTime));
     }
 
     public void UpdateArm()
     {
-        if (0 == _stacker.Count)
+        if (0 == Stacker.Count)
         {
             float curWeight = _IKController.Weight;
             curWeight = Mathf.Max(curWeight - Time.deltaTime * 5f, 0f);
