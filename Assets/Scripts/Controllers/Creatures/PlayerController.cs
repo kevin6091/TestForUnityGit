@@ -46,12 +46,6 @@ public class PlayerController : CreatureController
         //Test
 
         Stat.MoveSpeed = 10.0f;
-
-        for (int i = 0; i < 2; i++)
-        {
-            EmployeeController employee = (Managers.Resource.Instantiate("Employee/Employee")).GetComponent<EmployeeController>();
-            Managers.Employee.AddEmployee(employee);
-        }
     }
 
     void JoyStickMove(object[] objects)
