@@ -22,27 +22,6 @@ public class GameScene : BaseScene
         StartCoroutine(Co_Test());
 
         GamePlayer = GameObject.Find("Player").GetComponent<PlayerController>();
-
-
-        Managers.Event._autoTriggerDict[Define.Events.MoneyGain].Action += OnGainMoney;
-    }
-
-    void OnGainMoney(Define.EventState state)
-    {
-        if(state == Define.EventState.Enter)
-        {
-            Debug.Log("MoneyGainEnter");
-        }
-
-        if(state == Define.EventState.Stay)
-        {
-            Debug.Log("MoneyGainStay");
-        }
-
-        if(state == Define.EventState.Exit)
-        {
-            Debug.Log("MoneyGainExit");
-        }
     }
 
     public override void Clear()

@@ -1,20 +1,90 @@
+using Data;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 public class PlayDataManager : BaseManager
-{   
-    InfraPlayData _infraData;
-    ResourcePlayData _resourceData;
-    UpgradePlayData _upgradeData;
+{
+    PlayData _playData = new PlayData();
+
+    public Resource ResourceData { get { return _playData.Resource; } }
+    public Infra InfraData { get { return _playData.Infra; } }
+    public Upgrade UpgradeData { get { return _playData.Upgrade; } }
 
     public override void Init()
     {
         base.Init();
+
+        LoadAll();
     }
 
-    public override void Clear()
+    public void SaveAll()
     {
-        base.Clear();
+        SaveUpgradeData();
+        SaveResourceData();
+        SaveInfraData();
+    }
+
+    public void SaveUpgradeData()
+    {
+        SaveJson<Upgrade>("UpgradeData", _playData.Upgrade);
+    }
+
+    public void SaveResourceData()
+    {
+        SaveJson<Resource>("ResourceData", _playData.Resource);
+    }
+
+    public void SaveInfraData()
+    {
+        SaveJson<Infra>("InfraData", _playData.Infra);
+    }
+
+    public void LoadAll()
+    {
+        LoadUpgradeData();
+        LoadInfraData();
+        LoadResourceData();
+    }
+
+    public void LoadUpgradeData()
+    {
+        _playData.Upgrade = LoadJson<Data.Upgrade>("UpgradeData");
+    }
+
+    public void LoadInfraData()
+    {
+        _playData.Infra = LoadJson<Data.Infra>("InfraData");
+    }
+
+    public void LoadResourceData()
+    {
+        _playData.Resource = LoadJson<Data.Resource>("ResourceData");
+    }
+
+    private void SaveJson<T>(string fileName, T data)
+    {
+        string json = JsonUtility.ToJson(data);
+        File.WriteAllText(Application.persistentDataPath + $"/{fileName}.json", json);
+    }
+
+    public Loader LoadJson<Loader>(string fileName)
+    {
+        string path = Application.persistentDataPath + $"/{fileName}.json";
+
+        if (File.Exists(path))
+        {
+            string json = File.ReadAllText(path);
+            return JsonUtility.FromJson<Loader>(json);
+        }
+
+        else
+        {
+            Debug.LogWarning($"파일을 찾을 수 없습니다: {path}");
+
+            TextAsset textAsset = Resources.Load<TextAsset>($"DefaultPlayData/{fileName}");
+            return JsonUtility.FromJson<Loader>(textAsset.text);
+        }
     }
 }
