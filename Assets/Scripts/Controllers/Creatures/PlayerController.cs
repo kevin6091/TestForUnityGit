@@ -58,15 +58,23 @@ public class PlayerController : CreatureController
     {
         Vector3 dir = ((Vector3)objects[0]).normalized;
 
+        Transform camTransform = Camera.main.transform;
+        Vector3 camForward = camTransform.forward;
+        Vector3 camRight = camTransform.right;
+
         dir = new Vector3(dir.x, 0.0f, dir.y);
 
+        camForward.y = 0; 
+        camRight.y = 0;
+        camForward.Normalize();
+        camRight.Normalize();
+
+        Vector3 moveDirection = dir.x * camRight + dir.z * camForward;
+
         NavMeshAgent nma = GetComponent<NavMeshAgent>();
-        nma.Move(dir * Time.deltaTime * Stat.MoveSpeed);
-        transform.rotation = Quaternion.LookRotation(dir);
+        nma.Move(moveDirection * Time.deltaTime * Stat.MoveSpeed);
+        transform.rotation = Quaternion.LookRotation(moveDirection);
     }
-
-
-
 
 
     public void OnKeyboard()
