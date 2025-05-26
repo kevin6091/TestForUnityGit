@@ -17,10 +17,6 @@ public class UI_Joystick : UI_Scene
         JoystickHandle,
         Panel,
     }
-    private void Start()
-    {
-        Init();
-    }
 
     public override void Init()
     {

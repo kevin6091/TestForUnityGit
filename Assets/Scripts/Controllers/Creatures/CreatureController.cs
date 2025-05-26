@@ -182,6 +182,8 @@ public abstract class CreatureController : MonoBehaviour
             {
                 yield break;
             }
+
+            yield return null;
         }
     }
 
@@ -205,6 +207,8 @@ public abstract class CreatureController : MonoBehaviour
             {
                 yield break;
             }
+
+            yield return null;
         }
     }
 
@@ -293,6 +297,8 @@ public abstract class CreatureController : MonoBehaviour
             {
                 yield break;
             }
+
+            yield return null;
         }
     }
 }

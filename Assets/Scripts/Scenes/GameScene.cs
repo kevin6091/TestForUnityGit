@@ -19,7 +19,7 @@ public class GameScene : BaseScene
         //  Todo : Refactoring
         //  TestZone
         TestInit();
-        StartCoroutine(Co_Test());
+        StartCoroutine(Co_TestMoveToStand());
 
         GamePlayer = GameObject.Find("Player").GetComponent<PlayerController>();
     }
@@ -34,6 +34,7 @@ public class GameScene : BaseScene
     List<GameObject> customerObjects = new List<GameObject>();
     public void TestInit()
     {
+        #region Table
         GameObject table1 = Managers.Prob.CreateProb(Define.ProbType.Table);
         GameObject table2 = Managers.Prob.CreateProb(Define.ProbType.Table);
         GameObject table3 = Managers.Prob.CreateProb(Define.ProbType.Table);
@@ -41,18 +42,26 @@ public class GameScene : BaseScene
         table1.transform.position = new Vector3(9f, 0f, 0f); 
         table2.transform.position = new Vector3(3f, 0f, 0f); 
         table3.transform.position = new Vector3(6f, 0f, 0f);
+        #endregion
 
+        #region Generator
         GameObject generator = Managers.Prob.CreateProb(Define.ProbType.Generator);
 
         generator.transform.position = new Vector3(0, 0, -2);
+        #endregion
 
+        #region GarbageCan
         GameObject can = Managers.Prob.CreateProb(Define.ProbType.GarbageCan);
 
         can.transform.position = new Vector3(0, 0, 3);
+        #endregion
 
+        #region Stand
         GameObject standGameObject = Managers.Prob.CreateProb(Define.ProbType.Stand);
         standGameObject.transform.position = new Vector3(6f, 0f, -6f);
+        #endregion
 
+        #region Customer
         for (int i = 0; i < 10; ++i)
         {
             GameObject go = Managers.Resource.Instantiate("Customer");
@@ -60,14 +69,17 @@ public class GameScene : BaseScene
             go.transform.position = pos;
             customerObjects.Add(go);
         }
+        #endregion
 
-        for(int i = 0; i < 2; ++i)
+        #region Employee
+        for (int i = 0; i < 2; ++i)
         {
             Managers.Employee.GenerateEmployee();
         }
+        #endregion
     }
 
-    public IEnumerator Co_Test()
+    public IEnumerator Co_TestMoveToStand()
     {
         yield return null;
 

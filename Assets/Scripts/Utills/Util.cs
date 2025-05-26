@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Util
@@ -9,6 +10,7 @@ public class Util
         T component = go.GetComponent<T>();
 		if (component == null)
             component = go.AddComponent<T>();
+
         return component;
 	}
 
