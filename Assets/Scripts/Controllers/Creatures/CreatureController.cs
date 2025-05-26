@@ -9,7 +9,6 @@ using UnityEngine.AI;
 
 public abstract class CreatureController : MonoBehaviour
 {
-
     [SerializeField]
     public GameObject LockTarget { get; set; } = null;
 

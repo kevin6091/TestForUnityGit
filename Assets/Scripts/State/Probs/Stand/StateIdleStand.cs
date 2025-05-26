@@ -21,32 +21,34 @@ public class StateIdleStand : StateStand
     {
         base.Execute();
 
-        _accTime += Time.deltaTime;
 
+        if( _lastCustomer == null)
+        {
+            if (!Context.IsStackerEmpty &&
+                !Context.IsWaitingLineEmpty &&
+                Context.WaitingLine.IsTopReached())
+            {
+                CreatureController creature = Context.WaitingLine.Peek();
+                CustomerController customer = creature as CustomerController;
+                _lastCustomer = customer;
+            }
+        }
+
+        _accTime += Time.deltaTime;
         if (_accTime >= _coolTime)
         {
             _accTime -= _coolTime;
 
-            if (Context.IsStackerEmpty ||
-                Context.IsWaitingLineEmpty ||
-                Context.WaitingLine.IsTopReached() == false)
-            {
-                return;
-            }
-
-            CreatureController creature = Context.WaitingLine.Peek();
-            CustomerController customer = creature as CustomerController;
-
-            if (!customer.Needs.IsEnough)
+            if (_lastCustomer != null &&
+                !_lastCustomer.Needs.IsEnough)
             {
                 GameObject gameObject = Context.Stacker.Pop();
-                _lastCustomer = customer;
-                customer.Stacker.Push(gameObject);
+                _lastCustomer.Stacker.Push(gameObject);
             }
         }
 
         if(_lastCustomer != null &&
-            _lastCustomer.State == Define.State.Move)
+            _lastCustomer.Needs.IsEnough)
         {
             Context.WaitingLine.Dequeue();
             _lastCustomer = null;
