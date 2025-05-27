@@ -17,26 +17,45 @@ public class EventManager : BaseManager
     private Dictionary<Define.Events, Action> _manualTriggerDict = new Dictionary<Define.Events, Action>();
     private Dictionary<Define.Events, Delegate> _paramTriggerDict = new Dictionary<Define.Events, Delegate>();
 
-    public void SubscribeManual(Define.Events eventType, Action listner)
+    public void Subscribe(Define.Events eventType, Action listener)
     {
-        _manualTriggerDict[eventType] -= listner;
-        _manualTriggerDict[eventType] += listner;
+        _manualTriggerDict[eventType] -= listener;
+        _manualTriggerDict[eventType] += listener;
     }
 
-    public void UnsubscribeManual(Define.Events eventType, Action listner)
+    public void Subscribe(Define.Events eventType, Action<Define.EventState> listener)
     {
-        _manualTriggerDict[eventType] -= listner;
+        _autoTriggerDict[eventType].Action -= listener;
+        _autoTriggerDict[eventType].Action += listener;
     }
 
-    public void SubscribeAuto(Define.Events eventType, Action<Define.EventState> listner)
+    public void Subscribe(Define.Events eventType, Delegate listener)
     {
-        _autoTriggerDict[eventType].Action -= listner;
-        _autoTriggerDict[eventType].Action += listner;
+        if (_paramTriggerDict.ContainsKey(eventType))
+        {
+            _paramTriggerDict[eventType] = Delegate.Combine(_paramTriggerDict[eventType], listener);
+        }
+        else
+        {
+            _paramTriggerDict[eventType] = listener;
+        }
     }
 
-    public void UnsubscribeAuto(Define.Events eventType, Action<Define.EventState> listner)
+    public void Unsubscribe(Define.Events eventType, Action listener)
     {
-        _autoTriggerDict[eventType].Action -= listner;
+        _manualTriggerDict[eventType] -= listener;
+    }
+
+    public void Unsubscribe(Define.Events eventType, Action<Define.EventState> listener)
+    {
+        _autoTriggerDict[eventType].Action -= listener;
+    }
+
+    public void Unsubscribe(Define.Events eventType, Delegate listener)
+    {
+        Delegate cur = _paramTriggerDict[eventType];
+        cur = Delegate.Remove(cur, listener);
+        _paramTriggerDict[eventType] = cur;
     }
 
     public void SetTriggerAuto(Define.Events eventType, Func<bool> trigger)
