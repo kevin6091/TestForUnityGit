@@ -14,7 +14,7 @@ public class BugerServing_Stand : Work
         #region BugerStacker
         // Employee Stacker -> Stand Stacker
         employee.Target.TargetObj = this.gameObject;
-        employee.Target.Range = 0.25f;
+        employee.Target.Range = WorkRange;
         employee.State = Define.State.Move;
 
         while (employee.Stacker.IsEmpty == false)

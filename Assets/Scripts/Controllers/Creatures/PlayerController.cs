@@ -44,7 +44,7 @@ public class PlayerController : CreatureController
         Managers.UI.ShowSceneUI<UI_Joystick>("UI_Joystick");
 
         //Test
-
+        Stat.MaxStackSize = 1000;
         Stat.MoveSpeed = 10.0f;
     }
 

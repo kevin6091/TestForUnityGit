@@ -486,6 +486,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Buger
       objectReference: {fileID: 0}
+    - target: {fileID: 8537566857965102525, guid: b2e3f373c5a11884fb8c9fbea661c583, type: 3}
+      propertyPath: <WorkRange>k__BackingField
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b2e3f373c5a11884fb8c9fbea661c583, type: 3}
 --- !u!114 &3381639782828783617 stripped

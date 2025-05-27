@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba7bd595e1cc71c4aa9ec961e7e5292e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <WorkRange>k__BackingField: 0.5

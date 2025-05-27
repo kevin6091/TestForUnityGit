@@ -6,7 +6,7 @@ using static UnityEngine.GraphicsBuffer;
 
 public abstract class Work : MonoBehaviour
 {
-    public float WorkRange { get; protected set; }
+    [field : SerializeField] public float WorkRange { get; protected set; }
     public Coroutine MoveToWorkCoroutine { get; set; } = null;
     public Stacker Stacker { get; set; }
     public Func<bool> ConditionCheck { get; set; } = null;
@@ -34,7 +34,7 @@ public abstract class Work : MonoBehaviour
 
         employee.Target.TargetObj = gameObject;
         employee.State = Define.State.Move;
-        employee.Target.Range = WorkRange = 0.25f;
+        employee.Target.Range = WorkRange = 0.5f;
 
         while (true)
         {
@@ -46,7 +46,7 @@ public abstract class Work : MonoBehaviour
                 yield break;
             }
 
-            if ((transform.position - employee.transform.position).magnitude <= WorkRange)
+            if ((transform.position - employee.transform.position).magnitude <= WorkRange + 0.1f)
             {
                 StartCoroutine(this.Co_WorkRoutine(employeeEscapeRoutine, employee));
 
