@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro.EditorUtilities;
@@ -33,18 +34,13 @@ public class StateIdleStand : StateStand
     public override void Enter()
     {
         base.Enter();
+        FindTopCustomer();
     }
 
     public override void Execute()
     {
         base.Execute();
-
-        if (TopCustomer == null &&
-            Context.IsStackerEmpty == false &&
-            Context.IsWaitingLineEmpty == false)
-        {
-            TopCustomer = Context.WaitingLine.Peek() as CustomerController;
-        }
+        FindTopCustomer();
     }
 
     public override void Exit()
@@ -52,7 +48,18 @@ public class StateIdleStand : StateStand
         base.Exit();
     }
 
-    private void OnTopCustomerReached()
+    private void FindTopCustomer()
+    {
+        if (TopCustomer != null)
+            return;
+
+        if (Context.IsWaitingLineEmpty == false)
+        {
+            TopCustomer = Context.WaitingLine.Peek() as CustomerController;
+        }
+    }
+
+    void OnTopCustomerReached()
     {
         Context.StartCoroutine(Co_TransferToCustomer());
     }
@@ -70,19 +77,19 @@ public class StateIdleStand : StateStand
             {
                 accTime -= coolTime;
 
-                GameObject gameObject = Context.Stacker.Pop();
-
-                if (gameObject == null)
+                if(Context.Stacker.IsEmpty)
                 {
                     continue;
                 }
+
+                GameObject gameObject = Context.Stacker.Pop();
 
                 TopCustomer.Stacker.Push(gameObject);
 
                 if (TopCustomer.Needs.IsEnough)
                 {
                     Context.WaitingLine.Dequeue();
-                    TopCustomer = Context.WaitingLine.Peek() as CustomerController;
+                    TopCustomer = null;
                     yield break;
                 }
             }

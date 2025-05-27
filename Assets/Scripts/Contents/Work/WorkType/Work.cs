@@ -49,7 +49,6 @@ public abstract class Work : MonoBehaviour
             if ((transform.position - employee.transform.position).magnitude <= WorkRange + 0.5f)
             {
                 StartCoroutine(this.Co_WorkRoutine(employeeEscapeRoutine, employee));
-
                 yield break;
             }
 
