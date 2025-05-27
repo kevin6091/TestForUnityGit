@@ -24,6 +24,7 @@ public class GameScene : BaseScene
         GamePlayer = GameObject.Find("Player").GetComponent<PlayerController>();
 
         Managers.PlayData.SetAutoSave(true, 30f);
+        Managers.UI.ShowSceneUI<UI_GameScene>();
     }
 
     public override void Clear()

@@ -6,7 +6,6 @@ using UnityEngine.AI;
 
 public class StateMoveCustomer : StateCustomer
 {
-    GameObject _curTarget = null;
     public StateMoveCustomer(StateMachine stateMachine, MonoBehaviour context) : base(stateMachine, context)
     { }
 
@@ -16,8 +15,10 @@ public class StateMoveCustomer : StateCustomer
 
         Context.CrossfadeAnim("RUN", 0.2f);
         Context.LeanStacker(Quaternion.Euler(new Vector3(-5f, 0f, 0f)), 0.2f);
+        Context.SetDestinationToTarget();
 
-        UpdatePathToTarget();
+        Context.Target.Events[TargetHolder.EventType.TargetChanged] -= OnTargetChanged;
+        Context.Target.Events[TargetHolder.EventType.TargetChanged] += OnTargetChanged;
     }
 
     public override void Execute()
@@ -27,23 +28,11 @@ public class StateMoveCustomer : StateCustomer
         Context.RotateToTarget();
         Context.UpdateArm();
 
-        if(NavMesh.Raycast(Context.transform.position, Context.transform.position + Context.transform.forward, out NavMeshHit hit, NavMesh.AllAreas))
-        {
-            int obstacleArea = NavMesh.GetAreaFromName("Obstacle"); // 장애물 영역 ID 가져오기
-            if ((hit.mask & (1 << obstacleArea)) != 0)
-            {
-                Debug.Log("이 위치는 장애물입니다!");
-                Context.Agent.ResetPath();
-            }
-        }
-
-        if(Context.IsSameTargetObject(_curTarget))
-        {
-            UpdatePathToTarget();
-        }
-
         if (Context.IsReachedTarget())
+        {
             Context.State = Define.State.Idle;
+            Context.Events[CustomerController.EventType.TargetReached]?.Invoke();
+        }
     }
 
     public override void Exit()
@@ -52,14 +41,13 @@ public class StateMoveCustomer : StateCustomer
 
         Context.LeanStacker(Quaternion.Euler(new Vector3(2f, 0f, 0f)), 0.15f);
         Context.LeanStacker(Quaternion.identity, 0.1f, 0.15f);
-
         Context.Agent.ResetPath();
-        _curTarget = null;
+
+        Context.Target.Events[TargetHolder.EventType.TargetChanged] -= OnTargetChanged;
     }
 
-    private void UpdatePathToTarget()
+    private void OnTargetChanged()
     {
         Context.SetDestinationToTarget();
-        _curTarget = Context.Target.TargetObj;
     }
 }
