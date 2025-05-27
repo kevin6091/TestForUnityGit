@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -6,11 +7,27 @@ using UnityEngine.UIElements;
 
 public class TargetHolder : MonoBehaviour
 {
+    public enum EventType
+    {
+        TargetReached,
+        END,
+    }
+
     [SerializeField]
     private GameObject _targetobj = null;
-    public GameObject TargetObj { get { return _targetobj; } set { _targetobj = value; } }
+    public GameObject TargetObj { get { return _targetobj; } set { _targetobj = value; Events[EventType.TargetReached]?.Invoke(); } }
     public Vector3 Offset { get; set; } = Vector3.zero;
     public float Range { get; set; } = 0.0f;
+
+    public Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();
+
+    private void Awake()
+    {
+        for(int i = 0; i < (int)EventType.END; ++i)
+        {
+            Events.Add((EventType)i, null);
+        }
+    }
 
     public bool Position(out Vector3 position)
     {

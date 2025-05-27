@@ -19,7 +19,6 @@ public class EmployeeController : CreatureController
         StateMachine.RegisterState<StateMoveEmployee>(Define.State.Move, this);
 
         State = Define.State.Idle;
-
         Agent.radius = 0.1f;
 
         //  Sync Hand Socket Stacker
