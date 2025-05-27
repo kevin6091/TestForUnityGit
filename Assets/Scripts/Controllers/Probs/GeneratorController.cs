@@ -6,10 +6,12 @@ using UnityEngine;
 public class GeneratorController : ProbController
 {
     public Stacker Stacker { get; private set; } = null;
-    public float GenerateSpeed { get; set; } =  1.0f;
+    public float GenerateSpeed { get; set; } = 0.5f;
     public int MaxCount { get; set; } = 6;
-
     private Coroutine _coroutine = null;
+
+    [field: SerializeField] Work BugerGenerator { get; set; } = null;
+
     public override void Init()
     {
         base.Init();
@@ -19,9 +21,9 @@ public class GeneratorController : ProbController
         StateMachine.RegisterState<StateWaitGenerator>(Define.State.Wait, this);
         State = Define.State.Idle;
 
-        //Test
-        Work.Stacker = Stacker;
-        Work.ConditionCheck = IsStackerEmpty;
+        // Work Init
+        BugerGenerator.Stacker = Stacker;
+        BugerGenerator.ConditionCheck = IsStackerEmpty;
     }
 
     public bool IsStackerEmpty()
@@ -31,7 +33,7 @@ public class GeneratorController : ProbController
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag == "Player")
+        if (other.gameObject.tag == "Player")
         {
             PlayerController _PlayerController = other.gameObject.GetComponentInChildren<PlayerController>();
             _coroutine = StartCoroutine(Co_SendItemToPlayer(_PlayerController));
@@ -48,7 +50,8 @@ public class GeneratorController : ProbController
 
     private IEnumerator Co_SendItemToPlayer(PlayerController p)
     {
-        while (true) {
+        while (true)
+        {
             yield return null;
 
             if (Stacker.IsEmpty)    // Stacker is empty
@@ -56,8 +59,8 @@ public class GeneratorController : ProbController
                 continue;
             }
 
-            if (!p.Stacker.IsEmpty && (Stacker.ItemType != p.Stacker.ItemType || p.MaxCount <= p.Stacker.Count)) 
-                // Cannot push Item to Player
+            if (!p.Stacker.IsEmpty && (Stacker.ItemType != p.Stacker.ItemType || p.MaxCount <= p.Stacker.Count))
+            // Cannot push Item to Player
             {
                 continue;
             }

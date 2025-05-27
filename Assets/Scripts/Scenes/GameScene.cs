@@ -22,6 +22,9 @@ public class GameScene : BaseScene
         StartCoroutine(Co_TestMoveToStand());
 
         GamePlayer = GameObject.Find("Player").GetComponent<PlayerController>();
+
+        Managers.PlayData.SetAutoSave(true, 30f);
+        Managers.UI.ShowSceneUI<UI_GameScene>();
     }
 
     public override void Clear()
@@ -38,16 +41,26 @@ public class GameScene : BaseScene
         GameObject table1 = Managers.Prob.CreateProb(Define.ProbType.Table);
         GameObject table2 = Managers.Prob.CreateProb(Define.ProbType.Table);
         GameObject table3 = Managers.Prob.CreateProb(Define.ProbType.Table);
+        GameObject table4 = Managers.Prob.CreateProb(Define.ProbType.Table);
+        GameObject table5 = Managers.Prob.CreateProb(Define.ProbType.Table);
+        GameObject table6 = Managers.Prob.CreateProb(Define.ProbType.Table);
 
         table1.transform.position = new Vector3(9f, 0f, 0f); 
         table2.transform.position = new Vector3(3f, 0f, 0f); 
         table3.transform.position = new Vector3(6f, 0f, 0f);
+        table4.transform.position = new Vector3(3f, 0f, -4f);
+        table5.transform.position = new Vector3(6f, 0f, -4f);
+        table6.transform.position = new Vector3(9f, 0f, -4f);
         #endregion
 
         #region Generator
-        GameObject generator = Managers.Prob.CreateProb(Define.ProbType.Generator);
+        GameObject generator1 = Managers.Prob.CreateProb(Define.ProbType.Generator);
+        GameObject generator2 = Managers.Prob.CreateProb(Define.ProbType.Generator);
+        GameObject generator3 = Managers.Prob.CreateProb(Define.ProbType.Generator);
 
-        generator.transform.position = new Vector3(0, 0, -2);
+        generator1.transform.position = new Vector3(0, 0, -2);
+        generator2.transform.position = new Vector3(0, 0, 0);
+        generator3.transform.position = new Vector3(0, 0, 2);
         #endregion
 
         #region GarbageCan
@@ -57,8 +70,10 @@ public class GameScene : BaseScene
         #endregion
 
         #region Stand
-        GameObject standGameObject = Managers.Prob.CreateProb(Define.ProbType.Stand);
-        standGameObject.transform.position = new Vector3(6f, 0f, -6f);
+        GameObject standGameObject1 = Managers.Prob.CreateProb(Define.ProbType.Stand);
+        GameObject standGameObject2 = Managers.Prob.CreateProb(Define.ProbType.Stand);
+        standGameObject1.transform.position = new Vector3(6f, 0f, -6f);
+        standGameObject2.transform.position = new Vector3(6f, 0f, 6f);
         #endregion
 
         #region Customer
@@ -72,7 +87,7 @@ public class GameScene : BaseScene
         #endregion
 
         #region Employee
-        for (int i = 0; i < 2; ++i)
+        for (int i = 0; i < 6; ++i)
         {
             Managers.Employee.GenerateEmployee();
         }

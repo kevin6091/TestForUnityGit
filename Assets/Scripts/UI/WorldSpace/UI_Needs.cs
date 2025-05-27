@@ -2,6 +2,7 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class UI_Needs : UI_World
@@ -17,10 +18,10 @@ public class UI_Needs : UI_World
         BackGround,
     }
 
-    Needs<Define.ItemType> _needs = null;
+    Needs _needs = null;
 
     public override void Init()
-    {
+    {       
         Bind<Text>(typeof(Texts));
         Bind<Image>(typeof(Images));
 

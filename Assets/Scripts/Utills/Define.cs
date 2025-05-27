@@ -112,22 +112,19 @@ namespace Define
 
     public enum WorkType
     {
-        Buger,
-        BugerServing,
+        BugerGenerator,
+        BugerServing_Stand,
+        BugerServing_DT,
+        BugerServing_Kiosk,
         Trash,
+        TrashCan,
         Counter,
-    }
-
-    public enum Worker
-    {
-        Player,
-        Employee,
-        None,
     }
 
     public enum Events
     {
         MoneyGain,
+        GemGain,
         END,
     }
 }

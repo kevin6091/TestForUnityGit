@@ -401,6 +401,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 190b11bb0dd4bcd49a02b1f44da1c62a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <BugerGenerator>k__BackingField: {fileID: 3381639782828783617}
 --- !u!65 &2259456422693613610
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -487,6 +488,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b2e3f373c5a11884fb8c9fbea661c583, type: 3}
+--- !u!114 &3381639782828783617 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8537566857965102525, guid: b2e3f373c5a11884fb8c9fbea661c583, type: 3}
+  m_PrefabInstance: {fileID: 6383422176120200636}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59001c1546a15ae44b0a1f054084c5d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &8985396035825637940 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2604473337210587016, guid: b2e3f373c5a11884fb8c9fbea661c583, type: 3}

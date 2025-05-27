@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -9,6 +10,11 @@ using UnityEngine.AI;
 
 public abstract class CreatureController : MonoBehaviour
 {
+    public enum EventType
+    {
+        TargetReached,
+        END,
+    }
 
     [SerializeField]
     public GameObject LockTarget { get; set; } = null;
@@ -23,6 +29,16 @@ public abstract class CreatureController : MonoBehaviour
     protected StateMachine _stateMachine = null;
     public StateMachine StateMachine { get { return _stateMachine; } private set { _stateMachine = value; } }
     public Define.State NextState { get; set; } = Define.State.END;
+
+
+    public Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();
+    private void Awake()
+    {
+        for (int i = 0; i < (int)EventType.END; ++i)
+        {
+            Events.Add((EventType)i, null);
+        }
+    }
 
     public Define.State State
     {
@@ -293,7 +309,16 @@ public abstract class CreatureController : MonoBehaviour
             Anim.SetLayerWeight(lowerBodyLayer, separteWeight);
             Anim.SetLayerWeight(baseLayer, baseWeight);
 
-            if(1f <= ratio)
+            if(separteWeight <= Mathf.Epsilon)
+            {
+                Anim.SetFloat("SeparateWeight", 0f);
+            }
+            else
+            {
+                Anim.SetFloat("SeparateWeight", 1f);
+            }
+
+            if (1f <= ratio)
             {
                 yield break;
             }

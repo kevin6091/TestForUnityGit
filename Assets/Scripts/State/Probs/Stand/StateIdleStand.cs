@@ -1,5 +1,8 @@
+using JetBrains.Annotations;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro.EditorUtilities;
 using UnityEngine;
 
 public class StateIdleStand : StateStand
@@ -7,54 +10,91 @@ public class StateIdleStand : StateStand
     public StateIdleStand(StateMachine stateMachine, MonoBehaviour context) : base(stateMachine, context)
     { }
 
-    float _accTime = 0f;
-    float _coolTime = 0.5f;
-    CustomerController _lastCustomer = null;
+    CustomerController _topCustomer = null;
+    CustomerController TopCustomer
+    {
+        get { return _topCustomer; }
+        set
+        {
+            if (_topCustomer != null)
+            {
+                _topCustomer.Events[CustomerController.EventType.TargetReached] -= OnTopCustomerReached;
+            }
+
+            _topCustomer = value;
+
+            if (_topCustomer != null)
+            {
+                _topCustomer.Events[CustomerController.EventType.TargetReached] -= OnTopCustomerReached;
+                _topCustomer.Events[CustomerController.EventType.TargetReached] += OnTopCustomerReached;
+            }
+        }
+    }
 
     public override void Enter()
     {
         base.Enter();
-        _accTime = 0f;
+        FindTopCustomer();
     }
 
     public override void Execute()
     {
         base.Execute();
-
-        _accTime += Time.deltaTime;
-
-        if (_accTime >= _coolTime)
-        {
-            _accTime -= _coolTime;
-
-            if (Context.IsStackerEmpty ||
-                Context.IsWaitingLineEmpty ||
-                Context.WaitingLine.IsTopReached() == false)
-            {
-                return;
-            }
-
-            CreatureController creature = Context.WaitingLine.Peek();
-            CustomerController customer = creature as CustomerController;
-
-            if (!customer.Needs.IsEnough)
-            {
-                GameObject gameObject = Context.Stacker.Pop();
-                _lastCustomer = customer;
-                customer.Stacker.Push(gameObject);
-            }
-        }
-
-        if(_lastCustomer != null &&
-            _lastCustomer.State == Define.State.Move)
-        {
-            Context.WaitingLine.Dequeue();
-            _lastCustomer = null;
-        }
+        FindTopCustomer();
     }
 
     public override void Exit()
     {
         base.Exit();
+    }
+
+    private void FindTopCustomer()
+    {
+        if (TopCustomer != null)
+            return;
+
+        if (Context.IsWaitingLineEmpty == false)
+        {
+            TopCustomer = Context.WaitingLine.Peek() as CustomerController;
+        }
+    }
+
+    void OnTopCustomerReached()
+    {
+        Context.StartCoroutine(Co_TransferToCustomer());
+    }
+
+    private IEnumerator Co_TransferToCustomer()
+    {
+        float accTime = 0f;
+        const float coolTime = 0.5f;
+
+        while (true)
+        {
+            accTime += Time.deltaTime;
+
+            if (accTime >= coolTime)
+            {
+                accTime -= coolTime;
+
+                if(Context.Stacker.IsEmpty)
+                {
+                    continue;
+                }
+
+                GameObject gameObject = Context.Stacker.Pop();
+
+                TopCustomer.Stacker.Push(gameObject);
+
+                if (TopCustomer.Needs.IsEnough)
+                {
+                    Context.WaitingLine.Dequeue();
+                    TopCustomer = null;
+                    yield break;
+                }
+            }
+
+            yield return null;
+        }
     }
 }

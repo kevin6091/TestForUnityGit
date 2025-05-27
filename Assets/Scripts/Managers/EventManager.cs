@@ -89,7 +89,7 @@ public class EventManager : BaseManager
             if(autoEvent.Trigger == null)
             {
                 continue;
-            }    
+            }
 
             if(autoEvent.Trigger())
             {

@@ -78,6 +78,7 @@ Transform:
   - {fileID: 5961858584711302123}
   - {fileID: 639986105424844427}
   - {fileID: 8909817162140736019}
+  - {fileID: 862853865796020283}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -93,6 +94,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf63464862914c54e8ec0a8f8014e2d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <BugerServing_Stand>k__BackingField: {fileID: 3090426981827516599}
+  <Counter>k__BackingField: {fileID: 0}
 --- !u!1001 &1337768937103725620
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -217,6 +220,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5399714532669883383, guid: 061d8433180ee410c876e592b338cc0b, type: 3}
   m_PrefabInstance: {fileID: 1752855771832977436}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4487697725452706763
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 4612661702954547152}
+    m_Modifications:
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_RootOrder
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.951
+      objectReference: {fileID: 0}
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.601
+      objectReference: {fileID: 0}
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441053646242860018, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+      propertyPath: m_Name
+      value: BugerServing_Stand
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+--- !u!4 &862853865796020283 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+  m_PrefabInstance: {fileID: 4487697725452706763}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3090426981827516599 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1487568565823568764, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
+  m_PrefabInstance: {fileID: 4487697725452706763}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba7bd595e1cc71c4aa9ec961e7e5292e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &6723124338594085628
 PrefabInstance:
   m_ObjectHideFlags: 0
