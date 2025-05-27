@@ -66,7 +66,8 @@ public class GameScene : BaseScene
         #region GarbageCan
         GameObject can = Managers.Prob.CreateProb(Define.ProbType.GarbageCan);
 
-        can.transform.position = new Vector3(0, 0, 3);
+        can.transform.position = new Vector3(7, 0, 3);
+        can.transform.LookAt(can.transform.position + Vector3.right * -1f);
         #endregion
 
         #region Stand

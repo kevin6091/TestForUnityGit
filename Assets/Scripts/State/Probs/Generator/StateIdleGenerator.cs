@@ -37,7 +37,7 @@ public class StateIdleGenerator : StateGenerator
             gameObject.transform.position = Context.transform.position;
             Context.Stacker.Push(gameObject);
 
-            if (Context.Stacker.Count >= Context.MaxCount)
+            if (Context.Stacker.Count >= Context.Stacker.MaxSize)
             {
                 Context.State = Define.State.Wait;
             }

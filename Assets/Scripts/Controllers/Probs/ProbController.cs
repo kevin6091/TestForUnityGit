@@ -1,15 +1,23 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UIElements;
 
 public abstract class ProbController : MonoBehaviour
 {
+    enum EventType
+    {
+        END,
+    }
 
     protected StateMachine _stateMachine = null;
     public StateMachine StateMachine { get { return _stateMachine; } private set { _stateMachine = value; } }
     public NavMeshObstacle Obstacle { get; private set; } = null;
+
+    Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();
 
     public Define.ProbType ProbType { get; protected set; } = Define.ProbType.END;
 
@@ -35,5 +43,10 @@ public abstract class ProbController : MonoBehaviour
         Obstacle = gameObject.GetOrAddComponent<NavMeshObstacle>();
 
         Obstacle.carving = true;
+
+        for(int i = 0; i < (int)EventType.END; ++i)
+        {
+            Events.Add((EventType)i, null);
+        }
     }
 }
