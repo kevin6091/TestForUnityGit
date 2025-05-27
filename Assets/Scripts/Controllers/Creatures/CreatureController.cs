@@ -65,6 +65,8 @@ public abstract class CreatureController : MonoBehaviour
         Agent = gameObject.GetOrAddComponent<NavMeshAgent>();
         Target = gameObject.GetOrAddComponent<TargetHolder>();
         Stat = gameObject.GetOrAddComponent<Stat>();
+
+        Agent.acceleration = 100f;
     }
 
     public virtual void LateInit()
@@ -156,6 +158,7 @@ public abstract class CreatureController : MonoBehaviour
             return;
         }
 
+        Agent.isStopped = true;
         Agent.ResetPath(); 
     }
 

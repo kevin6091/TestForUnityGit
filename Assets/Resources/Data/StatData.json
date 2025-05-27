@@ -4,19 +4,19 @@
       "level": "1",
       "maxStackSize": "3",
       "moveSpeed": "3f",
-      "rotateSpeed": "500f"
+      "rotateSpeed": "1000f"
     },
     {
       "level": "2",
       "maxStackSize": "4",
       "moveSpeed": "4f",
-      "rotateSpeed": "500f"
+      "rotateSpeed": "1000f"
     },
     {
       "level": "3",
       "maxStackSize": "5",
       "moveSpeed": "5f",
-      "rotateSpeed": "500f"
+      "rotateSpeed": "1000f"
     }
   ]
 }
