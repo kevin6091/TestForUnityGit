@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,7 +8,6 @@ using static UnityEngine.GraphicsBuffer;
 public abstract class Work : MonoBehaviour
 {
     [field : SerializeField] public float WorkRange { get; protected set; }
-    public Coroutine MoveToWorkCoroutine { get; set; } = null;
     public Stacker Stacker { get; set; }
     public Func<bool> ConditionCheck { get; set; } = null;
     protected List<Work> NextWorks = new List<Work>();
@@ -28,28 +28,32 @@ public abstract class Work : MonoBehaviour
         yield break;
     }
 
-    public IEnumerator Co_PrepareWorkRoutine(EmployeeController employee, IEnumerator employeeEscapeRoutine)
+    public IEnumerator Co_PrepareWorkRoutine(EmployeeController employee)
     {
         yield return null;
 
         employee.Target.TargetObj = gameObject;
         employee.State = Define.State.Move;
         employee.Target.Range = WorkRange = 0.5f;
+        
+        void OnEmployeeTargetReached() // Employee가 Work에 도착했다는 콜백함수
+        {
+            StartCoroutine(Co_WorkRoutine(employee.Co_WorkDoenRoutine(), employee));
+            employee.Events[EmployeeController.EventType.TargetReached] -= OnEmployeeTargetReached;
+            CoroutineHelper.MyStopCoroutine(this, Co_PrepareWorkRoutine(null));
+            return;
+        }
+
+        employee.Events[EmployeeController.EventType.TargetReached] += OnEmployeeTargetReached;
 
         while (true)
         {
             if(ConditionCheck() == false)
             {
-                StartCoroutine(employeeEscapeRoutine);
-                StopCoroutine(MoveToWorkCoroutine);
-                AddWork();
-                yield break;
-            }
-
-            if ((transform.position - employee.transform.position).magnitude <= WorkRange + 0.1f)
-            {
-                StartCoroutine(this.Co_WorkRoutine(employeeEscapeRoutine, employee));
-
+                StartCoroutine(employee.Co_WorkEscapeRoutine()); // Employee가 일을 뺏겼기 때문에 탈출루틴을 수행한다
+                CoroutineHelper.MyStopCoroutine(this, Co_PrepareWorkRoutine(null)); // Work준비 과정을 멈춘다.
+                AddWork(); // 현재 Employee가 일을 못하는 상황이니 다시 Work큐에 추가한다.
+                employee.Events[EmployeeController.EventType.TargetReached] -= OnEmployeeTargetReached; // 콜백함수를 해제한다.
                 yield break;
             }
 
