@@ -7,7 +7,6 @@ public class GeneratorController : ProbController
 {
     public Stacker Stacker { get; private set; } = null;
     public float GenerateSpeed { get; set; } = 0.5f;
-    public int MaxCount { get; set; } = 6;
     private Coroutine _coroutine = null;
 
     [field: SerializeField] Work BugerGenerator { get; set; } = null;
@@ -59,7 +58,7 @@ public class GeneratorController : ProbController
                 continue;
             }
 
-            if (!p.Stacker.IsEmpty && (Stacker.ItemType != p.Stacker.ItemType || p.MaxCount <= p.Stacker.Count))
+            if (!p.Stacker.IsEmpty && (Stacker.ItemType != p.Stacker.ItemType || p.Stat.MaxStackSize <= p.Stacker.Count))
             // Cannot push Item to Player
             {
                 continue;

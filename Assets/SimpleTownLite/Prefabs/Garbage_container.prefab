@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4094997675153924781}
   - component: {fileID: 1115627329450061064}
   - component: {fileID: 2927188492725672386}
-  - component: {fileID: 442538539261023836}
   - component: {fileID: 8744761711187162282}
   m_Layer: 0
   m_Name: Garbage_container
@@ -87,20 +86,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &442538539261023836
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3719843674073987095}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1812554607345886984, guid: 5a550045fe5b52643b4c76964b15ef4d, type: 3}
 --- !u!95 &8744761711187162282
 Animator:
   serializedVersion: 5

@@ -13,10 +13,14 @@ class GarbageCanController : ProbController
     [SerializeField]
     private Transform _targetTransform = null;
 
+    public Animator Anim { get; private set; } = null;
+
     private const float _lerpTime = 0.2f;
     public override void Init()
     {
         base.Init();
+
+        Anim = transform.GetComponentInChildren<Animator>();
 
         if(_targetTransform == null)
         {
@@ -40,6 +44,8 @@ class GarbageCanController : ProbController
 
             _currentCoroutine = StartCoroutine(Co_DeleteItem(stacker));
         }
+
+        Anim.CrossFade("OPEN", 0.2f);
     }
 
     public void OnTriggerExit(Collider other)
@@ -49,6 +55,8 @@ class GarbageCanController : ProbController
             StopCoroutine(_currentCoroutine);
             _currentCoroutine = null;
         }
+
+        Anim.CrossFade("CLOSE", 0.2f);
     }
 
     public IEnumerator Co_DeleteItem(Stacker stacker)

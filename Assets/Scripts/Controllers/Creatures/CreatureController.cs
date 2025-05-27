@@ -13,6 +13,7 @@ public abstract class CreatureController : MonoBehaviour
     public enum EventType
     {
         TargetReached,
+        Leave,
         END,
     }
 
