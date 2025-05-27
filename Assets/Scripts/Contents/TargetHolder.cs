@@ -9,14 +9,23 @@ public class TargetHolder : MonoBehaviour
 {
     public enum EventType
     {
-        TargetReached,
+        TargetChanged,
         END,
     }
 
     [SerializeField]
     private GameObject _targetobj = null;
-    public GameObject TargetObj { get { return _targetobj; } set { _targetobj = value; Events[EventType.TargetReached]?.Invoke(); } }
-    public Vector3 Offset { get; set; } = Vector3.zero;
+    public GameObject TargetObj { 
+        get { return _targetobj; } 
+        set { _targetobj = value; Events[EventType.TargetChanged]?.Invoke(); } 
+    }
+
+    Vector3 _offset = Vector3.zero;
+    public Vector3 Offset 
+    { 
+        get { return _offset; } 
+        set { _offset = value; Events[EventType.TargetChanged]?.Invoke(); } 
+    }
     public float Range { get; set; } = 0.0f;
 
     public Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();

@@ -17,8 +17,8 @@ public class StateMoveCustomer : StateCustomer
         Context.LeanStacker(Quaternion.Euler(new Vector3(-5f, 0f, 0f)), 0.2f);
         Context.SetDestinationToTarget();
 
-        Context.Target.Events[TargetHolder.EventType.TargetReached] -= OnTargetChanged;
-        Context.Target.Events[TargetHolder.EventType.TargetReached] += OnTargetChanged;
+        Context.Target.Events[TargetHolder.EventType.TargetChanged] -= OnTargetChanged;
+        Context.Target.Events[TargetHolder.EventType.TargetChanged] += OnTargetChanged;
     }
 
     public override void Execute()
@@ -43,7 +43,7 @@ public class StateMoveCustomer : StateCustomer
         Context.LeanStacker(Quaternion.identity, 0.1f, 0.15f);
         Context.Agent.ResetPath();
 
-        Context.Target.Events[TargetHolder.EventType.TargetReached] -= OnTargetChanged;
+        Context.Target.Events[TargetHolder.EventType.TargetChanged] -= OnTargetChanged;
     }
 
     private void OnTargetChanged()
