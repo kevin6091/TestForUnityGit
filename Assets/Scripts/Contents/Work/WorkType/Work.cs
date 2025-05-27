@@ -7,7 +7,7 @@ using static UnityEngine.GraphicsBuffer;
 
 public abstract class Work : MonoBehaviour
 {
-    [field : SerializeField] public float WorkRange { get; protected set; }
+    [field: SerializeField] public float WorkRange { get; protected set; }
     public Stacker Stacker { get; set; }
     public Func<bool> ConditionCheck { get; set; } = null;
     protected List<Work> NextWorks = new List<Work>();
@@ -35,7 +35,7 @@ public abstract class Work : MonoBehaviour
         employee.Target.TargetObj = gameObject;
         employee.State = Define.State.Move;
         employee.Target.Range = WorkRange = 0.5f;
-        
+
         void OnEmployeeTargetReached() // Employee가 Work에 도착했다는 콜백함수
         {
             StartCoroutine(Co_WorkRoutine(employee.Co_WorkDoenRoutine(), employee));
@@ -48,7 +48,7 @@ public abstract class Work : MonoBehaviour
 
         while (true)
         {
-            if(ConditionCheck() == false)
+            if (ConditionCheck() == false)
             {
                 StartCoroutine(employee.Co_WorkEscapeRoutine()); // Employee가 일을 뺏겼기 때문에 탈출루틴을 수행한다
                 CoroutineHelper.MyStopCoroutine(this, Co_PrepareWorkRoutine(null)); // Work준비 과정을 멈춘다.
