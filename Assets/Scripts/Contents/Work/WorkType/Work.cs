@@ -32,12 +32,10 @@ public abstract class Work : MonoBehaviour
     {
         if(ConditionCheck() == false)
         {
+            StartCoroutine(employee.Co_WorkEscapeRoutine()); // Employee가 일을 뺏겼기 때문에 탈출루틴을 수행한다
+            AddWork(); // 현재 Employee가 일을 못하는 상황이니 다시 Work큐에 추가한다.
             yield break;
         }
-
-        employee.Target.TargetObj = gameObject;
-        employee.State = Define.State.Move;
-        employee.Target.Range = WorkRange = 0.5f;
 
         void OnEmployeeTargetReached() // Employee가 Work에 도착했다는 콜백함수
         {
@@ -47,6 +45,9 @@ public abstract class Work : MonoBehaviour
             return;
         }
 
+        employee.Target.TargetObj = gameObject;
+        employee.State = Define.State.Move;
+        employee.Target.Range = WorkRange = 0.5f;
         employee.Events[EmployeeController.EventType.TargetReached] += OnEmployeeTargetReached;
 
         while (true)
@@ -54,7 +55,6 @@ public abstract class Work : MonoBehaviour
             if (ConditionCheck() == false)
             {
                 StartCoroutine(employee.Co_WorkEscapeRoutine()); // Employee가 일을 뺏겼기 때문에 탈출루틴을 수행한다
-                CoroutineHelper.MyStopCoroutine(this, Co_PrepareWorkRoutine(null)); // Work준비 과정을 멈춘다.
                 AddWork(); // 현재 Employee가 일을 못하는 상황이니 다시 Work큐에 추가한다.
                 employee.Events[EmployeeController.EventType.TargetReached] -= OnEmployeeTargetReached; // 콜백함수를 해제한다.
                 yield break;
