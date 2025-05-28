@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StackerPopCollider : MonoBehaviour
+public class StackerCollider_Pop : MonoBehaviour
 {
     void Start()
     {

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StackerPushCollider : MonoBehaviour
+public class StackerCollider_Push : MonoBehaviour
 {
     PlayerController _playerController = null;
     PlayerController PlayerController 
