@@ -9,6 +9,7 @@ namespace Define
         Die,
         Move,
         Idle,
+        Angry,
         Work,
         Wait,
         Corrupt,
