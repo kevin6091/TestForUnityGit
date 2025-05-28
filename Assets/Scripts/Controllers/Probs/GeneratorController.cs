@@ -20,6 +20,8 @@ public class GeneratorController : ProbController
         StateMachine.RegisterState<StateWaitGenerator>(Define.State.Wait, this);
         State = Define.State.Idle;
 
+        Stacker.MaxSize = 10;
+
         // Work Init
         BugerGenerator.Stacker = Stacker;
         BugerGenerator.ConditionCheck = IsStackerEmpty;

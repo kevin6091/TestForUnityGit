@@ -67,12 +67,17 @@ class GarbageCanController : ProbController
         while(!stacker.IsEmpty)
         {
             GameObject gameObject = stacker.Pop();
-            StartCoroutine(Co_MoveToPoint(gameObject, _targetTransform, lerpTime));
-            Managers.Item.DestoyItem(gameObject, lerpTime);
+
+            if(gameObject != null)
+            {
+                StartCoroutine(Co_MoveToPoint(gameObject, _targetTransform, lerpTime));
+                Managers.Item.DestoyItem(gameObject, lerpTime);
+            }
             
             yield return new WaitForSeconds(coolTime);
         }
-        yield return null;
+
+        yield break;
     }
 
     public IEnumerator Co_MoveToPoint(GameObject gameObject, Transform targetTransform, float lerpTime) 
@@ -90,7 +95,7 @@ class GarbageCanController : ProbController
             float ratio = Mathf.Min(accTime / maxTime, 1f);
 
             Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
-            Vector3 targetPos = gameObject.transform.parent.position + curAdditonalForce;
+            Vector3 targetPos = targetTransform.position + curAdditonalForce;
             gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
 
             if (ratio >= 1f - Mathf.Epsilon)

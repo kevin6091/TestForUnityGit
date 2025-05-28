@@ -69,10 +69,22 @@ public class ItemManager : BaseManager
         {
             return false;
         }
+        Item item = itemObject.GetComponent<Item>();
+        if (item == null)
+        {
+            return false;
+        }
 
-        Items.Remove(itemObject);
-        Managers.Resource.Destroy(itemObject, time);
+        item.StartCoroutine(Co_Remove(itemObject, time));   
 
         return true;
+    }
+
+    private IEnumerator Co_Remove(GameObject gameObject, float time = 0f)
+    {
+        yield return new WaitForSeconds(time);
+
+        Items.Remove(gameObject);
+        Managers.Resource.Destroy(gameObject, time);
     }
 }
