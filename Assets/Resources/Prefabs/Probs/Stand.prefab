@@ -78,8 +78,8 @@ Transform:
   - {fileID: 5961858584711302123}
   - {fileID: 639986105424844427}
   - {fileID: 8909817162140736019}
-  - {fileID: 862853865796020283}
   - {fileID: 2766985138265348053}
+  - {fileID: 493122675625767135}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -95,8 +95,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf63464862914c54e8ec0a8f8014e2d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <BugerServing_Stand>k__BackingField: {fileID: 3090426981827516599}
-  <Counter>k__BackingField: {fileID: 0}
+  <NextWork_BugerServing_Stand>k__BackingField: {fileID: 2868216296109604947}
+  <Work_Counter>k__BackingField: {fileID: 0}
 --- !u!1001 &625996527532442442
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -110,7 +110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3371422423275820191, guid: 873c307f16efc2e44ad105ca2098474b, type: 3}
       propertyPath: m_RootOrder
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3371422423275820191, guid: 873c307f16efc2e44ad105ca2098474b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -295,7 +295,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5399714532669883383, guid: 061d8433180ee410c876e592b338cc0b, type: 3}
   m_PrefabInstance: {fileID: 1752855771832977436}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &4487697725452706763
+--- !u!1001 &3704514420520188719
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -304,7 +304,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
       propertyPath: m_RootOrder
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
       propertyPath: m_LocalPosition.x
@@ -348,19 +348,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7441053646242860018, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
       propertyPath: m_Name
-      value: BugerServing_Stand
+      value: NextWork_BugerServing_Stand
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
---- !u!4 &862853865796020283 stripped
+--- !u!4 &493122675625767135 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3872805722055494640, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
-  m_PrefabInstance: {fileID: 4487697725452706763}
+  m_PrefabInstance: {fileID: 3704514420520188719}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3090426981827516599 stripped
+--- !u!114 &2868216296109604947 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1487568565823568764, guid: 5dc2e51483facf147b8f9ed050741150, type: 3}
-  m_PrefabInstance: {fileID: 4487697725452706763}
+  m_PrefabInstance: {fileID: 3704514420520188719}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1

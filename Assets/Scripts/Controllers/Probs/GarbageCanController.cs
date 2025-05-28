@@ -15,6 +15,8 @@ class GarbageCanController : ProbController
 
     public Animator Anim { get; private set; } = null;
 
+    [field: SerializeField] Work NextWork_Trash { get; set; } = null;
+
     public override void Init()
     {
         base.Init();
@@ -25,6 +27,8 @@ class GarbageCanController : ProbController
         {
             Debug.Log("TargetTransform is Null!");
         }
+
+        // Work Init
     }
 
     protected override void Update()
@@ -37,7 +41,7 @@ class GarbageCanController : ProbController
     {
         if (other.gameObject.tag == "Player")
         {
-            Stacker stacker = other.gameObject.GetComponentInChildren<Stacker>();
+            Stacker stacker = ((GameScene)Managers.Scene.CurrentScene).GamePlayer.Stacker;
             if (stacker == null)
                 return;
 

@@ -8,6 +8,8 @@ public class TableController : ProbController
     public Stacker Stacker { get; private set; } = null;
     private List<ObjectHolder> _holders = new List<ObjectHolder>();
 
+    [field: SerializeField] Work Work_Trash { get; set; } = null;
+
     public override void Init()
     {
         base.Init();
@@ -25,6 +27,15 @@ public class TableController : ProbController
 
         ProbType = Define.ProbType.Table;
         State = Define.State.Idle;
+
+        // Work Init
+        Work_Trash.ConditionCheck = IsTrashEmpty;
+    }
+
+    public bool IsTrashEmpty()
+    {
+        // Test
+        return false;
     }
 
     public void OnLeaveCustomer()
