@@ -33,6 +33,40 @@ namespace Data
 
     #endregion
 
+    #region Event
+    [Serializable]
+    public struct Event
+    {
+        public string sceneName;
+        public float coolTime;
+        public string eventName;
+    }
+
+    [Serializable]
+    public struct EventData : ILoader<Define.Events, Vector2>
+    {
+        public List<Event> events;
+
+        public Dictionary<Define.Events, Vector2> MakeDict()
+        {
+            Dictionary<Define.Events, Vector2> dict = new Dictionary<Define.Events, Vector2>();
+            Define.Scene scene = Managers.Scene.CurrentScene.SceneType;
+
+            List<Event> curSceneEvents = events.FindAll(item => item.sceneName == scene.ToString());
+
+
+            foreach (Event myEvent in curSceneEvents)
+            {
+                Define.Events eventType = (Define.Events)Enum.Parse(typeof(Define.Events), myEvent.eventName);
+                dict.Add(eventType, new Vector2(myEvent.coolTime, myEvent.coolTime));
+            }
+
+            return dict;
+        }
+    }
+
+    #endregion
+
     #region PlayData
 
     [Serializable]
@@ -69,8 +103,6 @@ namespace Data
         public Infra Infra;
         public Upgrade Upgrade;
         public Resource Resource;
-
-
     }
 
     #endregion

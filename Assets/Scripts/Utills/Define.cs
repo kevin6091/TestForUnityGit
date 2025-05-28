@@ -129,7 +129,8 @@ namespace Define
     public enum Events
     {
         MoneyGain,
-        CustomerLeave,
+        GemGain,
+        CustomerUsePhone,
         END,
     }
 }

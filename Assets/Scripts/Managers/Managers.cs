@@ -26,6 +26,7 @@ public class Managers : MonoBehaviour
     private EmployeeManager _employee = new EmployeeManager();
     private WorkManager _work = new WorkManager();
     private WorkMediator _workMediator = new WorkMediator();
+    private WorldEventManager _worldEvent = new WorldEventManager();
     
     private static Managers Instance { get { Init(); return s_instance; } }
     public static DataManager Data { get { return Instance._data; } }
@@ -45,6 +46,7 @@ public class Managers : MonoBehaviour
     public static EmployeeManager Employee { get { return Instance._employee; } }
     public static WorkManager Work { get { return Instance._work; } }
     private WorkMediator WorkMediator { get { return Instance._workMediator; } }
+    private static WorldEventManager WorldEvent { get { return Instance._worldEvent; } }
 
     void Start()
     {
@@ -57,6 +59,12 @@ public class Managers : MonoBehaviour
         Path.OnUpdate();
         WorkMediator.OnUpdate();
         Event.OnUpdate();
+        WorldEvent.OnUpdate();
+    }
+
+    public static void OnSceneChanged()
+    {
+        WorldEvent.OnSceneChanged();
     }
 
     static void Init()
@@ -90,6 +98,7 @@ public class Managers : MonoBehaviour
         Input.Init();
         Item.Init();
         WorkMediator.Init();
+        WorldEvent.Init();
         Sequence.Init();
         Prob.Init();
     }
