@@ -13,6 +13,7 @@ namespace Define
         Wait,
         Corrupt,
         Eat,
+        UsePhone,
         END,
     }
 
