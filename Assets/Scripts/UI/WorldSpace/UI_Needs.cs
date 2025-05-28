@@ -18,7 +18,23 @@ public class UI_Needs : UI_World
         BackGround,
     }
 
-    Needs _needs = null;
+    private Needs _needs = null;
+
+    public void SetUpNeeds(Needs needs)
+    {
+        if(_needs != null)
+        {
+            _needs.enoughEvent -= OnEnoughNeeds;
+        }
+
+        _needs = needs;
+
+        if (_needs != null)
+        {
+            _needs.enoughEvent -= OnEnoughNeeds;
+            _needs.enoughEvent += OnEnoughNeeds;
+        }
+    }
 
     public override void Init()
     {       
@@ -26,9 +42,7 @@ public class UI_Needs : UI_World
         Bind<Image>(typeof(Images));
 
         Image itemIcon = GetImage((int)Images.ItemIcon);
-
-        _needs = transform.parent.GetComponent<CustomerController>().Needs;
-        _needs.enoughEvent += OnEnoughNeeds;
+        gameObject.SetActive(false);
     }
 
     private void Update()
@@ -39,6 +53,12 @@ public class UI_Needs : UI_World
 
         Text numberText = GetText((int)Texts.NumberText);
         numberText.text = $"{_needs.NumNeeds}";
+    }
+
+    private void OnEnable()
+    {
+        StartCoroutine(Co_FadeinImage((int)Images.ItemIcon, 0.2f));
+        StartCoroutine(Co_FadeinImage((int)Images.BackGround, 0.2f));
     }
 
     private void OnEnoughNeeds()

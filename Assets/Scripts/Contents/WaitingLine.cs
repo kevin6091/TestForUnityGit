@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 
 public class WaitingLine : MonoBehaviour
@@ -15,13 +16,20 @@ public class WaitingLine : MonoBehaviour
 
     public Action topReachedEvents;
 
-    public bool IsTopReached()
+    private void SubscribeTopCreature()
     {
-        if (IsEmpty)
-            return false;
+        if(IsEmpty)
+        {
+            return;
+        }
 
-        CreatureController creature = _lineObjects.First.Value;
-        return creature.IsReachedTarget();
+        _lineObjects.First.Value.Events[CreatureController.EventType.TargetReached] -= OnTopCreatureReached;
+        _lineObjects.First.Value.Events[CreatureController.EventType.TargetReached] += OnTopCreatureReached;
+    }
+
+    private void OnTopCreatureReached()
+    {
+        topReachedEvents?.Invoke();
     }
 
     public CreatureController Peek()
@@ -38,9 +46,14 @@ public class WaitingLine : MonoBehaviour
     {
         creature.Target.TargetObj = gameObject;
         creature.Target.Offset = Offset * Count;
-        creature.State = Define.State.Move;
+        creature.State = Define.State.Move;       
 
         _lineObjects.AddLast(creature);
+
+        if (_lineObjects.Count == 1)
+        {
+            SubscribeTopCreature();
+        }
     }
 
     public CreatureController Dequeue()
@@ -58,7 +71,13 @@ public class WaitingLine : MonoBehaviour
         {
             customerController.Target.Offset -= Offset;
             customerController.State = Define.State.Move;
-        }             
+        }
+        creature.Events[CreatureController.EventType.TargetReached] -= OnTopCreatureReached;
+
+        if(_lineObjects.Count > 0)
+        {
+            SubscribeTopCreature();
+        }
 
         return creature;
     }

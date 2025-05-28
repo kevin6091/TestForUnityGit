@@ -14,27 +14,16 @@ public class StateIdleStand : StateStand
     CustomerController TopCustomer
     {
         get { return _topCustomer; }
-        set
-        {
-            if (_topCustomer != null)
-            {
-                _topCustomer.Events[CustomerController.EventType.TargetReached] -= OnTopCustomerReached;
-            }
-
-            _topCustomer = value;
-
-            if (_topCustomer != null)
-            {
-                _topCustomer.Events[CustomerController.EventType.TargetReached] -= OnTopCustomerReached;
-                _topCustomer.Events[CustomerController.EventType.TargetReached] += OnTopCustomerReached;
-            }
-        }
+        set { _topCustomer = value; }
     }
 
     public override void Enter()
     {
         base.Enter();
         FindTopCustomer();
+
+        Context.WaitingLine.topReachedEvents -= OnTopCustomerReached;
+        Context.WaitingLine.topReachedEvents += OnTopCustomerReached;
     }
 
     public override void Execute()
@@ -46,6 +35,9 @@ public class StateIdleStand : StateStand
     public override void Exit()
     {
         base.Exit();
+
+        TopCustomer = null;
+        Context.WaitingLine.topReachedEvents -= OnTopCustomerReached;
     }
 
     private void FindTopCustomer()
@@ -61,6 +53,7 @@ public class StateIdleStand : StateStand
 
     void OnTopCustomerReached()
     {
+        TopCustomer.SetActiveUINeeds(true);
         Context.StartCoroutine(Co_TransferToCustomer());
     }
 
@@ -89,6 +82,7 @@ public class StateIdleStand : StateStand
                 if (TopCustomer.Needs.IsEnough)
                 {
                     Context.WaitingLine.Dequeue();
+                    TopCustomer.SetActiveUINeeds(false);
                     TopCustomer = null;
                     yield break;
                 }

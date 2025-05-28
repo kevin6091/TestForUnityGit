@@ -9,7 +9,34 @@ public class CustomerController : CreatureController
 {
     IKController _IKController = null;
     public Stacker Stacker { get; private set; } = null;
-    public Needs Needs { get; private set; } = null;
+
+    private Needs _needs = null;
+    public Needs Needs
+    {
+        get { return _needs; }
+        set
+        {
+            _needs = value;
+            if(_UI_Needs != null)
+            {
+                _UI_Needs.SetUpNeeds(Needs);
+            }
+        }
+    }
+
+    private UI_Needs _UI_Needs = null;
+    public UI_Needs UI_Needs
+    {
+        get { return _UI_Needs; }
+        set
+        {
+            _UI_Needs = value;
+            if (_UI_Needs != null)
+            {
+                _UI_Needs.SetUpNeeds(Needs);
+            }
+        }
+    }
 
     public override void Init()
     {
@@ -31,7 +58,7 @@ public class CustomerController : CreatureController
 
         Agent.radius = 0.1f;
 
-        Managers.UI.MakeWorldSpaceUI<UI_Needs>(transform);
+        UI_Needs = Managers.UI.MakeWorldSpaceUI<UI_Needs>(transform);
 
         //  Sync Hand Socket Stacker
         for (int i = 0; i < transform.childCount; ++i)
@@ -75,6 +102,11 @@ public class CustomerController : CreatureController
             curWeight = Mathf.Min(curWeight + Time.deltaTime * 5f, 1f);
             _IKController.Weight = curWeight;
         }
+    }
+
+    public void SetActiveUINeeds(bool isActive)
+    {
+        UI_Needs.gameObject.SetActive(isActive);
     }
 
     public IEnumerator Co_FindEmptyTable()
