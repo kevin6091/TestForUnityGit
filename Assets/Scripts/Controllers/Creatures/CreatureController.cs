@@ -117,7 +117,7 @@ public abstract class CreatureController : MonoBehaviour
         }
     }
 
-    //  TODO: UnreadyMthod Make it ( IEnumerator Co_MovePath(NavMeshPath path) )
+    //  TODO: UnreadyMthod Make it (IEnumerator Co_MovePath(NavMeshPath path))
     //public IEnumerator Co_MovePath(NavMeshPath path)
     //{
     //    int cornerIdx = 0;

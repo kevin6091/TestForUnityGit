@@ -45,7 +45,7 @@ public class PlayerController : CreatureController
 
         for(int i = 0; i < 10; ++i)
         {
-            Item trash = Managers.Item.CreateItem(Define.ItemType.Trash);
+            Item trash = Managers.Item.CreateItem(Define.ItemType.Money);
             Stacker.Push(trash.gameObject);
         }
 

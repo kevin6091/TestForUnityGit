@@ -15,7 +15,6 @@ class GarbageCanController : ProbController
 
     public Animator Anim { get; private set; } = null;
 
-    private const float _lerpTime = 0.2f;
     public override void Init()
     {
         base.Init();
@@ -43,9 +42,9 @@ class GarbageCanController : ProbController
                 return;
 
             _currentCoroutine = StartCoroutine(Co_DeleteItem(stacker));
-        }
 
-        Anim.CrossFade("OPEN", 0.2f);
+            Anim.CrossFade("OPEN", 0.2f);
+        }
     }
 
     public void OnTriggerExit(Collider other)
@@ -53,23 +52,26 @@ class GarbageCanController : ProbController
         if (other.gameObject.tag == "Player")
         {
             StopCoroutine(_currentCoroutine);
-            _currentCoroutine = null;
-        }
 
-        Anim.CrossFade("CLOSE", 0.2f);
+            _currentCoroutine = null;
+
+            Anim.CrossFade("CLOSE", 0.2f);
+        }
     }
 
     public IEnumerator Co_DeleteItem(Stacker stacker)
     {
+        const float coolTime = 0.1f;
+        const float lerpTime = 0.2f;
+
         while(!stacker.IsEmpty)
         {
             GameObject gameObject = stacker.Pop();
-            CoroutineHelper.MyStartCoroutine(gameObject, Co_MoveToPoint(gameObject, _targetTransform, _lerpTime), false);
-            Managers.Item.DestoyItem(gameObject, _lerpTime);
+            StartCoroutine(Co_MoveToPoint(gameObject, _targetTransform, lerpTime));
+            Managers.Item.DestoyItem(gameObject, lerpTime);
             
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(coolTime);
         }
-
         yield return null;
     }
 
@@ -80,25 +82,24 @@ class GarbageCanController : ProbController
         float maxTime = lerpTime;
 
         Vector3 startPos = gameObject.transform.position;
-        Vector3 targetPos = targetTransform.position;
-
         Vector3 additionalForce = new Vector3(0f, 2f, 0);
 
-        while (true)
+        while (gameObject != null)
         {
             accTime += Time.deltaTime;
             float ratio = Mathf.Min(accTime / maxTime, 1f);
-            Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
 
-            gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio) + curAdditonalForce;
+            Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
+            Vector3 targetPos = gameObject.transform.parent.position + curAdditonalForce;
+            gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
 
             if (ratio >= 1f - Mathf.Epsilon)
-                break;
+            {
+                yield break;
+            }
 
             yield return null;
         }
-        
-        yield break;
     }
 }
 
