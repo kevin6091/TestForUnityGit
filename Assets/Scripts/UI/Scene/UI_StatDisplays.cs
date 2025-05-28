@@ -16,8 +16,8 @@ public class UI_StatDisplays : UI_Base
     {
         Bind<GameObject>(typeof(GameObjects));
 
-        Managers.Event.SubscribeManual(Define.Events.MoneyGain, OnMoneyChanged);
-        Managers.Event.SubscribeManual(Define.Events.GemGain, OnGemChanged);
+        Managers.Event.Subscribe(Define.Events.MoneyGain, OnMoneyChanged);
+        Managers.Event.Subscribe(Define.Events.GemGain, OnGemChanged);
 
         Sprite[] sprites = Resources.LoadAll<Sprite>("Sprites/Icon/icons");
         Sprite moneySprite = sprites.FirstOrDefault(s => s.name == "icons_17");
