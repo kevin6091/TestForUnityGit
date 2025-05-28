@@ -9,7 +9,7 @@ using UnityEngine;
 
 class GarbageCanController : ProbController
 {
-    private Coroutine _currentCoroutine = null;
+    private Coroutine _coroutineHandle = null;
     [SerializeField]
     private Transform _targetTransform = null;
 
@@ -41,7 +41,7 @@ class GarbageCanController : ProbController
             if (stacker == null)
                 return;
 
-            _currentCoroutine = StartCoroutine(Co_DeleteItem(stacker));
+            _coroutineHandle = StartCoroutine(Co_DeleteItem(stacker));
 
             Anim.CrossFade("OPEN", 0.2f);
         }
@@ -51,9 +51,11 @@ class GarbageCanController : ProbController
     {
         if (other.gameObject.tag == "Player")
         {
-            StopCoroutine(_currentCoroutine);
-
-            _currentCoroutine = null;
+            if(_coroutineHandle != null)
+            {
+                StopCoroutine(_coroutineHandle);
+                _coroutineHandle = null;
+            }
 
             Anim.CrossFade("CLOSE", 0.2f);
         }
