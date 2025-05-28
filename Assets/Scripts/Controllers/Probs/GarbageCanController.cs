@@ -25,8 +25,8 @@ class GarbageCanController : ProbController
         {
             Debug.Log("TargetTransform is Null!");
         }
-
     }
+
     protected override void Update()
     {
     }

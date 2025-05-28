@@ -48,6 +48,12 @@ public class StateMoveCustomer : StateCustomer
 
     private void OnTargetChanged()
     {
+        if(null == Context.Target.TargetObj)
+        {
+            Context.State = Define.State.Idle;
+            return;
+        }
+
         Context.SetDestinationToTarget();
     }
 }

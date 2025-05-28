@@ -1,14 +1,146 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading;
+using System.Xml.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class Stacker : MonoBehaviour
 {
-    private Stack<GameObject> _stack = new Stack<GameObject>();
-    public int MaxSize { get; set; } = 999;
+    private List<Stack<GameObject>> _stacks = new List<Stack<GameObject>> { new Stack<GameObject>() };
+    public int MaxSize { get; set; } = 10;
+    private List<Vector3> Offsets { get; set; }
+    private List<Transform> Roots { get; set; }
+
+    private int NumLine { get { return _stacks.Count; } }
+    public int Count
+    {
+        get
+        {
+            int numElem = 0;
+
+            for (int i = 0; i < NumLine; ++i)
+            {
+                numElem += _stacks[i].Count;
+            }
+
+            return numElem;
+        }
+    }
+    public bool IsEmpty { get { return Count == 0; } }
+    private int LastIndex { get { return (Count % NumLine); } }
+    private int NextIndex { get { return (LastIndex + 1) % NumLine; } }
+
+    public void SetOffsets(List<Vector3> offsets)
+    {
+        if (offsets == null ||
+            offsets.Count == 0)
+        {
+            return;
+        }
+
+        Offsets = offsets;
+
+        GameObject[] objects = new GameObject[Count];
+        for (int i = 0; i < objects.Length; ++i)
+        {
+            objects[i] = Pop();
+        }
+
+        _stacks = new List<Stack<GameObject>>();
+        for (int i = 0; i < Offsets.Count; ++i)
+        {
+            _stacks.Add(new Stack<GameObject>());
+        }
+
+        for (int i = 0; i < objects.Length; ++i)
+        {
+            Push(objects[i]);
+        }
+
+        foreach (Transform root in Roots)
+        {
+            GameObject.Destroy(root.gameObject);
+        }
+        Roots.Clear();
+        for (int i = 0; i < Offsets.Count; ++i)
+        {
+            Transform root = new GameObject { name = $"Root{i + 1}"}.transform;
+            root.parent = transform;
+            root.localPosition = Offsets[i];
+            Roots.Add(root);
+        }
+
+        for (int i = 0; i < objects.Length; ++i)
+        {
+            if (objects[i] == null)
+            {
+                Debug.Log("Set Stack Error : null object");
+            }
+        }
+    }
+
+    private GameObject PeekNextIndex()
+    {
+        if (_stacks[NextIndex].Count == 0)
+        {
+            return null;
+        }
+
+        return _stacks[NextIndex].Peek();
+    }
+
+    private GameObject PopLastStack()
+    {
+        if (IsEmpty)
+        {
+            Debug.Log("Stacker Empty Pop Failed");
+            return null;
+        }
+
+        return _stacks[LastIndex].Pop();
+    }
+
+    private void PushNextStack(GameObject gameObject)
+    {
+        _stacks[NextIndex].Push(gameObject);
+    }
+
+    private Stack<GameObject> CurLine()
+    {
+        int minElem = MaxSize;
+        Stack<GameObject> minStack = null;
+
+        foreach (Stack<GameObject> stack in _stacks)
+        {
+            if (minElem > minStack.Count)
+            {
+                minElem = minStack.Count;
+                minStack = stack;
+            }
+        }
+
+        return minStack;
+    }
+
+    private Stack<GameObject> PreLine()
+    {
+        int minElem = MaxSize;
+        Stack<GameObject> minStack = null;
+
+        foreach (Stack<GameObject> stack in _stacks)
+        {
+            if (minElem > minStack.Count)
+            {
+                minElem = minStack.Count;
+                minStack = stack;
+            }
+        }
+
+        return minStack;
+    }
 
     /* Local Space Offsets */
     [SerializeField]
@@ -23,14 +155,14 @@ public class Stacker : MonoBehaviour
     public Action popEvent;
     public Action pushEvent;
     public Action emptyEvent;
-    
-    public StackerState State 
-    { 
+
+    public StackerState State
+    {
         get { return _state; }
         set
         {
             _state = value;
-            switch(_state)
+            switch (_state)
             {
                 case StackerState.IDLE:
                     break;
@@ -39,9 +171,6 @@ public class Stacker : MonoBehaviour
             }
         }
     }
-
-    public int Count { get { return _stack.Count; } }
-    public bool IsEmpty { get { return Count == 0; } }
 
     //  time == 물건을 하나씩 빼서 전달하는 시간
     public void TransferOtherStacker(Stacker other, float time)
@@ -52,7 +181,7 @@ public class Stacker : MonoBehaviour
     public enum StackerState
     {
         IDLE,
-        Lean, 
+        Lean,
     }
 
     private void Awake()
@@ -68,6 +197,14 @@ public class Stacker : MonoBehaviour
                 RightHandSocket = transform.GetChild(i);
             }
         }
+
+        Offsets = new List<Vector3> { Vector3.zero };
+        Roots =  new List<Transform>();
+
+        Transform root = new GameObject{ name = "Root"}.transform;
+        root.parent = transform;
+        root.localPosition = Vector3.zero;
+        Roots.Add(root);
     }
 
     private void Start()
@@ -95,10 +232,15 @@ public class Stacker : MonoBehaviour
 
         ItemType = newItemType;
 
-        Transform parent = transform;
-        if (!IsEmpty)
+        GameObject parentObject = PeekNextIndex();
+        Transform parent = null;
+        if (null == parentObject)
         {
-            parent = _stack.Peek().transform;
+            parent = Roots[NextIndex];
+        }
+        else
+        {
+            parent = PeekNextIndex().transform;
         }
 
         gameObject.transform.SetParent(parent);
@@ -107,19 +249,19 @@ public class Stacker : MonoBehaviour
         StartCoroutine(Co_MoveToStackingPosition(gameObject));
         StartCoroutine(Co_Lean(Quaternion.identity, 0.1f, 0f));
 
-        _stack.Push(gameObject);
+        PushNextStack(gameObject);
         pushEvent?.Invoke();
         return true;
     }
 
-    public GameObject Pop(Transform parent = null) 
+    public GameObject Pop(Transform parent = null)
     {
-        if(IsEmpty)
+        if (IsEmpty)
         {
             return null;
         }
 
-        GameObject gameObject = _stack.Pop();
+        GameObject gameObject = PopLastStack();
         popEvent?.Invoke();
         gameObject.transform.parent = parent;
 
@@ -134,20 +276,35 @@ public class Stacker : MonoBehaviour
 
     public IEnumerator Co_Lean(Quaternion targetRotation, float time, float waitTime)
     {
-        if(waitTime > 0f)
+        if (waitTime > 0f)
             yield return new WaitForSeconds(waitTime);
 
         Quaternion minRotate = Quaternion.Euler(new Vector3(0f, 0f, 0f));
-        GameObject[] objects = _stack.ToArray();
+
+        GameObject[] objects = new GameObject[Count];
+        int objectIdx = 0;
+
+        for (int i = 0; i < NumLine; ++i)
+        {
+
+            GameObject[] curObjects = _stacks[i].ToArray();
+
+            for (int j = 0; j < curObjects.Length; ++j)
+            {
+                objects[objectIdx++] = curObjects[j];
+            }
+        }
+
         Quaternion[] startRotates = new Quaternion[objects.Length];
         Quaternion[] targetRotates = new Quaternion[objects.Length];
 
-        for(int i = 0; i < objects.Length; ++i)
+        for (int j = 0; j < objects.Length; ++j)
         {
-            startRotates[i] = objects[i].transform.localRotation;
-            objects[i].transform.localRotation = Quaternion.identity;
-            targetRotates[i] = Quaternion.Slerp(minRotate, targetRotation, 10f / i);
+            startRotates[j] = objects[j].transform.localRotation;
+            objects[j].transform.localRotation = Quaternion.identity;
+            targetRotates[j] = Quaternion.Slerp(minRotate, targetRotation, 10f / j);
         }
+
 
         float accTime = 0f;
 
@@ -176,37 +333,26 @@ public class Stacker : MonoBehaviour
         float accTime = 0f;
         float maxTime = 0.2f;
 
-        //Vector3 startLocalPos = gameObject.transform.localPosition;
-        //float startWorldY = gameObject.transform.position.y;
-        //Vector3 additionalForce = new Vector3(0f, 2f, 0);
-
-        //while (true)
-        //{
-        //    accTime += Time.deltaTime;
-        //    float ratio = Mathf.Min(accTime / maxTime, 1f);
-
-        //    Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
-        //    gameObject.transform.localPosition = Vector3.Lerp(startLocalPos, _offsetFromParent, ratio);
-        //    gameObject.transform.position += curAdditonalForce;
-
-        //    if (ratio >= 1f - Mathf.Epsilon)
-        //    {
-        //        yield break;
-        //    }
-
-        //    yield return null;
-        //}
-
         Vector3 startPos = gameObject.transform.position;
         Vector3 additionalForce = new Vector3(0f, 2f, 0);
 
-        while (true)
+        while (gameObject != null)
         {
             accTime += Time.deltaTime;
             float ratio = Mathf.Min(accTime / maxTime, 1f);
 
             Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
-            Vector3 targetPos = gameObject.transform.parent.position + _offsetFromParent + curAdditonalForce;
+            Vector3 parentPos = Vector3.zero;
+            if (gameObject.transform.parent != null)
+            {
+                parentPos = gameObject.transform.parent.position;
+            }
+            else
+            {
+                yield break;
+            }
+
+            Vector3 targetPos = parentPos + _offsetFromParent + curAdditonalForce;
             gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
 
             if (ratio >= 1f - Mathf.Epsilon)
@@ -220,7 +366,7 @@ public class Stacker : MonoBehaviour
 
     private IEnumerator Co_TransferOtherStacker(Stacker other, float time)
     {
-        while(!IsEmpty &&
+        while (!IsEmpty &&
             other.MaxSize > other.Count)
         {
             other.Push(Pop());
