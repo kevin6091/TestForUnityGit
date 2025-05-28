@@ -29,6 +29,8 @@ public class PlayerController : CreatureController
 
         Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Drag)] -= JoyStickMove;
         Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Drag)] += JoyStickMove;
+        Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Up)] -= StopJoyStickMove;
+        Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Up)] += StopJoyStickMove;
 
         //  Sync Hand Socket Stacker
         for (int i = 0; i < transform.childCount; ++i)
@@ -73,9 +75,15 @@ public class PlayerController : CreatureController
 
         NavMeshAgent nma = GetComponent<NavMeshAgent>();
         nma.Move(moveDirection * Time.deltaTime * Stat.MoveSpeed);
-        transform.rotation = Quaternion.LookRotation(moveDirection);
+        transform.rotation =Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(moveDirection), 0.2f);
+
+        State = Define.State.Move;
     }
 
+    void StopJoyStickMove(object[] objects)
+    {
+        State = Define.State.Idle;
+    }
 
     public void OnKeyboard()
     {

@@ -30,7 +30,10 @@ public abstract class Work : MonoBehaviour
 
     public IEnumerator Co_PrepareWorkRoutine(EmployeeController employee)
     {
-        yield return null;
+        if(ConditionCheck() == false)
+        {
+            yield break;
+        }
 
         employee.Target.TargetObj = gameObject;
         employee.State = Define.State.Move;

@@ -34,12 +34,25 @@ public class StackerCollider_Push : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-
+        if(other.tag == "Player")
+            CoroutineHelper.MyStartCoroutine(this, Co_StackerPush(), false);
     }
 
-    private IEnumerator Co_Push()
+    private void OnTriggerExit(Collider other)
     {
-        // Todo : 메인 머지하고 수정
-        yield return null;
+        if (other.tag == "Player")
+            CoroutineHelper.MyStopCoroutine(this, Co_StackerPush());
+    }
+
+    private IEnumerator Co_StackerPush()
+    {
+        // Player -> StackerCollider
+        while (true)
+        {
+            if(PlayerController.Stacker.IsEmpty == false)
+                Stacker.Push(PlayerController.Stacker.Pop());
+
+            yield return new WaitForSeconds(0.1f);
+        }
     }
 }
