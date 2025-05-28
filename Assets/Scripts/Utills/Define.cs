@@ -126,6 +126,7 @@ namespace Define
     {
         MoneyGain,
         GemGain,
+        CustomerUsePhone,
         END,
     }
 }

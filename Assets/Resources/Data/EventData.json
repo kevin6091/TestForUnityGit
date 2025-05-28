@@ -1,0 +1,9 @@
+{
+  "events": [
+    {
+      "sceneName": "Game",
+      "coolTime": "10f",
+      "eventName": "CustomerUsePhone"
+    }
+  ]
+}
