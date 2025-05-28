@@ -10,6 +10,8 @@ public class StateCorruptTable : StateTable
     public override void Enter()
     {
         base.Enter();
+
+        //  TODO: RenderTrash, Chair Anim
     }
 
     public override void Execute()

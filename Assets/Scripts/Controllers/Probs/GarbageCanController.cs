@@ -9,21 +9,24 @@ using UnityEngine;
 
 class GarbageCanController : ProbController
 {
-    private Coroutine _currentCoroutine = null;
+    private Coroutine _coroutineHandle = null;
     [SerializeField]
     private Transform _targetTransform = null;
 
-    private const float _lerpTime = 0.2f;
+    public Animator Anim { get; private set; } = null;
+
     public override void Init()
     {
         base.Init();
+
+        Anim = transform.GetComponentInChildren<Animator>();
 
         if(_targetTransform == null)
         {
             Debug.Log("TargetTransform is Null!");
         }
-
     }
+
     protected override void Update()
     {
     }
@@ -38,7 +41,9 @@ class GarbageCanController : ProbController
             if (stacker == null)
                 return;
 
-            _currentCoroutine = StartCoroutine(Co_DeleteItem(stacker));
+            _coroutineHandle = StartCoroutine(Co_DeleteItem(stacker));
+
+            Anim.CrossFade("OPEN", 0.2f);
         }
     }
 
@@ -46,23 +51,35 @@ class GarbageCanController : ProbController
     {
         if (other.gameObject.tag == "Player")
         {
-            StopCoroutine(_currentCoroutine);
-            _currentCoroutine = null;
+            if(_coroutineHandle != null)
+            {
+                StopCoroutine(_coroutineHandle);
+                _coroutineHandle = null;
+            }
+
+            Anim.CrossFade("CLOSE", 0.2f);
         }
     }
 
     public IEnumerator Co_DeleteItem(Stacker stacker)
     {
+        const float coolTime = 0.1f;
+        const float lerpTime = 0.2f;
+
         while(!stacker.IsEmpty)
         {
             GameObject gameObject = stacker.Pop();
-            CoroutineHelper.MyStartCoroutine(gameObject, Co_MoveToPoint(gameObject, _targetTransform, _lerpTime), false);
-            Managers.Item.DestoyItem(gameObject, _lerpTime);
+
+            if(gameObject != null)
+            {
+                StartCoroutine(Co_MoveToPoint(gameObject, _targetTransform, lerpTime));
+                Managers.Item.DestoyItem(gameObject, lerpTime);
+            }
             
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(coolTime);
         }
 
-        yield return null;
+        yield break;
     }
 
     public IEnumerator Co_MoveToPoint(GameObject gameObject, Transform targetTransform, float lerpTime) 
@@ -72,25 +89,24 @@ class GarbageCanController : ProbController
         float maxTime = lerpTime;
 
         Vector3 startPos = gameObject.transform.position;
-        Vector3 targetPos = targetTransform.position;
-
         Vector3 additionalForce = new Vector3(0f, 2f, 0);
 
-        while (true)
+        while (gameObject != null)
         {
             accTime += Time.deltaTime;
             float ratio = Mathf.Min(accTime / maxTime, 1f);
-            Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
 
-            gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio) + curAdditonalForce;
+            Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
+            Vector3 targetPos = targetTransform.position + curAdditonalForce;
+            gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
 
             if (ratio >= 1f - Mathf.Epsilon)
-                break;
+            {
+                yield break;
+            }
 
             yield return null;
         }
-        
-        yield break;
     }
 }
 

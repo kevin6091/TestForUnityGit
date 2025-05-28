@@ -15,6 +15,7 @@ public class TableController : ProbController
         ObjectHolder[] holders = transform.GetComponentsInChildren<ObjectHolder>();
         foreach(ObjectHolder holder in holders)
         {
+            holder.LeavEvents += OnLeaveCustomer;
             _holders.Add(holder);
         }
 
@@ -26,12 +27,19 @@ public class TableController : ProbController
         State = Define.State.Idle;
     }
 
-    public void ClearSeat()
+    public void OnLeaveCustomer()
     {
-        foreach(ObjectHolder holder in _holders)
+        //  ToDo: Make Trash
+        //  Item trash = Managers.Item.CreateItem(Define.ItemType.Trash);
+        foreach (ObjectHolder holder in _holders)
         {
-            holder.HoldObject = null;
+            if(!holder.IsEmpty)
+            {
+                return;
+            }
         }
+
+        State = Define.State.Corrupt;
     }
 
     public static bool HasEmptySeat(ProbController prob)
@@ -50,7 +58,9 @@ public class TableController : ProbController
         foreach(ObjectHolder holder in table._holders)
         {
             if (holder.IsEmpty)
+            {
                 return true;
+            }
         }
 
         return false;
@@ -68,9 +78,4 @@ public class TableController : ProbController
 
         return null;
     }
-
-    //public static GameObject GetSeatObject(TableController controller)
-    //{
-
-    //}
 }

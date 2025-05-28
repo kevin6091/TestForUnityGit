@@ -59,14 +59,18 @@ public class GameScene : BaseScene
         GameObject generator3 = Managers.Prob.CreateProb(Define.ProbType.Generator);
 
         generator1.transform.position = new Vector3(0, 0, -2);
+        generator1.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
         generator2.transform.position = new Vector3(0, 0, 0);
+        generator2.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
         generator3.transform.position = new Vector3(0, 0, 2);
+        generator3.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
         #endregion
 
         #region GarbageCan
         GameObject can = Managers.Prob.CreateProb(Define.ProbType.GarbageCan);
 
-        can.transform.position = new Vector3(0, 0, 3);
+        can.transform.position = new Vector3(7, 0, 3);
+        can.transform.LookAt(can.transform.position + Vector3.right * -1f);
         #endregion
 
         #region Stand

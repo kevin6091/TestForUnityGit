@@ -21,4 +21,9 @@ public class StateIdleTable : StateTable
     {
         base.Exit();
     }
+
+    private void OnLeaveCustomer()
+    {
+
+    }
 }

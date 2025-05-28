@@ -6,8 +6,7 @@ using UnityEngine;
 public class GeneratorController : ProbController
 {
     public Stacker Stacker { get; private set; } = null;
-    public float GenerateSpeed { get; set; } = 0.5f;
-    public int MaxCount { get; set; } = 6;
+    public float GenerateSpeed { get; set; } = 2f;
     private Coroutine _coroutine = null;
 
     [field: SerializeField] Work BugerGenerator { get; set; } = null;
@@ -20,6 +19,13 @@ public class GeneratorController : ProbController
         StateMachine.RegisterState<StateIdleGenerator>(Define.State.Idle, this);
         StateMachine.RegisterState<StateWaitGenerator>(Define.State.Wait, this);
         State = Define.State.Idle;
+
+        Stacker.MaxSize = 10;
+
+        List<Vector3> offsets = new List<Vector3>();
+        offsets.Add(new Vector3(0f, 0f, 0.2f));
+        offsets.Add(new Vector3(0f, 0f, -0.2f));
+        Stacker.SetOffsets(offsets);
 
         // Work Init
         BugerGenerator.Stacker = Stacker;
@@ -59,7 +65,7 @@ public class GeneratorController : ProbController
                 continue;
             }
 
-            if (!p.Stacker.IsEmpty && (Stacker.ItemType != p.Stacker.ItemType || p.MaxCount <= p.Stacker.Count))
+            if (!p.Stacker.IsEmpty && (Stacker.ItemType != p.Stacker.ItemType || p.Stat.MaxStackSize <= p.Stacker.Count))
             // Cannot push Item to Player
             {
                 continue;
