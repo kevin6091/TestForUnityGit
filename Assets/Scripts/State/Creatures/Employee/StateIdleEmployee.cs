@@ -10,8 +10,11 @@ public class StateIdleEmployee : StateEmployee
     public override void Enter()
     {
         base.Enter();
-
+        AnimatorClipInfo[] info = Context.Anim.GetCurrentAnimatorClipInfo(0);
         Context.CrossfadeAnim("WAIT", 0.2f);
+        info = Context.Anim.GetCurrentAnimatorClipInfo(0);
+        int a = 0;
+        a++;
     }
 
     public override void Execute()
@@ -19,6 +22,9 @@ public class StateIdleEmployee : StateEmployee
         base.Execute();
 
         Context.UpdateArm();
+        AnimatorClipInfo[] info = Context.Anim.GetCurrentAnimatorClipInfo(0);
+        int a = 0;
+        a++;
     }
 
     public override void Exit()

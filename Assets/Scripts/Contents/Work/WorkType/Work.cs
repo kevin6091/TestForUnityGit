@@ -8,7 +8,10 @@ using static UnityEngine.GraphicsBuffer;
 public abstract class Work : MonoBehaviour
 {
     [field: SerializeField] public float WorkRange { get; protected set; }
-    public Stacker Stacker { get; set; }
+    public ProbController Context { get; set; }
+    /// <summary>
+    /// 일을 해도 될 때 true인 함수
+    /// </summary>
     public Func<bool> ConditionCheck { get; set; } = null;
     protected List<Work> NextWorks = new List<Work>();
 
@@ -30,11 +33,23 @@ public abstract class Work : MonoBehaviour
 
     public IEnumerator Co_PrepareWorkRoutine(EmployeeController employee)
     {
-        if(ConditionCheck() == false)
+        yield return null;
+        Debug.Log(this);
+
+        if (ConditionCheck() == false)
         {
-            StartCoroutine(employee.Co_WorkEscapeRoutine()); // Employee가 일을 뺏겼기 때문에 탈출루틴을 수행한다
+            StartCoroutine(employee.Co_WorkEscapeRoutine());
             AddWork(); // 현재 Employee가 일을 못하는 상황이니 다시 Work큐에 추가한다.
+            //CoroutineHelper.MyStopCoroutine(this, Co_PrepareWorkRoutine(null));
             yield break;
+        }
+        else
+        {
+            employee.Target.TargetObj = gameObject;
+            employee.State = Define.State.Move;
+            employee.Target.Range = WorkRange = 0.5f;
+            employee.Events[EmployeeController.EventType.TargetReached] -= OnEmployeeTargetReached;
+            employee.Events[EmployeeController.EventType.TargetReached] += OnEmployeeTargetReached;
         }
 
         void OnEmployeeTargetReached() // Employee가 Work에 도착했다는 콜백함수
@@ -44,11 +59,6 @@ public abstract class Work : MonoBehaviour
             CoroutineHelper.MyStopCoroutine(this, Co_PrepareWorkRoutine(null));
             return;
         }
-
-        employee.Target.TargetObj = gameObject;
-        employee.State = Define.State.Move;
-        employee.Target.Range = WorkRange = 0.5f;
-        employee.Events[EmployeeController.EventType.TargetReached] += OnEmployeeTargetReached;
 
         while (true)
         {

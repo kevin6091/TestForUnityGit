@@ -17,10 +17,12 @@ public class BugerGenerator : Work
         #region Buger Generator 
         // BugerGenerator Stacker -> Employee Stacker
 
+        GeneratorController generatorController = Context as GeneratorController;
+
         while (ConditionCheck() == true && employee.Stat.MaxStackSize > employee.Stacker.Count)
         {
-            if (Stacker.IsEmpty == false)
-                employee.Stacker.Push(Stacker.Pop());
+            if (generatorController.Stacker.IsEmpty == false)
+                employee.Stacker.Push(generatorController.Stacker.Pop());
 
             yield return new WaitForSeconds(0.1f);
         }

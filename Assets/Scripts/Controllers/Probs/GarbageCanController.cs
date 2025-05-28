@@ -29,6 +29,8 @@ class GarbageCanController : ProbController
         }
 
         // Work Init
+        NextWork_Trash.Context = this;
+        Managers.Work.ActionAddNextWork.Invoke(Define.WorkType.TrashCan, NextWork_Trash);
     }
 
     protected override void Update()

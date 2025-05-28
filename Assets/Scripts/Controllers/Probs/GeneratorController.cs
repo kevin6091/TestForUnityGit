@@ -7,7 +7,6 @@ public class GeneratorController : ProbController
 {
     public Stacker Stacker { get; private set; } = null;
     public float GenerateSpeed { get; set; } = 2f;
-    private Coroutine _coroutine = null;
 
     [field: SerializeField] Work NextWork_BugerGenerator { get; set; } = null;
 
@@ -28,7 +27,7 @@ public class GeneratorController : ProbController
         Stacker.SetOffsets(offsets);
 
         // Work Init
-        NextWork_BugerGenerator.Stacker = Stacker;
+        NextWork_BugerGenerator.Context = this;
         NextWork_BugerGenerator.ConditionCheck = IsStackerEmpty;
     }
 

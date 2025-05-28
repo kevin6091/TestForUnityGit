@@ -29,6 +29,7 @@ public class TableController : ProbController
         State = Define.State.Idle;
 
         // Work Init
+        Work_Trash.Context = this;
         Work_Trash.ConditionCheck = IsTrashEmpty;
     }
 

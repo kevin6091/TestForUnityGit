@@ -75,7 +75,7 @@ public class PlayerController : CreatureController
 
         NavMeshAgent nma = GetComponent<NavMeshAgent>();
         nma.Move(moveDirection * Time.deltaTime * Stat.MoveSpeed);
-        transform.rotation =Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(moveDirection), 0.2f);
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(moveDirection), 0.2f);
 
         State = Define.State.Move;
     }

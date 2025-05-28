@@ -70,7 +70,7 @@ public class StateIdleStand : StateStand
             {
                 accTime -= coolTime;
 
-                if(Context.Stacker.IsEmpty)
+                if(Context.Stacker.IsEmpty || Context.Holder.HoldObject == null)
                 {
                     continue;
                 }

@@ -55,15 +55,15 @@ public class GameScene : BaseScene
 
         #region Generator
         GameObject generator1 = Managers.Prob.CreateProb(Define.ProbType.Generator);
-        GameObject generator2 = Managers.Prob.CreateProb(Define.ProbType.Generator);
-        GameObject generator3 = Managers.Prob.CreateProb(Define.ProbType.Generator);
+        //GameObject generator2 = Managers.Prob.CreateProb(Define.ProbType.Generator);
+        //GameObject generator3 = Managers.Prob.CreateProb(Define.ProbType.Generator);
 
         generator1.transform.position = new Vector3(0, 0, -2);
         generator1.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        generator2.transform.position = new Vector3(0, 0, 0);
-        generator2.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        generator3.transform.position = new Vector3(0, 0, 2);
-        generator3.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        //generator2.transform.position = new Vector3(0, 0, 0);
+        //generator2.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        //generator3.transform.position = new Vector3(0, 0, 2);
+        //generator3.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
         #endregion
 
         #region GarbageCan
@@ -75,9 +75,9 @@ public class GameScene : BaseScene
 
         #region Stand
         GameObject standGameObject1 = Managers.Prob.CreateProb(Define.ProbType.Stand);
-        GameObject standGameObject2 = Managers.Prob.CreateProb(Define.ProbType.Stand);
+        //GameObject standGameObject2 = Managers.Prob.CreateProb(Define.ProbType.Stand);
         standGameObject1.transform.position = new Vector3(6f, 0f, -6f);
-        standGameObject2.transform.position = new Vector3(6f, 0f, 6f);
+        //standGameObject2.transform.position = new Vector3(6f, 0f, 6f);
         #endregion
 
         #region Customer
@@ -91,7 +91,7 @@ public class GameScene : BaseScene
         #endregion
 
         #region Employee
-        for (int i = 0; i < 6; ++i)
+        for (int i = 0; i < 1; ++i)
         {
             Managers.Employee.GenerateEmployee();
         }

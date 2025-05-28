@@ -15,9 +15,10 @@ public class StandController : ProbController
     public bool IsStackerEmpty
     { get { return Stacker == null || Stacker.IsEmpty; } }
 
+    #region Scetion Work Property
     [field: SerializeField] Work NextWork_BugerServing_Stand { get; set; } = null;
     [field: SerializeField] Work Work_Counter { get; set; } = null;
-
+    #endregion
 
     public override void Init()
     {
@@ -37,15 +38,20 @@ public class StandController : ProbController
         //  Todo : Refactoring
         WaitingLine.Offset = WaitingLine.transform.forward * -1f * 2f;
 
-        // Work Init
-        NextWork_BugerServing_Stand.Stacker = Stacker;
+        #region Section Work Init
+        // BugerSeving Stand
+        NextWork_BugerServing_Stand.Context = this;
         Managers.Work.ActionAddNextWork.Invoke(Define.WorkType.BugerServing_Stand, NextWork_BugerServing_Stand);
-        //Work.ConditionCheck = IsEmptyEmployee;
+        // Counter
+        Work_Counter.ConditionCheck = WorkConditionCheck;
+        Work_Counter.Context = this;
+        #endregion
     }
 
-    bool IsEmptyEmployee()
+    bool WorkConditionCheck()
     {
-        return Holder.IsEmpty;
+        bool value = Holder.IsEmpty && !Stacker.IsEmpty && !WaitingLine.IsEmpty;
+        return value;
     }
 
     private void OnWaitingLineTopReached()

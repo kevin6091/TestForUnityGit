@@ -4,8 +4,46 @@ using UnityEngine;
 
 public class Counter : Work
 {
-    void Start()
+    [SerializeField] float WorkTime = 3.0f;
+
+    private void Start()
     {
-        
+        Managers.Work.AddWork(this);
     }
+
+    public override IEnumerator Co_WorkRoutine(IEnumerator employeeWorkDoneRoutine, EmployeeController employee)
+    {
+        // Employee 상태 변경
+
+
+
+        // Stand-EmployeeHolder On
+        StandController standController = Context as StandController;
+        standController.Holder.HoldObject = employee.gameObject;
+
+        float accTime = 0.0f;
+
+        while (true)
+        {
+            accTime += Time.deltaTime;
+            if (accTime >= WorkTime)
+                break;
+
+            if (standController.Stacker.IsEmpty ||
+                standController.WaitingLine.IsEmpty || 
+                standController.Holder.HoldObject.tag == "Player")
+                break;
+
+            yield return null;
+        }
+
+        AddWork();
+        standController.Holder.HoldObject = null;
+        if (employeeWorkDoneRoutine != null)
+            StartCoroutine(employeeWorkDoneRoutine);
+        Managers.Resource.Instantiate("Test/WorkDoneParticle", transform);
+
+        yield break;
+    }
+
 }

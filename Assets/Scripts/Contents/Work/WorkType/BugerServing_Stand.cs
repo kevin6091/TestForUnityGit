@@ -17,10 +17,12 @@ public class BugerServing_Stand : Work
         employee.Target.Range = WorkRange;
         employee.State = Define.State.Move;
 
+        StandController standController = Context as StandController;
+
         while (employee.Stacker.IsEmpty == false)
         {
             if (employee.State == Define.State.Idle)
-                Stacker.Push(employee.Stacker.Pop());
+                standController.Stacker.Push(employee.Stacker.Pop());
             yield return new WaitForSeconds(0.1f);
         }
         #endregion
