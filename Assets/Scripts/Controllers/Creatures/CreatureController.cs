@@ -14,6 +14,7 @@ public abstract class CreatureController : MonoBehaviour
     {
         TargetReached,
         Leave,
+        UsePhoneFinished,
         END,
     }
 

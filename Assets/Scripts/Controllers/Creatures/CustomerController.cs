@@ -38,6 +38,9 @@ public class CustomerController : CreatureController
         }
     }
 
+    private InteractCollider _interactCollider = null;
+    public InteractCollider InteractCollider { get { return _interactCollider; } private set { _interactCollider = value; } }
+
     public override void Init()
     {
         base.Init();
@@ -50,6 +53,8 @@ public class CustomerController : CreatureController
         StateMachine.RegisterState<StateIdleCustomer>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMoveCustomer>(Define.State.Move, this);
         StateMachine.RegisterState<StateEatCustomer>(Define.State.Eat, this);
+        StateMachine.RegisterState<StateUsePhoneCustomer>(Define.State.UsePhone, this);
+        StateMachine.RegisterState<StateAngryCustomer>(Define.State.Angry, this);
 
         Stacker.pushEvent -= OnStackerPush;
         Stacker.pushEvent += OnStackerPush;
@@ -67,7 +72,11 @@ public class CustomerController : CreatureController
             {
                 _IKController.LeftHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().LeftHandSocket;
                 _IKController.RightHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().RightHandSocket;
-                break;
+            }
+
+            else if(transform.GetChild(i).name == "InteractCollider")
+            {
+                InteractCollider = transform.GetChild(i).GetComponent<InteractCollider>();
             }
         }
     }
