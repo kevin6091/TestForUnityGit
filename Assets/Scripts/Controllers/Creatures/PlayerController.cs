@@ -24,6 +24,7 @@ public class PlayerController : CreatureController
 
         StateMachine.RegisterState<StateIdlePlayer>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMovePlayer>(Define.State.Move, this);
+        StateMachine.RegisterState<StateInteractPlayer>(Define.State.Interact, this);
 
         State = Define.State.Idle;
 

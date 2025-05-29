@@ -17,6 +17,7 @@ public class EmployeeController : CreatureController
 
         StateMachine.RegisterState<StateIdleEmployee>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMoveEmployee>(Define.State.Move, this);
+        StateMachine.RegisterState<StateInteractEmployee>(Define.State.Interact, this);
 
         State = Define.State.Idle;
         Agent.radius = 0.1f;

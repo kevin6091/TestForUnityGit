@@ -34,7 +34,6 @@ public abstract class Work : MonoBehaviour
     public IEnumerator Co_PrepareWorkRoutine(EmployeeController employee)
     {
         yield return null;
-        Debug.Log(this);
 
         if (ConditionCheck() == false)
         {

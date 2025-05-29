@@ -31,8 +31,6 @@ public class StateMoveEmployee : StateEmployee
             Context.State = Define.State.Idle;
             Context.Events[EmployeeController.EventType.TargetReached]?.Invoke();
         }
-
-        Debug.Log(Context.Target.TargetObj);
     }
 
     public override void Exit()

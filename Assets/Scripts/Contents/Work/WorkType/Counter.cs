@@ -14,8 +14,7 @@ public class Counter : Work
     public override IEnumerator Co_WorkRoutine(IEnumerator employeeWorkDoneRoutine, EmployeeController employee)
     {
         // Employee 상태 변경
-
-
+        employee.State = Define.State.Interact;
 
         // Stand-EmployeeHolder On
         StandController standController = Context as StandController;
