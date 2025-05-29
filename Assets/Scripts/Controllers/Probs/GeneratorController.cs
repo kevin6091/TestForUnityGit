@@ -6,6 +6,8 @@ using UnityEngine;
 public class GeneratorController : ProbController
 {
     public Stacker Stacker { get; private set; } = null;
+
+    [field : SerializeField]
     public float GenerateSpeed { get; set; } = 2f;
 
     [field: SerializeField] Work NextWork_BugerGenerator { get; set; } = null;
@@ -24,7 +26,7 @@ public class GeneratorController : ProbController
         List<Vector3> offsets = new List<Vector3>();
         offsets.Add(new Vector3(0f, 0f, 0.2f));
         offsets.Add(new Vector3(0f, 0f, -0.2f));
-        Stacker.SetOffsets(offsets);
+        Stacker.SetLineOffsets(offsets);
 
         // Work Init
         NextWork_BugerGenerator.Stacker = Stacker;
