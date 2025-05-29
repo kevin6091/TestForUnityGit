@@ -7,12 +7,14 @@ namespace Define
     public enum State
     {
         Die,
+        Eat,
         Move,
         Idle,
         Work,
         Wait,
+        Angry,
         Corrupt,
-        Eat,
+        Interact,
         UsePhone,
         END,
     }
@@ -126,6 +128,7 @@ namespace Define
     {
         MoneyGain,
         GemGain,
+        CustomerUsePhone,
         END,
     }
 }

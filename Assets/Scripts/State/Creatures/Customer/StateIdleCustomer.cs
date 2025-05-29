@@ -10,7 +10,7 @@ public class StateIdleCustomer : StateCustomer
     public override void Enter()
     {
         base.Enter();
-        Context.CrossfadeAnim("WAIT", 0.2f);
+        Context.CrossFadeInFixedTimeAnim("WAIT", 0.2f);
     }
 
     public override void Execute()

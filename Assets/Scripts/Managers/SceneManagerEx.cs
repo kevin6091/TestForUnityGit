@@ -23,6 +23,8 @@ public class SceneManagerEx : BaseManager
         Managers.Clear();
         SceneManager.LoadScene(GetSceneName(type));
         BaseScene temp = CurrentScene;
+
+        Managers.OnSceneChanged(); 
         //  SceneManager.LoadSceneAsync(GetSceneName(type));
     }
 
