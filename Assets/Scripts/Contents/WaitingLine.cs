@@ -5,13 +5,15 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
+//  TODO: Need Refactoring WaitingLine System
+
 public class WaitingLine : MonoBehaviour
 {
-    private LinkedList<CreatureController> _lineObjects = new LinkedList<CreatureController>();
+    private LinkedList<CreatureController> _lineCreatures = new LinkedList<CreatureController>();
     private Vector3 _offset = Vector3.zero;
 
     public Vector3 Offset { get { return _offset; } set { _offset = value; } }
-    public int Count { get { return _lineObjects.Count; } }
+    public int Count { get { return _lineCreatures.Count; } }
     public bool IsEmpty { get { return Count == 0; } }
 
     public Action topReachedEvents;
@@ -20,7 +22,7 @@ public class WaitingLine : MonoBehaviour
 
     void OnUsePhoneFinished()
     {
-        CreatureController[] lineObjects = _lineObjects.ToArray();
+        CreatureController[] lineObjects = _lineCreatures.ToArray();
         for (int i = 0; i < Count; ++i)
         {
             CreatureController customer = lineObjects[i];
@@ -43,7 +45,7 @@ public class WaitingLine : MonoBehaviour
             return;
         }
 
-        CreatureController[] lineObjects = _lineObjects.ToArray();
+        CreatureController[] lineObjects = _lineCreatures.ToArray();
         for (int i = 0; i < Count; ++i)
         {
             CreatureController customer = lineObjects[i];
@@ -53,7 +55,7 @@ public class WaitingLine : MonoBehaviour
             }
         }
 
-        LinkedListNode<CreatureController> node = _lineObjects.First;
+        LinkedListNode<CreatureController> node = _lineCreatures.First;
 
         int randCount = UnityEngine.Random.Range(1, Count - 1);
         CreatureController creature = null;
@@ -82,8 +84,8 @@ public class WaitingLine : MonoBehaviour
             return;
         }
 
-        _lineObjects.First.Value.Events[CreatureController.EventType.TargetReached] -= OnTopCreatureReached;
-        _lineObjects.First.Value.Events[CreatureController.EventType.TargetReached] += OnTopCreatureReached;
+        _lineCreatures.First.Value.Events[CreatureController.EventType.TargetReached] -= OnTopCreatureReached;
+        _lineCreatures.First.Value.Events[CreatureController.EventType.TargetReached] += OnTopCreatureReached;
     }
 
     private void OnTopCreatureReached()
@@ -98,22 +100,31 @@ public class WaitingLine : MonoBehaviour
             return null;
         }
 
-        return _lineObjects.First();
+        return _lineCreatures.First();
     }
 
     public void Enqueue(CreatureController creature)
     {
         creature.Target.TargetObj = gameObject;
-        creature.Target.Offset = Offset * Count;
+        if(IsEmpty)
+        {
+            creature.Target.Offset = Vector3.zero;
+        }
+        else
+        {
+            creature.Target.Offset = _lineCreatures.Last.Value.Target.Offset + Offset;
+        }
         creature.State = Define.State.Move;
 
         bool isUsePhone = false;
-        foreach (CreatureController creatureController in _lineObjects)
+
+        CreatureController[] lineCreatures = _lineCreatures.ToArray();
+        for (int i = 0; i < Count; ++i)
         {
-            if (creatureController.State == Define.State.UsePhone)
+            CreatureController curCreature = lineCreatures[i];
+            if (curCreature.State == Define.State.UsePhone)
             {
                 isUsePhone = true;
-                break;
             }
         }
 
@@ -122,9 +133,9 @@ public class WaitingLine : MonoBehaviour
             StartCoroutine(Co_ChangeStateAngryWhenReached(creature));
         }
 
-        _lineObjects.AddLast(creature);
+        _lineCreatures.AddLast(creature);
 
-        if (_lineObjects.Count == 1)
+        if (_lineCreatures.Count == 1)
         {
             SubscribeTopCreature();
         }
@@ -133,44 +144,53 @@ public class WaitingLine : MonoBehaviour
     public CreatureController Dequeue()
     {
         CreatureController creature = null;
-        if (_lineObjects.Count <= 0)
+        if (_lineCreatures.Count <= 0)
             return creature;
 
-        creature = _lineObjects.First.Value;
-        _lineObjects.RemoveFirst();
+        creature = _lineCreatures.First.Value;
+        _lineCreatures.RemoveFirst();
 
-        CreatureController[] lineObjects = _lineObjects.ToArray();
+        CreatureController[] lineObjects = _lineCreatures.ToArray();
 
         bool isBlocked = false;
         for (int i = 0; i < Count; ++i)
         {
-            CreatureController customer = lineObjects[i] as CustomerController;
+            CreatureController curCreature = lineObjects[i];
 
-            if (customer.State == Define.State.UsePhone)
+            if (curCreature.State == Define.State.UsePhone)
             {
                 isBlocked = true;
 
-                customer.Events[CreatureController.EventType.UsePhoneFinished] -= OnUsePhoneFinished;
-                customer.Events[CreatureController.EventType.UsePhoneFinished] += OnUsePhoneFinished;
+                curCreature.Events[CreatureController.EventType.UsePhoneFinished] -= OnUsePhoneFinished;
+                curCreature.Events[CreatureController.EventType.UsePhoneFinished] += OnUsePhoneFinished;
 
                 continue;
             }
 
-            customer.State = Define.State.Move;
-            customer.Target.Offset = Offset * i;
+            if (i == 0)
+            {
+                curCreature.Target.Offset = Vector3.zero;
+            }
+            else
+            {
+                CreatureController frontCreature = lineObjects[i - 1];
+                curCreature.Target.Offset = frontCreature.Target.Offset + Offset;
+            }
+
+            curCreature.State = Define.State.Move;
 
             if (isBlocked)
             {
-                if (customer.State != Define.State.Angry)
+                if (curCreature.State != Define.State.Angry)
                 {
-                    StartCoroutine(Co_ChangeStateAngryWhenReached(customer));
+                    StartCoroutine(Co_ChangeStateAngryWhenReached(curCreature));
                 }
             }
         }
 
         creature.Events[CreatureController.EventType.TargetReached] -= OnTopCreatureReached;
 
-        if (_lineObjects.Count > 0)
+        if (_lineCreatures.Count > 0)
         {
             SubscribeTopCreature();
         }

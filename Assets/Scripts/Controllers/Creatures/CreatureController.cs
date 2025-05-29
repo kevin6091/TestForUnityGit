@@ -80,9 +80,10 @@ public abstract class CreatureController : MonoBehaviour
         _anim.Play(name);
     }
 
-    public void CrossfadeAnim(string name, float time)
+    public void CrossFadeInFixedTimeAnim(string name, float time)
     {
-        _anim.CrossFade(name, time);
+        //  _anim.CrossFade(name, time);
+        _anim.CrossFadeInFixedTime(name, time);
     }
 
     public void MoveToTarget()
@@ -248,7 +249,7 @@ public abstract class CreatureController : MonoBehaviour
         return Target.TargetObj == target;
     }
 
-    public void CrossFadeSeparateAnim(string upperBodyAnim, string lowerBodyAnim, float lerpTime)
+    public void CrossFadeInFixedTimeSeparateAnim(string upperBodyAnim, string lowerBodyAnim, float lerpTime)
     {
         int upperBodyLayer = Anim.GetLayerIndex("UpperBody Layer");
         int lowerBodyLayer = Anim.GetLayerIndex("LowerBody Layer");
@@ -263,8 +264,8 @@ public abstract class CreatureController : MonoBehaviour
         }
 
         StartCoroutine(Co_SeparateFade(lerpTime, 0f, 1f));
-        Anim.CrossFade(upperBodyAnim, lerpTime, upperBodyLayer);
-        Anim.CrossFade(lowerBodyAnim, lerpTime, lowerBodyLayer);
+        Anim.CrossFadeInFixedTime(upperBodyAnim, lerpTime, upperBodyLayer);
+        Anim.CrossFadeInFixedTime(lowerBodyAnim, lerpTime, lowerBodyLayer);
     }
 
     public void EndSeparateAnim(float lerpTime)

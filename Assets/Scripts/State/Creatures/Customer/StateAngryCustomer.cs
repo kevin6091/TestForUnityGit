@@ -16,11 +16,11 @@ public class StateAngryCustomer : StateCustomer
         switch(randValue)
         {
             case 0:
-                Context.CrossfadeAnim("ANGRY1", 0.2f);
+                Context.CrossFadeInFixedTimeAnim("ANGRY1", 0.2f);
                 break;
 
             case 1:
-                Context.CrossfadeAnim("ANGRY2", 0.2f);
+                Context.CrossFadeInFixedTimeAnim("ANGRY2", 0.2f);
                 break;
         }
     }

@@ -13,7 +13,7 @@ public class StateUsePhoneCustomer : StateCustomer
     public override void Enter()
     {
         base.Enter();
-        Context.CrossfadeAnim("USE_PHONE", 0.2f);
+        Context.CrossFadeInFixedTimeAnim("USE_PHONE", 0.2f);
 
         _coroutine = null;
         Context.InteractCollider.TriggerEnterEvents -= OnTriggerEnter;

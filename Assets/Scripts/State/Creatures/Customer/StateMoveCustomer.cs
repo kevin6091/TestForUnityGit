@@ -13,7 +13,7 @@ public class StateMoveCustomer : StateCustomer
     {
         base.Enter();
 
-        Context.CrossfadeAnim("RUN", 0.2f);
+        Context.CrossFadeInFixedTimeAnim("RUN", 0.2f);
         Context.LeanStacker(Quaternion.Euler(new Vector3(-5f, 0f, 0f)), 0.2f);
         Context.SetDestinationToTarget();
 

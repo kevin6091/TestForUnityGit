@@ -72,14 +72,15 @@ public class StateMachine
             return;
         }
 
-
-        if (_curState != null)
-        {
-            _curState.Exit();
-        }
-
+        State preState = _curState;
         _curState = _states[stateType];
         _curStateType = stateType;
+
+
+        if (preState != null)
+        {
+            preState.Exit();
+        }
 
         if (_curState != null)
         {
