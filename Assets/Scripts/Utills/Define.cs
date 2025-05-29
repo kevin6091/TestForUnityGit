@@ -7,13 +7,14 @@ namespace Define
     public enum State
     {
         Die,
+        Eat,
         Move,
         Idle,
-        Angry,
         Work,
         Wait,
+        Angry,
         Corrupt,
-        Eat,
+        Interact,
         UsePhone,
         END,
     }
