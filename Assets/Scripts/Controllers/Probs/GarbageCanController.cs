@@ -78,7 +78,7 @@ class GarbageCanController : ProbController
 
             if(gameObject != null)
             {
-                StartCoroutine(Co_MoveToPoint(gameObject, _targetTransform, lerpTime));
+                StartCoroutine(Util.Co_MoveParabolic(gameObject, _targetTransform, lerpTime));
                 Managers.Item.DestoyItem(gameObject, lerpTime);
             }
             
@@ -86,33 +86,6 @@ class GarbageCanController : ProbController
         }
 
         yield break;
-    }
-
-    public IEnumerator Co_MoveToPoint(GameObject gameObject, Transform targetTransform, float lerpTime) 
-        // 이후 범용 함수가 있다면 그것으로 교체
-    {
-        float accTime = 0f;
-        float maxTime = lerpTime;
-
-        Vector3 startPos = gameObject.transform.position;
-        Vector3 additionalForce = new Vector3(0f, 2f, 0);
-
-        while (gameObject != null)
-        {
-            accTime += Time.deltaTime;
-            float ratio = Mathf.Min(accTime / maxTime, 1f);
-
-            Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
-            Vector3 targetPos = targetTransform.position + curAdditonalForce;
-            gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
-
-            if (ratio >= 1f - Mathf.Epsilon)
-            {
-                yield break;
-            }
-
-            yield return null;
-        }
     }
 }
 
