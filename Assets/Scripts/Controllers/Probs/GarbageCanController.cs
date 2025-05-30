@@ -13,6 +13,35 @@ class GarbageCanController : ProbController
     [SerializeField]
     private Transform _targetTransform = null;
 
+    private int _interactCnt = 0;
+    private int interactCnt
+    {
+        get { return _interactCnt; }
+        set
+        {
+            if (value <= 0)
+            {
+                if (value < 0)
+                {
+                    value = 0;
+                }
+                else
+                {
+                    Anim.CrossFadeInFixedTime("CLOSE", 0.2f);
+                }
+            }
+
+            if (value == 1)
+            {
+                Anim.CrossFadeInFixedTime("OPEN", 0.2f);
+            }
+
+            _interactCnt = value;
+        }
+    }
+
+    private Dictionary<Stacker, Coroutine> _interactStackerCoroutines = new Dictionary<Stacker, Coroutine>();
+
     public Animator Anim { get; private set; } = null;
 
     [field: SerializeField] Work NextWork_Trash { get; set; } = null;
@@ -23,7 +52,7 @@ class GarbageCanController : ProbController
 
         Anim = transform.GetComponentInChildren<Animator>();
 
-        if(_targetTransform == null)
+        if (_targetTransform == null)
         {
             Debug.Log("TargetTransform is Null!");
         }
@@ -31,13 +60,9 @@ class GarbageCanController : ProbController
         // Work Init
     }
 
-    protected override void Update()
-    {
-    }
-
-    public void OnTriggerEnter(Collider other) 
-        // 현 코드는 플레이어에 대해서만 동작
-        // Employee에 대해서도 동작하도록 수정할 필요 또는 Employee가 동작하도록 코드 추가할 필요 있음
+    public void OnTriggerEnter(Collider other)
+    // 현 코드는 플레이어에 대해서만 동작
+    // Employee에 대해서도 동작하도록 수정할 필요 또는 Employee가 동작하도록 코드 추가할 필요 있음
     {
         if (other.gameObject.tag == "Player")
         {
@@ -45,9 +70,7 @@ class GarbageCanController : ProbController
             if (stacker == null)
                 return;
 
-            _coroutineHandle = StartCoroutine(Co_DeleteItem(stacker));
-
-            Anim.CrossFade("OPEN", 0.2f);
+            InteractEnter(stacker);
         }
     }
 
@@ -55,31 +78,52 @@ class GarbageCanController : ProbController
     {
         if (other.gameObject.tag == "Player")
         {
-            if(_coroutineHandle != null)
-            {
-                StopCoroutine(_coroutineHandle);
-                _coroutineHandle = null;
-            }
+            Stacker stacker = ((GameScene)Managers.Scene.CurrentScene).GamePlayer.Stacker;
+            if (stacker == null)
+                return;
 
-            Anim.CrossFade("CLOSE", 0.2f);
+            InteractExit(stacker);
         }
     }
 
-    public IEnumerator Co_DeleteItem(Stacker stacker)
+    public void InteractEnter(Stacker stacker)
+    {
+        ++interactCnt;
+
+        Coroutine handle = StartCoroutine(Co_DeleteItem(stacker));
+        _interactStackerCoroutines.Add(stacker, handle);
+    }
+
+    public void InteractExit(Stacker stacker)
+    {
+        --interactCnt;
+
+        if (_interactStackerCoroutines.TryGetValue(stacker, out Coroutine handle) == true)
+        {
+            if (handle != null)
+            {
+                StopCoroutine(handle);
+            }
+
+            _interactStackerCoroutines.Remove(stacker);
+        }
+    }
+
+    private IEnumerator Co_DeleteItem(Stacker stacker)
     {
         const float coolTime = 0.1f;
         const float lerpTime = 0.2f;
 
-        while(!stacker.IsEmpty)
+        while (!stacker.IsEmpty)
         {
             GameObject gameObject = stacker.Pop();
 
-            if(gameObject != null)
+            if (gameObject != null)
             {
                 StartCoroutine(Util.Co_MoveParabolic(gameObject, _targetTransform, lerpTime));
                 Managers.Item.DestoyItem(gameObject, lerpTime);
             }
-            
+
             yield return new WaitForSeconds(coolTime);
         }
 
