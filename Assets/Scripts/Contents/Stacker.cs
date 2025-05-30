@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Xml.Linq;
@@ -287,7 +288,7 @@ public class Stacker : MonoBehaviour
 
         if (_moveCoroutinHandles.TryGetValue(gameObject, out Coroutine moveCoroutine) == true)
         {
-            if(moveCoroutine != null)
+            if (moveCoroutine != null)
             {
                 StopCoroutine(moveCoroutine);
             }
@@ -297,7 +298,7 @@ public class Stacker : MonoBehaviour
 
         if (_rotateCoroutinHandles.TryGetValue(gameObject, out Coroutine rotationCoroutine) == true)
         {
-            if(rotationCoroutine != null)
+            if (rotationCoroutine != null)
             {
                 StopCoroutine(rotationCoroutine);
             }
@@ -327,18 +328,16 @@ public class Stacker : MonoBehaviour
 
     public IEnumerator Co_Lean(Quaternion targetRotation, float time, float waitTime)
     {
-        if(0f < waitTime)
+        if (0f < waitTime)
         {
             yield return new WaitForSeconds(waitTime);
         }
 
-        Quaternion minRotate = Quaternion.Euler(new Vector3(0f, 0f, 0f));
-
-        GameObject[] objects = new GameObject[Count];
+        Quaternion preRoatation = Quaternion.identity;
 
         for (int i = 0; i < NumLine; ++i)
         {
-            GameObject[] curObjects = _stacks[i].ToArray();
+            GameObject[] curObjects = _stacks[i].ToArray().Reverse().ToArray();
 
             for (int j = 0; j < curObjects.Length; ++j)
             {
@@ -354,7 +353,20 @@ public class Stacker : MonoBehaviour
                     _rotateCoroutinHandles.Remove(curObject);
                 }
 
-                Quaternion curTargetRotation = Quaternion.Slerp(minRotate, targetRotation, j / 100f);
+                float ratio = Mathf.Pow(((j + 1) / 30f), 2f);
+                //  float ratio = (j + 1) / 30f;
+
+                Quaternion curTargetRotation = targetRotation;
+                while (ratio > 1f)
+                {
+                    curTargetRotation = targetRotation * curTargetRotation;
+                    ratio -= 1f;
+                }
+
+                curTargetRotation = Quaternion.Slerp(Quaternion.identity, curTargetRotation, ratio);
+                preRoatation = curTargetRotation;
+
+                Quaternion curTargetLocalRotation = Quaternion.Inverse(preRoatation) * curTargetRotation;
 
                 Coroutine rotationCoroutine = StartCoroutine(Co_LocalRotation(curObject, time, curTargetRotation));
                 _rotateCoroutinHandles[curObject] = rotationCoroutine;
@@ -374,8 +386,30 @@ public class Stacker : MonoBehaviour
             accTime += Time.deltaTime;
             float ratio = Mathf.Min(accTime / maxTime, 1f);
 
-            Quaternion curRotation = Quaternion.Slerp(startRotation, targetRotation, ratio);
-            gameObject.transform.localRotation = curRotation;
+            gameObject.transform.localRotation = Quaternion.Slerp(startRotation, targetRotation, ratio);
+
+            if (ratio >= 1f - Mathf.Epsilon)
+            {
+                yield break;
+            }
+
+            yield return null;
+        }
+    }
+
+    private IEnumerator Co_Rotation(GameObject gameObject, float time, Quaternion targetRotation)
+    {
+        float accTime = 0f;
+        float maxTime = time;
+
+        Quaternion startRotation = gameObject.transform.rotation;
+
+        while (gameObject != null)
+        {
+            accTime += Time.deltaTime;
+            float ratio = Mathf.Min(accTime / maxTime, 1f);
+
+            gameObject.transform.rotation = Quaternion.Slerp(startRotation, targetRotation, ratio);
 
             if (ratio >= 1f - Mathf.Epsilon)
             {
@@ -413,11 +447,22 @@ public class Stacker : MonoBehaviour
         }
     }
 
-    private IEnumerator Co_TransferOtherStacker(Stacker other, float time)
+    private IEnumerator Co_TransferOtherStacker(Stacker other, float time, Func<bool> func = null)
     {
-        while (!IsEmpty &&
-            other.MaxSize > other.Count)
+        if (other.ItemType != ItemType ||
+            IsEmpty == false)
         {
+            yield break;
+        }
+
+        while (other.MaxSize > other.Count)
+        {
+            if (func != null &&
+                !func())
+            {
+                yield break;
+            }
+
             other.Push(Pop());
             yield return new WaitForSeconds(time);
         }
