@@ -682,15 +682,15 @@ PrefabInstance:
       objectReference: {fileID: 929698999}
     - target: {fileID: 844915846039910660, guid: e12222aac5687f54d97f6bf2e81372c4, type: 3}
       propertyPath: _delta.x
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 844915846039910660, guid: e12222aac5687f54d97f6bf2e81372c4, type: 3}
       propertyPath: _delta.y
-      value: 25
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 844915846039910660, guid: e12222aac5687f54d97f6bf2e81372c4, type: 3}
       propertyPath: _delta.z
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 844915846039910661, guid: e12222aac5687f54d97f6bf2e81372c4, type: 3}
       propertyPath: m_RootOrder
@@ -746,7 +746,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 844915846039910666, guid: e12222aac5687f54d97f6bf2e81372c4, type: 3}
       propertyPath: orthographic
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 844915846039910666, guid: e12222aac5687f54d97f6bf2e81372c4, type: 3}
       propertyPath: field of view

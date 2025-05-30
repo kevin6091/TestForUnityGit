@@ -36,7 +36,7 @@ public class EmployeeController : CreatureController
 
     public void LeanStacker(Quaternion targetRotation, float time, float waitTime = 0f)
     {
-        StartCoroutine(Stacker.Co_Lean(targetRotation, time, waitTime));
+        Stacker.Lean(targetRotation, time, waitTime);
     }
 
     public void UpdateArm()

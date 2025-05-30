@@ -90,7 +90,10 @@ public class WaitingLine : MonoBehaviour
 
     private void OnTopCreatureReached()
     {
-        topReachedEvents?.Invoke();
+        if(_lineCreatures.First.Value.State != Define.State.UsePhone)
+        {
+            topReachedEvents?.Invoke();
+        }
     }
 
     public CreatureController Peek()
@@ -204,7 +207,19 @@ public class WaitingLine : MonoBehaviour
         {
             if (creature.IsReachedTarget())
             {
-                creature.State = Define.State.Angry;
+                foreach(CreatureController curCreature in _lineCreatures)
+                {
+                    if(curCreature.State == Define.State.UsePhone)
+                    {
+                        creature.State = Define.State.Angry;
+                    }
+
+                    if (curCreature == creature)
+                    {
+                        break;
+                    }
+                }
+
                 yield break;
             }
 
