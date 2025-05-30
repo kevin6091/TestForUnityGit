@@ -1,10 +1,4 @@
-using DG.Tweening;
-using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.Security.Cryptography;
-using TreeEditor;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -97,7 +91,7 @@ public class PlayerController : CreatureController
 
     public void LeanStacker(Quaternion targetRotation, float time, float waitTime = 0f)
     {
-        StartCoroutine(Stacker.Co_Lean(targetRotation, time, waitTime));
+        Stacker.Lean(targetRotation, time, waitTime);
     }
 
     public void UpdateArm()

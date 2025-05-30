@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections;
-using Unity.VisualScripting;
+﻿using System.Collections;
 using UnityEngine;
 
 public class StateIdleGenerator : StateGenerator
@@ -61,13 +59,14 @@ public class StateIdleGenerator : StateGenerator
 
             Context.StopCoroutine(_animCoroutine);
 
-            Context.Stacker.Push(_animedItemObject);
-            _animedItemObject = null;
-
             if (Context.Stacker.Count >= Context.Stacker.MaxSize)
             {
                 Context.State = Define.State.Wait;
+                yield break;
             }
+
+            Context.Stacker.Push(_animedItemObject);
+            _animedItemObject = null;
         }
     }
 

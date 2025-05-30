@@ -6,6 +6,7 @@ using System.Threading;
 using System.Xml.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class Stacker : MonoBehaviour
 {
@@ -33,7 +34,15 @@ public class Stacker : MonoBehaviour
     private int LastIndex { get { return (Count % NumLine); } }
     private int NextIndex { get { return (LastIndex + 1) % NumLine; } }
 
-    public void SetOffsets(List<Vector3> offsets)
+    private Dictionary<GameObject, Coroutine> _moveCoroutinHandles = new Dictionary<GameObject, Coroutine>();
+    private Dictionary<GameObject, Coroutine> _rotateCoroutinHandles = new Dictionary<GameObject, Coroutine>();
+
+    private Quaternion TargetRotation
+    {
+        get; set;
+    }
+
+    public void SetLineOffsets(List<Vector3> offsets)
     {
         if (offsets == null ||
             offsets.Count == 0)
@@ -67,7 +76,7 @@ public class Stacker : MonoBehaviour
         Roots.Clear();
         for (int i = 0; i < Offsets.Count; ++i)
         {
-            Transform root = new GameObject { name = $"Root{i + 1}"}.transform;
+            Transform root = new GameObject { name = $"Root{i + 1}" }.transform;
             root.parent = transform;
             root.localPosition = Offsets[i];
             Roots.Add(root);
@@ -150,7 +159,7 @@ public class Stacker : MonoBehaviour
     public Transform RightHandSocket { get; private set; } = null;
     public Define.ItemType ItemType { get; private set; } = Define.ItemType.END;
 
-    private StackerState _state = StackerState.IDLE;
+    private StackerState _state = StackerState.Idle;
 
     public Action popEvent;
     public Action pushEvent;
@@ -164,7 +173,7 @@ public class Stacker : MonoBehaviour
             _state = value;
             switch (_state)
             {
-                case StackerState.IDLE:
+                case StackerState.Idle:
                     break;
                 case StackerState.Lean:
                     break;
@@ -180,7 +189,7 @@ public class Stacker : MonoBehaviour
 
     public enum StackerState
     {
-        IDLE,
+        Idle,
         Lean,
     }
 
@@ -201,7 +210,7 @@ public class Stacker : MonoBehaviour
         Offsets = new List<Vector3> { Vector3.zero };
         Roots =  new List<Transform>();
 
-        Transform root = new GameObject{ name = "Root"}.transform;
+        Transform root = new GameObject { name = "Root" }.transform;
         root.parent = transform;
         root.localPosition = Vector3.zero;
         Roots.Add(root);
@@ -240,14 +249,25 @@ public class Stacker : MonoBehaviour
         }
         else
         {
-            parent = PeekNextIndex().transform;
+            parent = parentObject.transform;
         }
+
+        const float lerpTime = 0.2f;
 
         gameObject.transform.SetParent(parent);
         //  TODO: Scale 깨지는 버그있음 이유 모름 스케일따로 안건드는데
         gameObject.transform.localScale = new Vector3(1f, 1f, 1f);
-        StartCoroutine(Co_MoveToStackingPosition(gameObject));
-        StartCoroutine(Co_Lean(Quaternion.identity, 0.1f, 0f));
+        Coroutine moveCoroutine = StartCoroutine(Co_MoveToStackingPosition(gameObject, lerpTime));
+        if (moveCoroutine != null)
+        {
+            _moveCoroutinHandles.Add(gameObject, moveCoroutine);
+        }
+
+        Coroutine rotationCoroutine = StartCoroutine(Co_LocalRotation(gameObject, lerpTime, Quaternion.identity));
+        if (rotationCoroutine != null)
+        {
+            _rotateCoroutinHandles.Add(gameObject, rotationCoroutine);
+        }
 
         PushNextStack(gameObject);
         pushEvent?.Invoke();
@@ -265,6 +285,26 @@ public class Stacker : MonoBehaviour
         popEvent?.Invoke();
         gameObject.transform.parent = parent;
 
+        if (_moveCoroutinHandles.TryGetValue(gameObject, out Coroutine moveCoroutine) == true)
+        {
+            if(moveCoroutine != null)
+            {
+                StopCoroutine(moveCoroutine);
+            }
+
+            _moveCoroutinHandles.Remove(gameObject);
+        }
+
+        if (_rotateCoroutinHandles.TryGetValue(gameObject, out Coroutine rotationCoroutine) == true)
+        {
+            if(rotationCoroutine != null)
+            {
+                StopCoroutine(rotationCoroutine);
+            }
+
+            _rotateCoroutinHandles.Remove(gameObject);
+        }
+
         if (IsEmpty)
         {
             emptyEvent?.Invoke();
@@ -273,51 +313,69 @@ public class Stacker : MonoBehaviour
         return gameObject;
     }
 
+    private Quaternion ComputeTargetRotationLean(int idx, Quaternion lastRotation)
+    {
+        Quaternion resultRotation = Quaternion.identity;
+
+        return resultRotation;
+    }
+
+    public void Lean(Quaternion targetRotation, float time, float waitTime)
+    {
+        StartCoroutine(Co_Lean(targetRotation, time, waitTime));
+    }
 
     public IEnumerator Co_Lean(Quaternion targetRotation, float time, float waitTime)
     {
-        if (waitTime > 0f)
+        if(0f < waitTime)
+        {
             yield return new WaitForSeconds(waitTime);
+        }
 
         Quaternion minRotate = Quaternion.Euler(new Vector3(0f, 0f, 0f));
 
         GameObject[] objects = new GameObject[Count];
-        int objectIdx = 0;
 
         for (int i = 0; i < NumLine; ++i)
         {
-
             GameObject[] curObjects = _stacks[i].ToArray();
 
             for (int j = 0; j < curObjects.Length; ++j)
             {
-                objects[objectIdx++] = curObjects[j];
+                GameObject curObject = curObjects[j];
+
+                if (_rotateCoroutinHandles.TryGetValue(curObject, out Coroutine oldHandle) == true)
+                {
+                    if (oldHandle != null)
+                    {
+                        StopCoroutine(oldHandle);
+                    }
+
+                    _rotateCoroutinHandles.Remove(curObject);
+                }
+
+                Quaternion curTargetRotation = Quaternion.Slerp(minRotate, targetRotation, j / 100f);
+
+                Coroutine rotationCoroutine = StartCoroutine(Co_LocalRotation(curObject, time, curTargetRotation));
+                _rotateCoroutinHandles[curObject] = rotationCoroutine;
             }
         }
+    }
 
-        Quaternion[] startRotates = new Quaternion[objects.Length];
-        Quaternion[] targetRotates = new Quaternion[objects.Length];
-
-        for (int j = 0; j < objects.Length; ++j)
-        {
-            startRotates[j] = objects[j].transform.localRotation;
-            objects[j].transform.localRotation = Quaternion.identity;
-            targetRotates[j] = Quaternion.Slerp(minRotate, targetRotation, 10f / j);
-        }
-
-
+    private IEnumerator Co_LocalRotation(GameObject gameObject, float time, Quaternion targetRotation)
+    {
         float accTime = 0f;
+        float maxTime = time;
 
-        while (true)
+        Quaternion startRotation = gameObject.transform.localRotation;
+
+        while (gameObject != null)
         {
             accTime += Time.deltaTime;
-            float ratio = Mathf.Min(accTime / time, 1f);
+            float ratio = Mathf.Min(accTime / maxTime, 1f);
 
-
-            for (int i = 0; i < objects.Length; ++i)
-            {
-                objects[i].transform.localRotation = Quaternion.Slerp(startRotates[i], targetRotates[i], ratio);
-            }
+            Quaternion curRotation = Quaternion.Slerp(startRotation, targetRotation, ratio);
+            gameObject.transform.localRotation = curRotation;
 
             if (ratio >= 1f - Mathf.Epsilon)
             {
@@ -328,10 +386,10 @@ public class Stacker : MonoBehaviour
         }
     }
 
-    private IEnumerator Co_MoveToStackingPosition(GameObject gameObject)
+    private IEnumerator Co_MoveToStackingPosition(GameObject gameObject, float time)
     {
         float accTime = 0f;
-        float maxTime = 0.2f;
+        float maxTime = time;
 
         Vector3 startPos = gameObject.transform.position;
         Vector3 additionalForce = new Vector3(0f, 2f, 0);
@@ -342,17 +400,8 @@ public class Stacker : MonoBehaviour
             float ratio = Mathf.Min(accTime / maxTime, 1f);
 
             Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
-            Vector3 parentPos = Vector3.zero;
-            if (gameObject.transform.parent != null)
-            {
-                parentPos = gameObject.transform.parent.position;
-            }
-            else
-            {
-                yield break;
-            }
-
-            Vector3 targetPos = parentPos + _offsetFromParent + curAdditonalForce;
+            Vector3 parentPos = gameObject.transform.parent.position;
+            Vector3 targetPos = parentPos + gameObject.transform.parent.TransformDirection(_offsetFromParent) + curAdditonalForce;
             gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
 
             if (ratio >= 1f - Mathf.Epsilon)
