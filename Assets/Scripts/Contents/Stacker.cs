@@ -449,12 +449,6 @@ public class Stacker : MonoBehaviour
 
     private IEnumerator Co_TransferOtherStacker(Stacker other, float time, Func<bool> func = null)
     {
-        if (other.ItemType != ItemType ||
-            IsEmpty == false)
-        {
-            yield break;
-        }
-
         while (other.MaxSize > other.Count)
         {
             if (func != null &&

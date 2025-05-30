@@ -8,7 +8,10 @@ public class TableController : ProbController
     public Stacker Stacker { get; private set; } = null;
     private List<ObjectHolder> _holders = new List<ObjectHolder>();
 
+    #region Scetion Work Property
     [field: SerializeField] Work Work_Trash { get; set; } = null;
+    public List<Item> Trashes { get; set; } = new List<Item>();
+    #endregion
 
     public override void Init()
     {
@@ -28,21 +31,27 @@ public class TableController : ProbController
         ProbType = Define.ProbType.Table;
         State = Define.State.Idle;
 
-        // Work Init
+        #region Scetion Work Init
         Work_Trash.Context = this;
-        Work_Trash.ConditionCheck = IsTrashEmpty;
+        Work_Trash.ConditionCheck = IsTableCorrupt;
+        #endregion
     }
 
-    public bool IsTrashEmpty()
+    public bool IsTableCorrupt()
     {
-        // Test
-        return false;
+        return State == Define.State.Corrupt;
     }
 
     public void OnLeaveCustomer()
     {
-        //  ToDo: Make Trash
-        //  Item trash = Managers.Item.CreateItem(Define.ItemType.Trash);
+        for(int i = 0; i < UnityEngine.Random.Range(3, 7); i++)
+        {
+            Item trash = Managers.Item.CreateItem(Define.ItemType.Trash);
+            trash.gameObject.SetActive(false);
+            trash.transform.position = Stacker.transform.position;
+            Trashes.Add(trash);
+        }
+
         foreach (ObjectHolder holder in _holders)
         {
             if(!holder.IsEmpty)

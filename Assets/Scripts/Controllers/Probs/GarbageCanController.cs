@@ -31,7 +31,7 @@ class GarbageCanController : ProbController
                 }
             }
 
-            if (value == 1)
+            if (value == 1 && _interactCnt == 0)
             {
                 Anim.CrossFadeInFixedTime("OPEN", 0.2f);
             }
@@ -44,7 +44,9 @@ class GarbageCanController : ProbController
 
     public Animator Anim { get; private set; } = null;
 
+    #region Scetion Work Property 
     [field: SerializeField] Work NextWork_Trash { get; set; } = null;
+    #endregion
 
     public override void Init()
     {
@@ -57,9 +59,10 @@ class GarbageCanController : ProbController
             Debug.Log("TargetTransform is Null!");
         }
 
-        // Work Init
+        #region Scetion Work Init
         NextWork_Trash.Context = this;
         Managers.Work.ActionAddNextWork.Invoke(Define.WorkType.TrashCan, NextWork_Trash);
+        #endregion
     }
 
     public void OnTriggerEnter(Collider other)

@@ -18,6 +18,10 @@ public class StateUsePhoneCustomer : StateCustomer
         _coroutine = null;
         Context.InteractCollider.TriggerEnterEvents -= OnTriggerEnter;
         Context.InteractCollider.TriggerEnterEvents += OnTriggerEnter;
+
+        Context.InteractCollider.TriggerStayEvents -= OnTriggerStay;
+        Context.InteractCollider.TriggerStayEvents += OnTriggerStay;
+
         Context.InteractCollider.TriggerExitEvents -= OnTriggerExit;
         Context.InteractCollider.TriggerExitEvents += OnTriggerExit;
     }
@@ -31,12 +35,13 @@ public class StateUsePhoneCustomer : StateCustomer
     {
         base.Exit();
 
-        if(_coroutine != null)
+        if (_coroutine != null)
         {
             Context.StopCoroutine(_coroutine);
         }
 
         Context.InteractCollider.TriggerEnterEvents -= OnTriggerEnter;
+        Context.InteractCollider.TriggerExitEvents -= OnTriggerStay;
         Context.InteractCollider.TriggerExitEvents -= OnTriggerExit;
 
         Context.Events[CreatureController.EventType.UsePhoneFinished]?.Invoke();
@@ -45,9 +50,15 @@ public class StateUsePhoneCustomer : StateCustomer
 
     private void OnTriggerEnter(Collider collider)
     {
-        if(collider.tag == "Player")
+        _coroutine = Context.StartCoroutine(Co_ProgressInteract(2f));
+    }
+
+    private void OnTriggerStay(Collider collider) 
+    {
+        PlayerController playerController = (Managers.Scene.CurrentScene as GameScene)?.GamePlayer;
+        if(playerController.State == Define.State.Idle)
         {
-            _coroutine = Context.StartCoroutine(Co_ProgressInteract(2f));
+            playerController.State = Define.State.Interact;
         }
     }
 
@@ -55,7 +66,7 @@ public class StateUsePhoneCustomer : StateCustomer
     {
         if (collider.tag == "Player")
         {
-            if(_coroutine != null)
+            if (_coroutine != null)
             {
                 Context.StopCoroutine(_coroutine);
             }
@@ -73,7 +84,7 @@ public class StateUsePhoneCustomer : StateCustomer
             accTime += Time.deltaTime;
             _progress = Mathf.Min(accTime * timeInv, 1f);
 
-            if(_progress >= 1f)
+            if (_progress >= 1f)
             {
                 Context.State = Define.State.Idle;
                 yield break;

@@ -11,7 +11,22 @@ public class ObjectHolder : MonoBehaviour
     public GameObject HoldObject 
     {
         get { return _holdObject; }
-        set { if (null == value && _holdObject != null) LeavEvents?.Invoke(); _holdObject = value; }
+        set 
+        {
+            bool isLeave = false;
+            
+            if (null == value && _holdObject != null)
+            {
+                isLeave = true;
+            }
+
+            _holdObject = value;
+
+            if(isLeave)
+            {
+                LeavEvents?.Invoke();
+            }
+        }
     }
 
     public bool IsEmpty { get { return HoldObject == null; } }

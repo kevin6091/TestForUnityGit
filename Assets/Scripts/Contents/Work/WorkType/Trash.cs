@@ -1,5 +1,7 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Trash : Work
@@ -9,5 +11,38 @@ public class Trash : Work
         Managers.Work.AddWork(this);
         Managers.Work.ActionAddNextWork -= OnAddNextWork;
         Managers.Work.ActionAddNextWork += OnAddNextWork;
+    }
+
+    public override IEnumerator Co_WorkRoutine(IEnumerator employeeWorkDoneRoutine, EmployeeController employee)
+    {
+        // Table Trash -> Employee Stacker
+        TableController tableController = Context as TableController;
+
+        while (ConditionCheck() == true && tableController.Trashes.Count != 0)
+        {
+            Item trash = tableController.Trashes[0];
+            tableController.Trashes.RemoveAt(0);
+            trash.gameObject.SetActive(true);
+
+            employee.Stacker.Push(trash.gameObject);
+
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        tableController.State = Define.State.Idle;
+        AddWork();
+
+        int randomIndex = Random.Range(0, NextWorks.Count);
+        StartCoroutine(NextWorks[randomIndex].Co_WorkRoutine(employeeWorkDoneRoutine, employee));
+
+        yield break;
+    }
+
+    protected override void OnAddNextWork(Define.WorkType workType, Work nextWork)
+    {
+        if ((Define.WorkType.TrashCan == workType) && nextWork != null)
+        {
+            NextWorks.Add(nextWork);
+        }
     }
 }

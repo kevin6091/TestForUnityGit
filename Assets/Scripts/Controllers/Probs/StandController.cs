@@ -50,7 +50,10 @@ public class StandController : ProbController
 
     bool WorkConditionCheck()
     {
-        bool value = Holder.IsEmpty && !Stacker.IsEmpty && !WaitingLine.IsEmpty;
+        bool value = Holder.IsEmpty &&
+            !Stacker.IsEmpty &&
+            !WaitingLine.IsEmpty &&
+            WaitingLine.Peek().State == Define.State.Idle;
         return value;
     }
 

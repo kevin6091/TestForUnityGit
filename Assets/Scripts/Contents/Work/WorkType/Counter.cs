@@ -30,7 +30,8 @@ public class Counter : Work
 
             if (standController.Stacker.IsEmpty ||
                 standController.WaitingLine.IsEmpty || 
-                standController.Holder.HoldObject.tag == "Player")
+                standController.Holder.HoldObject.tag == "Player" ||
+                standController.WaitingLine.Peek().State != Define.State.Idle)
                 break;
 
             yield return null;
