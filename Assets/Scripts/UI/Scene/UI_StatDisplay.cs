@@ -23,8 +23,6 @@ public class UI_StatDisplay : UI_Base
         set
         {
             _value = value;
-            Text text = GetText((int)Texts.ValueText);
-            text.text = $"{_value}";            
         }
     }
 
@@ -53,5 +51,11 @@ public class UI_StatDisplay : UI_Base
         {
             Get<Image>((int)Images.Icon).sprite = Sprite;
         }
+    }
+
+    private void Update()
+    {
+        Text text = GetText((int)Texts.ValueText);
+        text.text = $"{_value}";
     }
 }

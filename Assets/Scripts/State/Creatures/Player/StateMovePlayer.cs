@@ -15,7 +15,7 @@ public class StateMovePlayer : StatePlayer, IKeyHandler
         base.Enter();
 
         Context.CrossFadeInFixedTimeAnim("RUN", 0.2f);
-        Context.LeanStacker(Quaternion.Euler(-10f, 0f, 0f), 0.2f);
+        Context.LeanStacker(Quaternion.Euler(-40f, 0f, 0f), 0.2f);
     }
 
     public override void Execute() 
@@ -29,7 +29,7 @@ public class StateMovePlayer : StatePlayer, IKeyHandler
     {
         base.Exit();
 
-        Context.LeanStacker(Quaternion.Euler(2f, 0f, 0f), 0.15f);
+        Context.LeanStacker(Quaternion.Euler(10f, 0f, 0f), 0.15f);
         Context.LeanStacker(Quaternion.identity, 0.1f, 0.15f);
     }
 

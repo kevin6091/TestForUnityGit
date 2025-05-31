@@ -66,9 +66,11 @@ class GarbageCanController : ProbController
     {
         if (other.gameObject.tag == "Player")
         {
-            Stacker stacker = ((GameScene)Managers.Scene.CurrentScene).GamePlayer.Stacker;
+            Stacker stacker = ((GameScene)Managers.Scene.CurrentScene).GamePlayer?.Stacker;
             if (stacker == null)
+            {
                 return;
+            }
 
             InteractEnter(stacker);
         }
@@ -78,9 +80,11 @@ class GarbageCanController : ProbController
     {
         if (other.gameObject.tag == "Player")
         {
-            Stacker stacker = ((GameScene)Managers.Scene.CurrentScene).GamePlayer.Stacker;
+            Stacker stacker = ((GameScene)Managers.Scene.CurrentScene).GamePlayer?.Stacker;
             if (stacker == null)
+            {
                 return;
+            }
 
             InteractExit(stacker);
         }
