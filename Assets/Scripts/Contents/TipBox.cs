@@ -4,20 +4,28 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Diagnostics;
 
+interface ITipBox
+{
+    public void AddMoney(int money);
+}
+
 public class TipBox : MonoBehaviour
 {
     InteractCollider interCollider { get; set; } = null;
 
-    int _money = 2000;
+    private int _money = 0;
 
-    List<Item> _moneyContainer = new List<Item>();
+    private List<Item> _moneyContainer = new List<Item>();
 
-    Vector3 startOffset = new Vector3(0.135f * -3.5f, 0.2f * 0.5f, 0.325f * -0.5f);
-    Vector3 Offset = new Vector3(0.135f, 0.2f, 0.325f);
-    int _numX = 8;
-    int _numY = 10;
-    int _numZ = 3;
-    int _maxCount;
+    private Vector3 _startOffset = new Vector3(0.135f * -3.5f, 0.2f * 0.5f, 0.325f * -0.5f);
+    private Vector3 _unitOffset = new Vector3(0.135f, 0.2f, 0.325f);
+    private int _maxCount;
+
+    const int _numX = 8;
+    const int _numY = 10;
+    const int _numZ = 3;
+    const int _maxRenderMoney = 2000;
+    const int _moneySlice = 300;
 
     private void Awake()
     {
@@ -32,7 +40,7 @@ public class TipBox : MonoBehaviour
 
         int maxIdx = _numX * _numY * _numZ;
         _maxCount = maxIdx;
-        Vector3 startPos = transform.position + startOffset;
+        Vector3 startPos = transform.position + _startOffset;
 
         for (int i = 0; i < maxIdx; ++i)
         {
@@ -43,51 +51,43 @@ public class TipBox : MonoBehaviour
             int idxY = i / (_numX * _numZ);
             int idxZ = (i / _numX) % _numZ;
 
-            Vector3 curOffset = new Vector3(Offset.x * idxX, Offset.y * idxY, Offset.z * idxZ) + startOffset;
+            Vector3 curOffset = new Vector3(_unitOffset.x * idxX, _unitOffset.y * idxY, _unitOffset.z * idxZ) + _startOffset;
             money.transform.SetParent(moneyContainerObject.transform);
             money.transform.localPosition = curOffset;
+
+            money.gameObject.SetActive(false);
         }
     }
 
-    //private void Update()
-    //{
-    //    int maxIdx = _numX * _numY * _numZ;
-    //    Vector3 startPos = transform.position + startOffset;
-
-    //    for (int i = 0; i < maxIdx; ++i)
-    //    {
-    //        Item money = Managers.Item.CreateItem(Define.ItemType.Money);
-    //        _moneyContainer.Add(money);
-
-    //        int idxX = i % _numX;
-    //        int idxY = i / (_numX * _numZ);
-    //        int idxZ = (i / _numX) % _numZ;
-
-    //        Vector3 curOffset = new Vector3(Offset.x * idxX, Offset.y * idxY, Offset.z * idxZ) + startOffset;
-    //        money.transform.SetParent(transform);
-    //        money.transform.localPosition = curOffset;
-    //    }
-    //}
-
-    private bool MoneyGain(int money)
+    public void AddMoney(int money)
     {
-        if(_money < money)
+        MoneyInclussive(money);
+    }
+
+    private bool MoneyInclussive(int money)
+    {
+        if(money < 0)
+        {
+            return false;
+        }
+
+        _money += money;
+        UpdateMoneyActive();
+
+        return true;
+    }
+
+    private bool MoneyExclussive(int money)
+    {
+        if(_money < money ||
+            money < 0)
         {
             return false;
         }
 
         _money -= money;
 
-        if(_money < 2000)
-        {
-            float ratio = (float)_money / 2000;
-            float activeCnt = _maxCount * ratio;
-
-            for(int i = (int)activeCnt; i < _moneyContainer.Count; ++i)
-            {
-                _moneyContainer[i].gameObject.SetActive(false);
-            }
-        }
+        UpdateMoneyActive();
 
         Managers.PlayData.ResourceData.Money += money;
         Managers.Event.TriggerEvent(Define.Events.MoneyGain);
@@ -95,23 +95,43 @@ public class TipBox : MonoBehaviour
         return true;
     }
 
+    void UpdateMoneyActive()
+    {
+        if (_money < _maxRenderMoney)
+        {
+            float ratio = Mathf.Min((float)_money / _maxRenderMoney, 1f);
+            float activeCnt = _maxCount * ratio;
+
+            for (int i = 0; i < _moneyContainer.Count; ++i)
+            {
+                if(i < activeCnt)
+                {
+                    _moneyContainer[i].gameObject.SetActive(true);
+                }
+                else
+                {
+                    _moneyContainer[i].gameObject.SetActive(false);
+                }
+            }
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Player")
         {
-            StartCoroutine(Co_MoneyGain());
+            StartCoroutine(Co_MoneyExclussive());
         }
     }
 
-    private IEnumerator Co_MoneyGain()
+    private IEnumerator Co_MoneyExclussive()
     {
         const float coolTime = 0.1f;
-        const int slicedMoney = 300;
 
         while(_money > 0)
         {
             TransferMoneyToPlayer();
-            MoneyGain(Mathf.Min(slicedMoney, _money));
+            MoneyExclussive(Mathf.Min(_moneySlice, _money));
 
             yield return new WaitForSeconds(coolTime);
         }

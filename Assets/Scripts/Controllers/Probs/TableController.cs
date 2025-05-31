@@ -3,9 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TableController : ProbController
+public class TableController : ProbController, ITipBox
 {
     public Stacker Stacker { get; private set; } = null;
+    public TipBox TipBox { get; private set; } = null;
+
     private List<ObjectHolder> _holders = new List<ObjectHolder>();
 
     [field: SerializeField] Work Work_Trash { get; set; } = null;
@@ -22,6 +24,7 @@ public class TableController : ProbController
         }
 
         Stacker = GetComponentInChildren<Stacker>();
+        TipBox = GetComponentInChildren<TipBox>();
         StateMachine.RegisterState<StateIdleTable>(Define.State.Idle, this);
         StateMachine.RegisterState<StateCorruptTable>(Define.State.Corrupt, this);
 
@@ -88,5 +91,10 @@ public class TableController : ProbController
         }
 
         return null;
+    }
+
+    public void AddMoney(int money)
+    {
+        TipBox.AddMoney(money);
     }
 }

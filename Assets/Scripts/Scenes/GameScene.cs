@@ -69,15 +69,15 @@ public class GameScene : BaseScene
         #region GarbageCan
         GameObject can = Managers.Prob.CreateProb(Define.ProbType.GarbageCan);
 
-        can.transform.position = new Vector3(7, 0, 3);
+        can.transform.position = new Vector3(10, 0, 0);
         can.transform.LookAt(can.transform.position + Vector3.right * -1f);
         #endregion
 
         #region Stand
         GameObject standGameObject1 = Managers.Prob.CreateProb(Define.ProbType.Stand);
         GameObject standGameObject2 = Managers.Prob.CreateProb(Define.ProbType.Stand);
-        standGameObject1.transform.position = new Vector3(6f, 0f, -6f);
-        standGameObject2.transform.position = new Vector3(6f, 0f, 6f);
+        standGameObject1.transform.position = new Vector3(6f, 0f, -10f);
+        standGameObject2.transform.position = new Vector3(6f, 0f, 10f);
         #endregion
 
         #region Customer

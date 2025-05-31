@@ -73,8 +73,9 @@ public class StateIdleStand : StateStand
                 }
 
                 GameObject gameObject = Context.Stacker.Pop();
-
                 TopCustomer.Stacker.Push(gameObject);
+
+                Context.AddMoney(120);
 
                 if (TopCustomer.Needs.IsEnough)
                 {

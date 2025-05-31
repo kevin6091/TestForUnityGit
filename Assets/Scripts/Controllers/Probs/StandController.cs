@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class StandController : ProbController
+public class StandController : ProbController, ITipBox
 {
     public Stacker Stacker { get; private set; } = null;
     public ObjectHolder Holder { get; private set; } = null;
     public WaitingLine WaitingLine { get; private set; } = null;
+    public TipBox TipBox { get; private set; } = null; 
 
     public bool IsWaitingLineEmpty
     { get { return WaitingLine == null || WaitingLine.IsEmpty; } }
@@ -26,6 +27,7 @@ public class StandController : ProbController
         Holder = GetComponentInChildren<ObjectHolder>();
         Stacker = GetComponentInChildren<Stacker>();
         WaitingLine = GetComponentInChildren<WaitingLine>();
+        TipBox = GetComponentInChildren<TipBox>();
 
         StateMachine.RegisterState<StateIdleStand>(Define.State.Idle, this);
 
@@ -51,5 +53,10 @@ public class StandController : ProbController
     private void OnWaitingLineTopReached()
     {
 
+    }
+
+    public void AddMoney(int money)
+    {
+        TipBox.AddMoney(money);
     }
 }

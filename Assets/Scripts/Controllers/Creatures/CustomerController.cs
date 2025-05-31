@@ -173,6 +173,7 @@ public class CustomerController : CreatureController
                 if(eatObject != null)
                 {
                     Managers.Item.DestoyItem(eatObject);
+                    table.AddMoney(30);
                 }
 
                 if(table.Stacker.IsEmpty)
