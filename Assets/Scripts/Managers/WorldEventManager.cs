@@ -5,30 +5,26 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-
-
 public class WorldEventManager : BaseManager
 {
-    Dictionary<Define.Events, Vector2> _loopEvents;
+    Dictionary<Define.Scene, Dictionary<Define.Events, Vector2>> _loopEvents;
 
     public override void Init()
-    { 
-        _loopEvents = new Dictionary<Define.Events, Vector2>();
-
-        EventData eventData = Managers.Data.LoadJson<Data.EventData, Define.Events, Vector2>("EventData");
+    {
+        EventData eventData = Managers.Data.LoadJson<Data.EventData, Define.Scene, Dictionary<Define.Events, Vector2>>("EventData");
         _loopEvents = eventData.MakeDict();
     }
 
-    public override void OnSceneChanged()
+    public override void OnUpdate()
     {
-        EventData eventData = Managers.Data.LoadJson<Data.EventData, Define.Events, Vector2>("EventData");
-        _loopEvents = eventData.MakeDict();
-    }
+        Define.Scene curScene = Managers.Scene.CurrentScene.SceneType;
+        if (curScene == Define.Scene.END)
+        {
+            return;
+        }
 
-    public override void OnUpdate() 
-    {
-        KeyValuePair<Define.Events, Vector2>[] loopEvents = _loopEvents.ToArray();
-        for(int i = 0; i < loopEvents.Length; ++i)
+        KeyValuePair<Define.Events, Vector2>[] loopEvents = _loopEvents[curScene].ToArray();
+        for (int i = 0; i < loopEvents.Length; ++i)
         {
             KeyValuePair<Define.Events, Vector2> pair = loopEvents[i];
             Define.Events eventType = pair.Key;
@@ -42,15 +38,7 @@ public class WorldEventManager : BaseManager
                 Managers.Event.TriggerEvent(eventType);
             }
 
-            _loopEvents[eventType] = timer;
-        }
-    }
-
-    public override void Clear() 
-    { 
-        if(_loopEvents != null )
-        {
-            _loopEvents.Clear();
+            _loopEvents[curScene][eventType] = timer;
         }
     }
 }
