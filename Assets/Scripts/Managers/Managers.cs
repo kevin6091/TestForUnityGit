@@ -64,7 +64,6 @@ public class Managers : MonoBehaviour
 
     public static void OnSceneChanged()
     {
-        WorldEvent.OnSceneChanged();
     }
 
     static void Init()

@@ -43,22 +43,26 @@ namespace Data
     }
 
     [Serializable]
-    public struct EventData : ILoader<Define.Events, Vector2>
+    public struct EventData : ILoader<Define.Scene, Dictionary<Define.Events, Vector2>>
     {
         public List<Event> events;
 
-        public Dictionary<Define.Events, Vector2> MakeDict()
+        public Dictionary<Define.Scene, Dictionary<Define.Events, Vector2>> MakeDict()
         {
-            Dictionary<Define.Events, Vector2> dict = new Dictionary<Define.Events, Vector2>();
-            Define.Scene scene = Managers.Scene.CurrentScene.SceneType;
+            Dictionary<Define.Scene, Dictionary<Define.Events, Vector2>> dict = new Dictionary<Define.Scene, Dictionary<Define.Events, Vector2>>();
 
-            List<Event> curSceneEvents = events.FindAll(item => item.sceneName == scene.ToString());
-
-
-            foreach (Event myEvent in curSceneEvents)
+            foreach (Event myEvent in events)
             {
                 Define.Events eventType = (Define.Events)Enum.Parse(typeof(Define.Events), myEvent.eventName);
-                dict.Add(eventType, new Vector2(myEvent.coolTime, myEvent.coolTime));
+                Define.Scene sceneType = (Define.Scene)Enum.Parse(typeof(Define.Scene), myEvent.sceneName);
+
+                if(dict.TryGetValue(sceneType, out Dictionary<Define.Events, Vector2> events) == false)
+                {
+                    events = new Dictionary<Events, Vector2>();
+                    dict.Add(sceneType, events);
+                }
+
+                events.Add(eventType, new Vector2(myEvent.coolTime, myEvent.coolTime));
             }
 
             return dict;
