@@ -30,8 +30,16 @@ public class BugerGenerator : Work
 
         AddWork();
 
-        int randomIndex = Random.Range(0, NextWorks.Count);
-        StartCoroutine(NextWorks[randomIndex].Co_WorkRoutine(employeeWorkDoneRoutine, employee));
+        if(employee.Stacker.IsEmpty == false)
+        {
+            int randomIndex = Random.Range(0, NextWorks.Count);
+            StartCoroutine(NextWorks[randomIndex].Co_WorkRoutine(employeeWorkDoneRoutine, employee));
+        }
+        else
+        {
+            if (employeeWorkDoneRoutine != null)
+                StartCoroutine(employeeWorkDoneRoutine);
+        }
 
         yield break;
     }

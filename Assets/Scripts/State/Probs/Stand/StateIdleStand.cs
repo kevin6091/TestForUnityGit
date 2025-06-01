@@ -69,7 +69,8 @@ public class StateIdleStand : StateStand
 
                 if(Context.Stacker.IsEmpty || Context.Holder.HoldObject == null)
                 {
-                    continue;
+
+                    continue; 
                 }
 
                 GameObject gameObject = Context.Stacker.Pop();
