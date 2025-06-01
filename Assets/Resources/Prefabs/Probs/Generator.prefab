@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 9090803791071736871}
   m_Layer: 0
   m_Name: Model
-  m_TagString: Untagged
+  m_TagString: Obstacle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -262,6 +262,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 190b11bb0dd4bcd49a02b1f44da1c62a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <GenerateSpeed>k__BackingField: 2
   <NextWork_BugerGenerator>k__BackingField: {fileID: 6318681461923102154}
 --- !u!65 &2259456422693613610
 BoxCollider:

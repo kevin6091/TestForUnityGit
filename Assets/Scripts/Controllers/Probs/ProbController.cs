@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UIElements;
@@ -42,11 +43,44 @@ public abstract class ProbController : MonoBehaviour
         StateMachine = new StateMachine();
         Obstacle = gameObject.GetOrAddComponent<NavMeshObstacle>();
 
-        Obstacle.carving = true;
+        MeshRenderer[] meshRenderers = GetComponentsInChildren<MeshRenderer>();
+        Bounds combinedBounds = new Bounds(transform.position, Vector3.zero);
 
-        for(int i = 0; i < (int)EventType.END; ++i)
+        foreach (MeshRenderer meshRenderer in meshRenderers)
+        {
+            if(meshRenderer.gameObject.tag != "Obstacle")
+            {
+                continue;
+            }
+
+            Bounds bounds = meshRenderer.bounds;
+            combinedBounds.Encapsulate(bounds);
+        }
+
+        combinedBounds.min = transform.InverseTransformPoint(combinedBounds.min);
+        combinedBounds.max = transform.InverseTransformPoint(combinedBounds.max);
+
+        Obstacle.size = combinedBounds.size;
+        Obstacle.center = combinedBounds.center;
+
+        Obstacle.carving  = true;
+
+        for (int i = 0; i < (int)EventType.END; ++i)
         {
             Events.Add((EventType)i, null);
         }
     }
+
+    void OnDrawGizmos()
+    {
+        if (Obstacle != null)
+        {
+            //Gizmos.color = Color.red;
+            //Gizmos.DrawWireCube(Obstacle.transform.position + Obstacle.center, Obstacle.size);
+
+            MeshRenderer[] meshRenderers = GetComponentsInChildren<MeshRenderer>();
+            Bounds combinedBounds = new Bounds(meshRenderers[0].transform.position, Vector3.zero);
+        }
+    }
+
 }

@@ -73,12 +73,14 @@ public class StateIdleStand : StateStand
                     continue; 
                 }
 
-                GameObject gameObject = Context.Stacker.Pop();
-                TopCustomer.Stacker.Push(gameObject);
+                if(!TopCustomer.Needs.IsEnough)
+                {
+                    GameObject gameObject = Context.Stacker.Pop();
+                    TopCustomer.Stacker.Push(gameObject);
+                    Context.AddMoney(120);
+                }
 
-                Context.AddMoney(120);
-
-                if (TopCustomer.Needs.IsEnough)
+                if (TopCustomer.State == Define.State.Move)
                 {
                     Context.WaitingLine.Dequeue();
                     TopCustomer.SetActiveUINeeds(false);
