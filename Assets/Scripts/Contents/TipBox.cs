@@ -1,56 +1,167 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Diagnostics;
+
+interface ITipBox
+{
+    public void AddMoney(int money);
+}
 
 public class TipBox : MonoBehaviour
 {
     InteractCollider interCollider { get; set; } = null;
+
+    private int _money = 0;
+
+    private List<Item> _moneyContainer = new List<Item>();
+
+    private Vector3 _startOffset = new Vector3(0.135f * -3.5f, 0.2f * 0.5f, 0.325f * -0.5f);
+    private Vector3 _unitOffset = new Vector3(0.135f, 0.2f, 0.325f);
+    private int _maxCount;
+
+    const int _numX = 8;
+    const int _numY = 10;
+    const int _numZ = 3;
+    const int _maxRenderMoney = 2000;
+    const int _moneySlice = 300;
 
     private void Awake()
     {
         GameObject InteractColliderObject = transform.Find("InteractCollider").gameObject;
         interCollider = InteractColliderObject.GetComponent<InteractCollider>();
 
+        interCollider.TriggerEnterEvents += OnTriggerEnter;
 
+        GameObject moneyContainerObject = new GameObject { name = "MoneyRoot" };
+        moneyContainerObject.transform.SetParent(transform);
+        moneyContainerObject.transform.position = transform.position;   
+
+        int maxIdx = _numX * _numY * _numZ;
+        _maxCount = maxIdx;
+        Vector3 startPos = transform.position + _startOffset;
+
+        for (int i = 0; i < maxIdx; ++i)
+        {
+            Item money = Managers.Item.CreateItem(Define.ItemType.Money);
+            _moneyContainer.Add(money);
+
+            int idxX = i % _numX;
+            int idxY = i / (_numX * _numZ);
+            int idxZ = (i / _numX) % _numZ;
+
+            Vector3 curOffset = new Vector3(_unitOffset.x * idxX, _unitOffset.y * idxY, _unitOffset.z * idxZ) + _startOffset;
+            money.transform.SetParent(moneyContainerObject.transform);
+            money.transform.localPosition = curOffset;
+
+            money.gameObject.SetActive(false);
+        }
+    }
+
+    public void AddMoney(int money)
+    {
+        MoneyInclussive(money);
+    }
+
+    private bool MoneyInclussive(int money)
+    {
+        if(money < 0)
+        {
+            return false;
+        }
+
+        _money += money;
+        UpdateMoneyActive();
+
+        return true;
+    }
+
+    private bool MoneyExclussive(int money)
+    {
+        if(_money < money ||
+            money < 0)
+        {
+            return false;
+        }
+
+        _money -= money;
+
+        UpdateMoneyActive();
+
+        Managers.PlayData.ResourceData.Money += money;
+        Managers.Event.TriggerEvent(Define.Events.MoneyGain);
+
+        return true;
+    }
+
+    void UpdateMoneyActive()
+    {
+        if (_money < _maxRenderMoney)
+        {
+            float ratio = Mathf.Min((float)_money / _maxRenderMoney, 1f);
+            float activeCnt = _maxCount * ratio;
+
+            for (int i = 0; i < _moneyContainer.Count; ++i)
+            {
+                if(i < activeCnt)
+                {
+                    _moneyContainer[i].gameObject.SetActive(true);
+                }
+                else
+                {
+                    _moneyContainer[i].gameObject.SetActive(false);
+                }
+            }
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Player")
         {
-
+            StartCoroutine(Co_MoneyExclussive());
         }
     }
 
-    private void OnTriggerStay(Collider other)
+    private IEnumerator Co_MoneyExclussive()
     {
-        if(other.tag == "Player")
+        const float coolTime = 0.1f;
+
+        while(_money > 0)
         {
-            GameScene scene = Managers.Scene.CurrentScene as GameScene;
-            if(scene != null)
-            {
+            TransferMoneyToPlayer();
+            MoneyExclussive(Mathf.Min(_moneySlice, _money));
 
-            }
+            yield return new WaitForSeconds(coolTime);
         }
+
+        Managers.PlayData.SaveAll(); 
     }
 
-    private void OnTriggerExit(Collider other)
+    private void TransferMoneyToPlayer()
     {
-        if (other.tag == "Player")
+        GameScene scene = Managers.Scene.CurrentScene as GameScene;
+        if (scene == null)
         {
-
+            return;
         }
-    }
 
-    private 
+        PlayerController player = scene.GamePlayer;
+        if (player == null)
+        {
+            return;
+        }
 
-    void Start()
-    {
-        
-    }
+        Item money = Managers.Item.CreateItem(Define.ItemType.Money);
+        if (money == null)
+        {
+            return;
+        }
 
-	void Update()
-    {
-        
+        money.transform.position = transform.position;
+
+        StartCoroutine(Util.Co_MoveParabolic(money.gameObject, player.transform, 0.2f));
+        Managers.Item.DestoyItem(money.gameObject, 0.2f);
     }
 }

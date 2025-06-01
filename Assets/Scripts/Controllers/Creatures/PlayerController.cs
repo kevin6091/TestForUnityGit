@@ -40,12 +40,6 @@ public class PlayerController : CreatureController
 
         Managers.UI.ShowSceneUI<UI_Joystick>("UI_Joystick");
 
-        for(int i = 0; i < 10; ++i)
-        {
-            Item trash = Managers.Item.CreateItem(Define.ItemType.Money);
-            Stacker.Push(trash.gameObject);
-        }
-
         //Test
         Stat.MaxStackSize = 1000;
         Stat.MoveSpeed = 10.0f;

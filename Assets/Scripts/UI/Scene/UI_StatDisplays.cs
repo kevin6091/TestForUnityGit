@@ -25,9 +25,11 @@ public class UI_StatDisplays : UI_Base
 
         UI_StatDisplay moneyDisplay = Get<GameObject>((int)GameObjects.MoneyDisplay).GetOrAddComponent<UI_StatDisplay>();
         moneyDisplay.Sprite = moneySprite;
+        moneyDisplay.Value = Managers.PlayData.ResourceData.Money;
 
         UI_StatDisplay gemDisplay = Get<GameObject>((int)GameObjects.GemDisplay).GetOrAddComponent<UI_StatDisplay>();
         gemDisplay.Sprite = gemSprite;
+        gemDisplay.Value = Managers.PlayData.ResourceData.Gem;
     }
 
     private void OnMoneyChanged()

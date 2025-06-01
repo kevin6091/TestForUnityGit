@@ -72,6 +72,7 @@ namespace Define
         Login,      //  Main
         Lobby,
         Game,
+        END,
     }
 
     public enum Sound

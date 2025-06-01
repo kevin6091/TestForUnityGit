@@ -12,7 +12,7 @@ public class StateMoveEmployee : StateEmployee
         base.Enter();
 
         Context.CrossFadeInFixedTimeAnim("RUN", 0.2f);
-        Context.LeanStacker(Quaternion.Euler(new Vector3(-5f, 0f, 0f)), 0.2f);
+        Context.LeanStacker(Quaternion.Euler(-40f, 0f, 0f), 0.2f);
         Context.SetDestinationToTarget();
 
         Context.Target.Events[TargetHolder.EventType.TargetChanged] -= OnTargetChanged;
@@ -23,7 +23,7 @@ public class StateMoveEmployee : StateEmployee
     {
         base.Execute();
 
-        Context.RotateToTarget();
+        //  Context.RotateToTarget();
         Context.UpdateArm();
 
         if (Context.IsReachedTarget())
@@ -37,7 +37,7 @@ public class StateMoveEmployee : StateEmployee
     {
         base.Exit();
 
-        Context.LeanStacker(Quaternion.Euler(new Vector3(2f, 0f, 0f)), 0.15f);
+        Context.LeanStacker(Quaternion.Euler(10f, 0f, 0f), 0.15f);
         Context.LeanStacker(Quaternion.identity, 0.1f, 0.15f);
         Context.Agent.ResetPath();
 

@@ -45,8 +45,8 @@ public class GameScene : BaseScene
         GameObject table5 = Managers.Prob.CreateProb(Define.ProbType.Table);
         GameObject table6 = Managers.Prob.CreateProb(Define.ProbType.Table);
 
-        table1.transform.position = new Vector3(9f, 0f, 0f); 
-        table2.transform.position = new Vector3(3f, 0f, 0f); 
+        table1.transform.position = new Vector3(9f, 0f, 0f);
+        table2.transform.position = new Vector3(3f, 0f, 0f);
         table3.transform.position = new Vector3(6f, 0f, 0f);
         table4.transform.position = new Vector3(3f, 0f, -4f);
         table5.transform.position = new Vector3(6f, 0f, -4f);
@@ -55,29 +55,29 @@ public class GameScene : BaseScene
 
         #region Generator
         GameObject generator1 = Managers.Prob.CreateProb(Define.ProbType.Generator);
-        //GameObject generator2 = Managers.Prob.CreateProb(Define.ProbType.Generator);
-        //GameObject generator3 = Managers.Prob.CreateProb(Define.ProbType.Generator);
+        GameObject generator2 = Managers.Prob.CreateProb(Define.ProbType.Generator);
+        GameObject generator3 = Managers.Prob.CreateProb(Define.ProbType.Generator);
 
         generator1.transform.position = new Vector3(0, 0, -2);
         generator1.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        //generator2.transform.position = new Vector3(0, 0, 0);
-        //generator2.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        //generator3.transform.position = new Vector3(0, 0, 2);
-        //generator3.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        generator2.transform.position = new Vector3(0, 0, 0);
+        generator2.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        generator3.transform.position = new Vector3(0, 0, 2);
+        generator3.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
         #endregion
 
         #region GarbageCan
         GameObject can = Managers.Prob.CreateProb(Define.ProbType.GarbageCan);
 
-        can.transform.position = new Vector3(7, 0, 3);
+        can.transform.position = new Vector3(10, 0, 0);
         can.transform.LookAt(can.transform.position + Vector3.right * -1f);
         #endregion
 
         #region Stand
         GameObject standGameObject1 = Managers.Prob.CreateProb(Define.ProbType.Stand);
-        //GameObject standGameObject2 = Managers.Prob.CreateProb(Define.ProbType.Stand);
-        standGameObject1.transform.position = new Vector3(6f, 0f, -6f);
-        //standGameObject2.transform.position = new Vector3(6f, 0f, 6f);
+        GameObject standGameObject2 = Managers.Prob.CreateProb(Define.ProbType.Stand);
+        standGameObject1.transform.position = new Vector3(6f, 0f, -10f);
+        standGameObject2.transform.position = new Vector3(6f, 0f, 10f);
         #endregion
 
         #region Customer
@@ -91,7 +91,7 @@ public class GameScene : BaseScene
         #endregion
 
         #region Employee
-        for (int i = 0; i < 1; ++i)
+        for (int i = 0; i < 6; ++i)
         {
             Managers.Employee.GenerateEmployee();
         }
@@ -104,7 +104,7 @@ public class GameScene : BaseScene
 
         for (int i = 0; i < customerObjects.Count; ++i)
         {
-            GameObject go = customerObjects[i]; 
+            GameObject go = customerObjects[i];
             CustomerController customer = go.GetComponent<CustomerController>();
             StandController nearestStand = Managers.Prob.GetNearestProb(Define.ProbType.Stand, go.transform.position) as StandController;
 

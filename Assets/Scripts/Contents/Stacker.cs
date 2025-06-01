@@ -334,10 +334,14 @@ public class Stacker : MonoBehaviour
         }
 
         Quaternion preRoatation = Quaternion.identity;
+        Quaternion curTargetRotation = Quaternion.identity;
+
+        float baseUnit = 30;
 
         for (int i = 0; i < NumLine; ++i)
         {
-            GameObject[] curObjects = _stacks[i].ToArray().Reverse().ToArray();
+            GameObject[] curObjects = _stacks[i].ToArray();
+            curObjects = curObjects.Reverse().ToArray();
 
             for (int j = 0; j < curObjects.Length; ++j)
             {
@@ -353,22 +357,20 @@ public class Stacker : MonoBehaviour
                     _rotateCoroutinHandles.Remove(curObject);
                 }
 
-                float ratio = Mathf.Pow(((j + 1) / 30f), 2f);
-                //  float ratio = (j + 1) / 30f;
+                float ratio = Mathf.Pow(((j + 1) / (float)baseUnit), 1f);
+                ratio = ratio / Mathf.Ceil(((j + 1) / (float)baseUnit));
 
-                Quaternion curTargetRotation = targetRotation;
-                while (ratio > 1f)
+                if(j % baseUnit == 0)
                 {
                     curTargetRotation = targetRotation * curTargetRotation;
-                    ratio -= 1f;
                 }
 
-                curTargetRotation = Quaternion.Slerp(Quaternion.identity, curTargetRotation, ratio);
-                preRoatation = curTargetRotation;
+                Quaternion curLerpedRotation = Quaternion.Slerp(Quaternion.identity, curTargetRotation, ratio);
+                Quaternion curTargetLocalRotation = Quaternion.Inverse(preRoatation) * curLerpedRotation;
 
-                Quaternion curTargetLocalRotation = Quaternion.Inverse(preRoatation) * curTargetRotation;
+                preRoatation = curLerpedRotation;
 
-                Coroutine rotationCoroutine = StartCoroutine(Co_LocalRotation(curObject, time, curTargetRotation));
+                Coroutine rotationCoroutine = StartCoroutine(Co_LocalRotation(curObject, time, curTargetLocalRotation));
                 _rotateCoroutinHandles[curObject] = rotationCoroutine;
             }
         }
