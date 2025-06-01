@@ -41,8 +41,7 @@ public class StateIdleStand : StateStand
         if (TopCustomer != null)
             return;
 
-        if (Context.IsWaitingLineEmpty == false &&
-            Context.WaitingLine.Peek().State != Define.State.UsePhone)
+        if (Context.IsWaitingLineEmpty == false)
         {
             TopCustomer = Context.WaitingLine.Peek() as CustomerController;
         }
@@ -69,14 +68,12 @@ public class StateIdleStand : StateStand
 
                 if(Context.Stacker.IsEmpty || Context.Holder.HoldObject == null)
                 {
-
-                    continue; 
+                    continue;
                 }
 
                 GameObject gameObject = Context.Stacker.Pop();
-                TopCustomer.Stacker.Push(gameObject);
 
-                Context.AddMoney(120);
+                TopCustomer.Stacker.Push(gameObject);
 
                 if (TopCustomer.Needs.IsEnough)
                 {

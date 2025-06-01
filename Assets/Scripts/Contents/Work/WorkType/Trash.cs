@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -20,8 +21,8 @@ public class Trash : Work
 
         while (ConditionCheck() == true && tableController.Trashes.Count != 0)
         {
-            Item trash = tableController.Trashes[0];
-            tableController.Trashes.RemoveAt(0);
+            Item trash = tableController.Trashes.Last<Item>();
+            tableController.Trashes.RemoveAt(tableController.Trashes.Count - 1);
             trash.gameObject.SetActive(true);
 
             employee.Stacker.Push(trash.gameObject);
