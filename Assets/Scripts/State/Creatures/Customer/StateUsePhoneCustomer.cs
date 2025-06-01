@@ -41,7 +41,7 @@ public class StateUsePhoneCustomer : StateCustomer
         }
 
         Context.InteractCollider.TriggerEnterEvents -= OnTriggerEnter;
-        Context.InteractCollider.TriggerExitEvents -= OnTriggerStay;
+        Context.InteractCollider.TriggerStayEvents -= OnTriggerStay;
         Context.InteractCollider.TriggerExitEvents -= OnTriggerExit;
 
         Context.Events[CreatureController.EventType.UsePhoneFinished]?.Invoke();
@@ -56,6 +56,7 @@ public class StateUsePhoneCustomer : StateCustomer
     private void OnTriggerStay(Collider collider) 
     {
         PlayerController playerController = (Managers.Scene.CurrentScene as GameScene)?.GamePlayer;
+
         if(playerController.State == Define.State.Idle)
         {
             playerController.State = Define.State.Interact;
@@ -86,6 +87,8 @@ public class StateUsePhoneCustomer : StateCustomer
 
             if (_progress >= 1f)
             {
+                PlayerController playerController = (Managers.Scene.CurrentScene as GameScene)?.GamePlayer;
+                playerController.State = Define.State.Idle;
                 Context.State = Define.State.Idle;
                 yield break;
             }

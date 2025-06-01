@@ -67,9 +67,16 @@ public class StateIdleStand : StateStand
             {
                 accTime -= coolTime;
 
-                if(Context.Stacker.IsEmpty || Context.Holder.HoldObject == null)
+                if (TopCustomer.State == Define.State.Move)
                 {
+                    Context.WaitingLine.Dequeue();
+                    TopCustomer.SetActiveUINeeds(false);
+                    TopCustomer = null;
+                    yield break;
+                }
 
+                if (Context.Stacker.IsEmpty || Context.Holder.HoldObject == null)
+                {
                     continue; 
                 }
 
@@ -78,14 +85,6 @@ public class StateIdleStand : StateStand
                     GameObject gameObject = Context.Stacker.Pop();
                     TopCustomer.Stacker.Push(gameObject);
                     Context.AddMoney(120);
-                }
-
-                if (TopCustomer.State == Define.State.Move)
-                {
-                    Context.WaitingLine.Dequeue();
-                    TopCustomer.SetActiveUINeeds(false);
-                    TopCustomer = null;
-                    yield break;
                 }
             }
 

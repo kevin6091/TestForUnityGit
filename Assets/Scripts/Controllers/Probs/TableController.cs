@@ -34,10 +34,18 @@ public class TableController : ProbController, ITipBox
         ProbType = Define.ProbType.Table;
         State = Define.State.Idle;
 
+        Stacker.pushEvent += OnPused;
+
         #region Scetion Work Init
         Work_Trash.Context = this;
         Work_Trash.ConditionCheck = IsTableCorrupt;
         #endregion
+    }
+
+    public void OnPused()
+    {
+        int iA = 0;
+        iA += 0;
     }
 
     public bool IsTableCorrupt()

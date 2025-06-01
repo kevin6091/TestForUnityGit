@@ -451,7 +451,8 @@ public class Stacker : MonoBehaviour
 
     private IEnumerator Co_TransferOtherStacker(Stacker other, float time, Func<bool> func = null)
     {
-        while (other.MaxSize > other.Count)
+        while (other.MaxSize > other.Count && 
+            !IsEmpty)
         {
             if (func != null &&
                 !func())

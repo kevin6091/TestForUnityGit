@@ -157,7 +157,6 @@ public class CustomerController : CreatureController
         }
 
         Target.Range = 0f;
-
         Stacker.TransferOtherStacker(table.Stacker, 0f);
 
         State = Define.State.Eat;
