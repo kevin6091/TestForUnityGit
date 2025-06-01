@@ -41,7 +41,9 @@ public class InteractCollider_Trash : MonoBehaviour
             _context.Trashes.RemoveAt(0);
             trash.gameObject.SetActive(true);
 
-            yield return null;
+            _playerController.Stacker.Push(trash.gameObject);
+
+            yield return new WaitForSeconds(0.1f);
         }
 
         yield break;

@@ -32,9 +32,12 @@ public class Trash : Work
         tableController.State = Define.State.Idle;
         AddWork();
 
-        int randomIndex = Random.Range(0, NextWorks.Count);
-        StartCoroutine(NextWorks[randomIndex].Co_WorkRoutine(employeeWorkDoneRoutine, employee));
-
+        if(employee.Stacker.IsEmpty == false)
+        {
+            int randomIndex = Random.Range(0, NextWorks.Count);
+            StartCoroutine(NextWorks[randomIndex].Co_WorkRoutine(employeeWorkDoneRoutine, employee));
+        }
+        
         yield break;
     }
 
