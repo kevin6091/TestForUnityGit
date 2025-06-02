@@ -38,6 +38,7 @@ namespace Define
     public enum ProbType
     {
         Stand,
+        Stand_DT,
         Table,
         Generator,
         GarbageCan,

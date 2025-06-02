@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -6,6 +7,8 @@ using UnityEngine;
 public class GameScene : BaseScene
 {
     public PlayerController GamePlayer { get; private set; } = null;
+
+    public Action WorldEvents { get; set; } = null;
 
     protected override void Init()
     {
@@ -84,7 +87,7 @@ public class GameScene : BaseScene
         for (int i = 0; i < 30; ++i)
         {
             GameObject go = Managers.Resource.Instantiate("Customer");
-            Vector3 pos = new Vector3(Random.Range(-20f, 20f), 0f, Random.Range(-20f, 20f));
+            Vector3 pos = new Vector3(UnityEngine.Random.Range(-20f, 20f), 0f, UnityEngine.Random.Range(-20f, 20f));
             go.transform.position = pos;
             customerObjects.Add(go);
         }
@@ -122,6 +125,14 @@ public class GameScene : BaseScene
             }
 
             yield return new WaitForSeconds(2f);
+        }
+    }
+
+    private void Update() // Test Update
+    {
+        if(Input.GetMouseButtonDown(0))
+        {
+            WorldEvents.Invoke();
         }
     }
 }

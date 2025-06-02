@@ -18,7 +18,7 @@ public abstract class ProbController : MonoBehaviour
     public NavMeshObstacle Obstacle { get; private set; } = null;
 
     Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();
-
+    public TargetHolder Target { get; private set; }
     public Define.ProbType ProbType { get; protected set; } = Define.ProbType.END;
 
     public Define.State State
@@ -41,6 +41,7 @@ public abstract class ProbController : MonoBehaviour
     {
         StateMachine = new StateMachine();
         Obstacle = gameObject.GetOrAddComponent<NavMeshObstacle>();
+        Target = gameObject.GetOrAddComponent<TargetHolder>();
 
         Obstacle.carving = true;
 

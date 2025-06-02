@@ -32,7 +32,7 @@ public class VehicleController : ProbController
         }
     }
 
-    public int WaitingLineIndex { get; set; }
+    public int WaitingLineIndex { get; set; } = 0;
     
     public override void Init()
     {
