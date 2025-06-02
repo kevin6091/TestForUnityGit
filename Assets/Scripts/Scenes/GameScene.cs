@@ -83,9 +83,8 @@ public class GameScene : BaseScene
         #region Customer
         for (int i = 0; i < 30; ++i)
         {
-            GameObject go = Managers.Resource.Instantiate("Customer");
             Vector3 pos = new Vector3(Random.Range(-20f, 20f), 0f, Random.Range(-20f, 20f));
-            go.transform.position = pos;
+            GameObject go = Managers.Customer.Create(pos);
             customerObjects.Add(go);
         }
         #endregion
