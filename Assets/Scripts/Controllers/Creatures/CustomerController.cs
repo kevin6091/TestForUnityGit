@@ -171,7 +171,7 @@ public class CustomerController : CreatureController
                 GameObject eatObject = table.Stacker.Pop();
                 if(eatObject != null)
                 {
-                    Managers.Item.DestoyItem(eatObject);
+                    Managers.Item.Destoy(eatObject);
                     table.AddMoney(30);
                 }
 

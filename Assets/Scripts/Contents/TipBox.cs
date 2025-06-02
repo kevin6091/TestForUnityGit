@@ -44,7 +44,7 @@ public class TipBox : MonoBehaviour
 
         for (int i = 0; i < maxIdx; ++i)
         {
-            Item money = Managers.Item.CreateItem(Define.ItemType.Money);
+            Item money = Managers.Item.Create(Define.ItemType.Money);
             _moneyContainer.Add(money);
 
             int idxX = i % _numX;
@@ -153,7 +153,7 @@ public class TipBox : MonoBehaviour
             return;
         }
 
-        Item money = Managers.Item.CreateItem(Define.ItemType.Money);
+        Item money = Managers.Item.Create(Define.ItemType.Money);
         if (money == null)
         {
             return;
@@ -162,6 +162,6 @@ public class TipBox : MonoBehaviour
         money.transform.position = transform.position;
 
         StartCoroutine(Util.Co_MoveParabolic(money.gameObject, player.transform, 0.2f));
-        Managers.Item.DestoyItem(money.gameObject, 0.2f);
+        Managers.Item.Destoy(money.gameObject, 0.2f);
     }
 }

@@ -74,8 +74,8 @@ public class GameScene : BaseScene
         #endregion
 
         #region Stand
-        GameObject standGameObject1 = Managers.Prob.CreateProb(Define.ProbType.Stand);
-        GameObject standGameObject2 = Managers.Prob.CreateProb(Define.ProbType.Stand);
+        GameObject standGameObject1 = Managers.Prob.Create(Define.ProbType.Stand);
+        GameObject standGameObject2 = Managers.Prob.Create(Define.ProbType.Stand);
         standGameObject1.transform.position = new Vector3(6f, 0f, -10f);
         standGameObject2.transform.position = new Vector3(6f, 0f, 10f);
         #endregion

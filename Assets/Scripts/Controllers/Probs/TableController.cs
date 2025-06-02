@@ -57,7 +57,7 @@ public class TableController : ProbController, ITipBox
     {
         for(int i = 0; i < UnityEngine.Random.Range(3, 7); i++)
         {
-            Item trash = Managers.Item.CreateItem(Define.ItemType.Trash);
+            Item trash = Managers.Item.Create(Define.ItemType.Trash);
             trash.gameObject.SetActive(false);
             trash.transform.position = Stacker.transform.position;
             Trashes.Add(trash);

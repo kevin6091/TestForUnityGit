@@ -9,7 +9,6 @@ using UnityEngine;
 
 class GarbageCanController : ProbController
 {
-    private Coroutine _coroutineHandle = null;
     [SerializeField]
     private Transform _targetTransform = null;
 
