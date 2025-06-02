@@ -42,7 +42,7 @@ public class StateIdleGenerator : StateGenerator
 
         if (_animedItemObject != null)
         {
-            Managers.Item.DestoyItem(_animedItemObject);
+            Managers.Item.Destoy(_animedItemObject);
             _animedItemObject = null;
         }
     }
@@ -51,7 +51,7 @@ public class StateIdleGenerator : StateGenerator
     {
         while(true)
         {
-            _animedItemObject = Managers.Item.CreateItem(Define.ItemType.Pizza).gameObject;
+            _animedItemObject = Managers.Item.Create(Define.ItemType.Pizza).gameObject;
             _animedItemObject.transform.parent = Context.transform;
             _animedItemObject.transform.localPosition = Vector3.up * 1f; ;
 
