@@ -38,19 +38,28 @@ public class GameScene : BaseScene
     public void TestInit()
     {
         #region Table
-        GameObject table1 = Managers.Prob.Create(Define.ProbType.Table);
-        GameObject table2 = Managers.Prob.Create(Define.ProbType.Table);
-        GameObject table3 = Managers.Prob.Create(Define.ProbType.Table);
-        GameObject table4 = Managers.Prob.Create(Define.ProbType.Table);
-        GameObject table5 = Managers.Prob.Create(Define.ProbType.Table);
-        GameObject table6 = Managers.Prob.Create(Define.ProbType.Table);
+        //GameObject table1 = Managers.Prob.Create(Define.ProbType.Table);
+        //GameObject table2 = Managers.Prob.Create(Define.ProbType.Table);
+        //GameObject table3 = Managers.Prob.Create(Define.ProbType.Table);
+        //GameObject table4 = Managers.Prob.Create(Define.ProbType.Table);
+        //GameObject table5 = Managers.Prob.Create(Define.ProbType.Table);
+        //GameObject table6 = Managers.Prob.Create(Define.ProbType.Table);
 
-        table1.transform.position = new Vector3(9f, 0f, 0f);
-        table2.transform.position = new Vector3(3f, 0f, 0f);
-        table3.transform.position = new Vector3(6f, 0f, 0f);
-        table4.transform.position = new Vector3(3f, 0f, -4f);
-        table5.transform.position = new Vector3(6f, 0f, -4f);
-        table6.transform.position = new Vector3(9f, 0f, -4f);
+        //table1.transform.position = new Vector3(9f, 0f, 0f);
+        //table2.transform.position = new Vector3(3f, 0f, 0f);
+        //table3.transform.position = new Vector3(6f, 0f, 0f);
+        //table4.transform.position = new Vector3(3f, 0f, -4f);
+        //table5.transform.position = new Vector3(6f, 0f, -4f);
+        //table6.transform.position = new Vector3(9f, 0f, -4f);
+
+        GameObject upgradeTaskObj = Managers.Resource.Instantiate("UpgradeTask");
+
+        UpgradeTask upgradeTask = upgradeTaskObj.GetComponent<UpgradeTask>();
+        upgradeTask.Progress.MaxProgress = 2000f;
+        upgradeTask.Progress.ProgressCompleteEvents += CreateTable;
+        upgradeTask.Progress.ProgressDecorator += ProgressDeco;
+
+        upgradeTask.transform.position = new Vector3(7f, 0f, 0f);
 
         #endregion
 
@@ -96,6 +105,40 @@ public class GameScene : BaseScene
             Managers.Employee.GenerateEmployee();
         }
         #endregion
+    }
+
+    bool ProgressDeco(Progress progress)
+    {
+        int curMoney = Managers.PlayData.ResourceData.Money;
+        int curProgress = (int)Mathf.Ceil(progress.ProgressPerSec * Time.deltaTime * progress.MaxProgress);
+
+        if(curMoney < curProgress)
+        {
+            return false;
+        }
+
+        Item money = Managers.Item.Create(Define.ItemType.Money);
+        money.transform.position = GamePlayer.transform.position;
+
+        StartCoroutine(Util.Co_MoveParabolic(money.gameObject, progress.transform, 0.1f));
+        Managers.Item.Destoy(money.gameObject, 0.1f);
+
+        Managers.PlayData.ResourceData.Money -= curProgress;
+        Managers.Event.TriggerEvent(Define.Events.MoneyGain);
+
+        return true;
+    }
+
+    void CreateTable(Progress progress)
+    {
+        GameObject gameObject = Managers.Prob.Create(Define.ProbType.Table);
+        gameObject.transform.position = progress.transform.position;
+        gameObject.transform.position += new Vector3(2f, 0f, 0f);
+
+        StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, Vector3.zero, gameObject.transform.localScale * 1.5f, gameObject.transform.localScale, 0.5f));
+
+        progress.ProgressCompleteEvents -= CreateTable;
+        progress.ProgressDecorator -= ProgressDeco;
     }
 
     public IEnumerator Co_TestMoveToStand()

@@ -73,7 +73,40 @@ public abstract class UI_Base : MonoBehaviour
 		}
 	}
 
-	protected IEnumerator Co_FadeinImage(int imageIdx, float time)
+    protected IEnumerator Co_FadeoutImage(int imageIdx, float time)
+    {
+        float timeInv = 1f / time;
+        float accTime = 0f;
+
+        Image image = GetImage(imageIdx);
+        if (image == null)
+        {
+            yield break;
+        }
+
+        Color startColor = image.color;
+
+        while (true)
+        {
+            accTime += Time.deltaTime;
+
+            float ratio = Mathf.Min(accTime * timeInv, 1f);
+
+            Color curColor = startColor;
+            curColor.a = (ratio - 1f) * -1f;
+
+            image.color = curColor;
+
+            if (ratio >= 1f)
+            {
+                yield break;
+            }
+
+            yield return null;
+        }
+    }
+
+    protected IEnumerator Co_FadeinImage(int imageIdx, float time)
 	{
 		float timeInv = 1f / time;
 		float accTime = 0f;

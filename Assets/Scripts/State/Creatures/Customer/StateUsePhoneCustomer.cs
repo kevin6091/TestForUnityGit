@@ -5,7 +5,8 @@ using UnityEngine;
 public class StateUsePhoneCustomer : StateCustomer
 {
     Coroutine _coroutine = null;
-    float _progress = 0f;
+    Progress _progress = null;
+    UI_InteractGauge _interactGauge = null;
 
     public StateUsePhoneCustomer(StateMachine stateMachine, MonoBehaviour context) : base(stateMachine, context)
     { }
@@ -24,6 +25,16 @@ public class StateUsePhoneCustomer : StateCustomer
 
         Context.InteractCollider.TriggerExitEvents -= OnTriggerExit;
         Context.InteractCollider.TriggerExitEvents += OnTriggerExit;
+
+        _progress = Managers.Resource.Instantiate("Progress", Context.transform).GetComponent<Progress>();
+        _interactGauge = Managers.Resource.Instantiate("UI/WorldSpace/UI_InteractGauge", Context.transform).GetComponent<UI_InteractGauge>();
+
+        _progress.ProgressChangedEvents -= OnProgressChanged;
+        _progress.ProgressChangedEvents += OnProgressChanged;
+        _progress.ProgressCompleteEvents -= OnProgressComplete;
+        _progress.ProgressCompleteEvents += OnProgressComplete;
+        _progress.ProgressDecorator -= ProgressDeco;
+        _progress.ProgressDecorator += ProgressDeco;
     }
 
     public override void Execute()
@@ -46,20 +57,32 @@ public class StateUsePhoneCustomer : StateCustomer
 
         Context.Events[CreatureController.EventType.UsePhoneFinished]?.Invoke();
         Context.Events[CreatureController.EventType.UsePhoneFinished] = null;
+
+        _progress.ProgressChangedEvents -= OnProgressChanged;
+        _progress.ProgressCompleteEvents -= OnProgressComplete;
+        _progress.ProgressDecorator -= ProgressDeco;
+
+        Managers.Resource.Destroy(_progress.gameObject, 0f);
+        _progress = null;
+
+        Managers.Resource.Destroy(_interactGauge.gameObject, 0f);
+        _interactGauge = null;
     }
 
     private void OnTriggerEnter(Collider collider)
     {
-        _coroutine = Context.StartCoroutine(Co_ProgressInteract(2f));
+        if (collider.tag == "Player")
+        {
+            _progress.MyReset();
+            _interactGauge.Ratio = 0f;
+        }
     }
 
-    private void OnTriggerStay(Collider collider) 
+    private void OnTriggerStay(Collider collider)
     {
-        PlayerController playerController = (Managers.Scene.CurrentScene as GameScene)?.GamePlayer;
-
-        if(playerController.State == Define.State.Idle)
+        if (collider.tag == "Player")
         {
-            playerController.State = Define.State.Interact;
+            _progress.Process();
         }
     }
 
@@ -67,33 +90,24 @@ public class StateUsePhoneCustomer : StateCustomer
     {
         if (collider.tag == "Player")
         {
-            if (_coroutine != null)
-            {
-                Context.StopCoroutine(_coroutine);
-            }
+            _progress.MyReset();
+            _interactGauge.Ratio = 0f;
         }
     }
 
-    private IEnumerator Co_ProgressInteract(float time)
+    private bool ProgressDeco(Progress progress)
     {
-        float accTime = 0f;
-        float timeInv = 1f / time;
-        _progress = 0f;
+        return true;
+    }
+    private void OnProgressComplete(Progress progress)
+    {
+        PlayerController playerController = (Managers.Scene.CurrentScene as GameScene)?.GamePlayer;
+        playerController.State = Define.State.Idle;
+        Context.State = Define.State.Idle;
+    }
 
-        while (true)
-        {
-            accTime += Time.deltaTime;
-            _progress = Mathf.Min(accTime * timeInv, 1f);
-
-            if (_progress >= 1f)
-            {
-                PlayerController playerController = (Managers.Scene.CurrentScene as GameScene)?.GamePlayer;
-                playerController.State = Define.State.Idle;
-                Context.State = Define.State.Idle;
-                yield break;
-            }
-
-            yield return null;
-        }
+    private void OnProgressChanged(Progress progress)
+    {
+        _interactGauge.Ratio = progress.ProgressRatio;
     }
 }
