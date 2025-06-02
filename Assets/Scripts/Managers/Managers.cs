@@ -9,6 +9,7 @@ using UnityEngine;
 public class Managers : MonoBehaviour
 {
     private static Managers s_instance;
+    private CustomerManager _customer = new CustomerManager();
     private DataManager _data = new DataManager();
     private EventManager _event = new EventManager();
     private InputManager _input = new InputManager();
@@ -29,6 +30,7 @@ public class Managers : MonoBehaviour
     private WorldEventManager _worldEvent = new WorldEventManager();
     
     private static Managers Instance { get { Init(); return s_instance; } }
+    public static CustomerManager Customer { get { return Instance._customer; } }
     public static DataManager Data { get { return Instance._data; } }
     public static EventManager Event { get { return Instance._event; } }
     public static InputManager Input { get { return Instance._input; } }
@@ -100,6 +102,7 @@ public class Managers : MonoBehaviour
         WorldEvent.Init();
         Sequence.Init();
         Prob.Init();
+        Customer.Init();
     }
 
     static public void Clear()
@@ -113,5 +116,6 @@ public class Managers : MonoBehaviour
         UI.Clear();
         Pool.Clear();
         Prob.Clear();
+        Customer.Clear();
     }
 }
