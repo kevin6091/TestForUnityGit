@@ -115,5 +115,25 @@ public class Util
         }
     }
 
+    public static IEnumerator Co_LerpLocalScale(GameObject gameObject, Vector3 startScale, Vector3 targetScale, float time)
+    {
+        float accTime = 0f;
+
+        while (true)
+        {
+            accTime += Time.deltaTime;
+            float ratio = Mathf.Min(accTime / time, 1f);
+            Vector3 curScale = Vector3.Lerp(startScale, targetScale, ratio);
+            gameObject.transform.localScale = curScale;
+
+            if (ratio >= 1f - Mathf.Epsilon)
+            {
+                yield break;
+            }
+
+            yield return null;
+        }
+    }
+
     #endregion
 }
