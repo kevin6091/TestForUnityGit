@@ -38,12 +38,12 @@ public class GameScene : BaseScene
     public void TestInit()
     {
         #region Table
-        GameObject table1 = Managers.Prob.CreateProb(Define.ProbType.Table);
-        GameObject table2 = Managers.Prob.CreateProb(Define.ProbType.Table);
-        GameObject table3 = Managers.Prob.CreateProb(Define.ProbType.Table);
-        GameObject table4 = Managers.Prob.CreateProb(Define.ProbType.Table);
-        GameObject table5 = Managers.Prob.CreateProb(Define.ProbType.Table);
-        GameObject table6 = Managers.Prob.CreateProb(Define.ProbType.Table);
+        GameObject table1 = Managers.Prob.Create(Define.ProbType.Table);
+        GameObject table2 = Managers.Prob.Create(Define.ProbType.Table);
+        GameObject table3 = Managers.Prob.Create(Define.ProbType.Table);
+        GameObject table4 = Managers.Prob.Create(Define.ProbType.Table);
+        GameObject table5 = Managers.Prob.Create(Define.ProbType.Table);
+        GameObject table6 = Managers.Prob.Create(Define.ProbType.Table);
 
         table1.transform.position = new Vector3(9f, 0f, 0f);
         table2.transform.position = new Vector3(3f, 0f, 0f);
@@ -54,9 +54,9 @@ public class GameScene : BaseScene
         #endregion
 
         #region Generator
-        GameObject generator1 = Managers.Prob.CreateProb(Define.ProbType.Generator);
-        GameObject generator2 = Managers.Prob.CreateProb(Define.ProbType.Generator);
-        GameObject generator3 = Managers.Prob.CreateProb(Define.ProbType.Generator);
+        GameObject generator1 = Managers.Prob.Create(Define.ProbType.Generator);
+        GameObject generator2 = Managers.Prob.Create(Define.ProbType.Generator);
+        GameObject generator3 = Managers.Prob.Create(Define.ProbType.Generator);
 
         generator1.transform.position = new Vector3(0, 0, -2);
         generator1.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
@@ -67,7 +67,7 @@ public class GameScene : BaseScene
         #endregion
 
         #region GarbageCan
-        GameObject can = Managers.Prob.CreateProb(Define.ProbType.GarbageCan);
+        GameObject can = Managers.Prob.Create(Define.ProbType.GarbageCan);
 
         can.transform.position = new Vector3(15, 0, 0);
         can.transform.LookAt(can.transform.position + Vector3.right * -1f);

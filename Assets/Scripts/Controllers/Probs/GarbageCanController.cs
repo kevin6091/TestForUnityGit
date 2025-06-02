@@ -130,7 +130,7 @@ class GarbageCanController : ProbController
             if (gameObject != null)
             {
                 StartCoroutine(Util.Co_MoveParabolic(gameObject, _targetTransform, lerpTime));
-                Managers.Item.DestoyItem(gameObject, lerpTime);
+                Managers.Item.Destoy(gameObject, lerpTime);
             }
 
             yield return new WaitForSeconds(coolTime);

@@ -36,7 +36,7 @@ public class ItemManager : BaseManager
         return item;
     }
 
-    public Item CreateItem(Define.ItemType type)
+    public Item Create(Define.ItemType type)
     {
         GameObject gameObject = Managers.Resource.Instantiate($"Items/{type.ToString()}");
         Item item = null;
@@ -61,7 +61,7 @@ public class ItemManager : BaseManager
         return null;
     }
 
-    public bool DestoyItem(GameObject itemObject, float time = 0f)
+    public bool Destoy(GameObject itemObject, float time = 0f)
     {
         if (Items.ContainsKey(itemObject) == false)
         {

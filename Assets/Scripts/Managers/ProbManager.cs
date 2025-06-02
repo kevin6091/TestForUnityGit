@@ -16,7 +16,7 @@ public class ProbManager : BaseManager
         for(int i = 0; i < (int)Define.ProbType.END; ++i)
         {
             string typeName = ((Define.ProbType)i).ToString();
-            GameObject child = new GameObject() { name = $"Prob_{typeName}" };
+            GameObject child = new GameObject() { name = $"Prob_{typeName}s" };
             child.transform.SetParent(root.transform, false);
 
             ProbRoots.Add((Define.ProbType)i, child);
@@ -40,7 +40,18 @@ public class ProbManager : BaseManager
         return Probs[type];
     }
 
-    public GameObject CreateProb(Define.ProbType type)
+    public GameObject Create(Define.ProbType type, Vector3 startPos)
+    {
+        GameObject gameObject = Create(type);
+        if (gameObject != null)
+        {
+            gameObject.transform.position = startPos;
+        }
+
+        return gameObject;
+    }
+
+    public GameObject Create(Define.ProbType type)
     {
         GameObject gameObject = Managers.Resource.Instantiate($"Probs/{type.ToString()}");
         ProbController controller = null;
@@ -63,7 +74,7 @@ public class ProbManager : BaseManager
         return null;
     }
 
-    public bool DestoryProb(ProbController controller, float time = 0f)
+    public bool Destory(ProbController controller, float time = 0f)
     {
         if(controller == null)
         {
@@ -89,7 +100,7 @@ public class ProbManager : BaseManager
     //  ex) Table의 빈좌석이있는지 확인하는 함수를 던진다.
     public ProbController GetNearestProb(Define.ProbType type, Vector3 pos, Func<ProbController, bool> selectFunc = null)
     {
-        ProbController controller = null;
+        ProbController prob = null;
 
         if (Probs.TryGetValue(type, out HashSet<ProbController> controllers) == true)
         {
@@ -105,12 +116,12 @@ public class ProbManager : BaseManager
                 float dist = (item.transform.position - pos).magnitude;
                 if(dist < minDist)
                 {
-                    controller = item;
+                    prob = item;
                     minDist = dist;
                 }
             }
         }
 
-        return controller;
+        return prob;
     }
 }
