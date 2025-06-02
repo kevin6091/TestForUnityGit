@@ -18,8 +18,6 @@ public class WaitingLine : MonoBehaviour
 
     public Action topReachedEvents;
 
-    private List<CustomerController> _blockedCustomers = new List<CustomerController>();
-
     void OnUsePhoneFinished()
     {
         CreatureController[] lineObjects = _lineCreatures.ToArray();
@@ -29,13 +27,37 @@ public class WaitingLine : MonoBehaviour
             customer.Target.Offset = Offset * i;
             customer.State = Define.State.Move;
         }
-
-        _blockedCustomers.Clear();
     }
 
     private void Start()
     {
         Managers.Event.Subscribe(Define.Events.CustomerUsePhone, OnUsePhoneEvent);
+    }
+
+    bool IsBlocked(CreatureController creature)
+    {
+        LinkedListNode<CreatureController> node = _lineCreatures.First;
+        bool isBlocked = false;
+        
+        while(true)
+        {
+            CreatureController curCreature = node.Value;
+            if(curCreature == null ||
+                curCreature == creature)
+            {
+                break;
+            }
+
+            if(curCreature.State == Define.State.UsePhone)
+            {
+                isBlocked = true;
+                break;
+            }
+
+            node = node.Next;
+        }
+
+        return isBlocked;
     }
 
     void OnUsePhoneEvent()
@@ -69,10 +91,13 @@ public class WaitingLine : MonoBehaviour
         if (creature.State == Define.State.Idle)
         {
             creature.State = Define.State.UsePhone;
+            creature.Events[CreatureController.EventType.UsePhoneFinished] -= OnUsePhoneFinished;
+            creature.Events[CreatureController.EventType.UsePhoneFinished] += OnUsePhoneFinished;
         }
+
         else if (creature.State == Define.State.Move)
         {
-            StartCoroutine(Co_ChangeStateWhenReached(creature, Define.State.UsePhone));
+            StartCoroutine(Co_ChangeStateUsePhoneWhenReached(creature));
         }
 
         while (true)
@@ -90,11 +115,9 @@ public class WaitingLine : MonoBehaviour
             }
             else if (creature.State == Define.State.Move)
             {
-                StartCoroutine(Co_ChangeStateWhenReached(creature, Define.State.Angry));
+                StartCoroutine(Co_ChangeStateWhenReached(creature));
             }
         }
-
-
     }
 
     private void SubscribeTopCreature()
@@ -153,7 +176,7 @@ public class WaitingLine : MonoBehaviour
 
         if (isUsePhone)
         {
-            StartCoroutine(Co_ChangeStateWhenReached(creature, Define.State.Angry));
+            StartCoroutine(Co_ChangeStateWhenReached(creature));
         }
 
         _lineCreatures.AddLast(creature);
@@ -183,10 +206,6 @@ public class WaitingLine : MonoBehaviour
             if (curCreature.State == Define.State.UsePhone)
             {
                 isBlocked = true;
-
-                curCreature.Events[CreatureController.EventType.UsePhoneFinished] -= OnUsePhoneFinished;
-                curCreature.Events[CreatureController.EventType.UsePhoneFinished] += OnUsePhoneFinished;
-
                 continue;
             }
 
@@ -200,14 +219,9 @@ public class WaitingLine : MonoBehaviour
                 curCreature.Target.Offset = frontCreature.Target.Offset + Offset;
             }
 
-            curCreature.State = Define.State.Move;
-
-            if (isBlocked)
+            if(!isBlocked)
             {
-                if (curCreature.State != Define.State.Angry)
-                {
-                    StartCoroutine(Co_ChangeStateWhenReached(curCreature, Define.State.Angry));
-                }
+                curCreature.State = Define.State.Move;
             }
         }
 
@@ -221,29 +235,62 @@ public class WaitingLine : MonoBehaviour
         return creature;
     }
 
-    IEnumerator Co_ChangeStateWhenReached(CreatureController creature, Define.State state)
+    IEnumerator Co_ChangeStateWhenReached(CreatureController creature)
     {
         while (true)
         {
-            if (creature.IsReachedTarget())
+            if(creature.IsReachedTarget())
             {
-                foreach(CreatureController curCreature in _lineCreatures)
+                if(IsBlocked(creature))
                 {
-                    if(curCreature.State == Define.State.UsePhone)
-                    {
-                        creature.State = state;
-                    }
-
-                    if (curCreature == creature)
-                    {
-                        break;
-                    }
+                    creature.State = Define.State.Angry;
                 }
 
                 yield break;
             }
 
-            yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSeconds(0.5f);
+        }
+    }
+
+    IEnumerator Co_ChangeStateUsePhoneWhenReached(CreatureController creature)
+    {
+        while (true)
+        {
+            if (creature.IsReachedTarget())
+            {
+                creature.State = Define.State.UsePhone;
+
+                creature.Events[CreatureController.EventType.UsePhoneFinished] -= OnUsePhoneFinished;
+                creature.Events[CreatureController.EventType.UsePhoneFinished] += OnUsePhoneFinished;
+
+                LinkedListNode<CreatureController> node = _lineCreatures.Find(creature);
+                node = node.Next;
+
+                while(true)
+                {
+                    if(node == null)
+                    {
+                        break;
+                    }
+
+                    CreatureController curCreature = node.Value;
+                    if(curCreature.State == Define.State.Idle)
+                    {
+                        curCreature.State = Define.State.Angry;
+                    }
+                    else if(curCreature.State == Define.State.Move)
+                    {
+                        StartCoroutine(Co_ChangeStateWhenReached(curCreature));
+                    }
+
+                    node = node.Next;
+                }
+
+                yield break;
+            }
+
+            yield return new WaitForSeconds(0.5f);
         }
     }
 }
