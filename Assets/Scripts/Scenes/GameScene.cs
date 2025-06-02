@@ -51,6 +51,7 @@ public class GameScene : BaseScene
         table4.transform.position = new Vector3(3f, 0f, -4f);
         table5.transform.position = new Vector3(6f, 0f, -4f);
         table6.transform.position = new Vector3(9f, 0f, -4f);
+
         #endregion
 
         #region Generator
