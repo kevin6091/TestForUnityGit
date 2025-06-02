@@ -29,6 +29,9 @@ public class StateUsePhoneCustomer : StateCustomer
         _progress = Managers.Resource.Instantiate("Progress", Context.transform).GetComponent<Progress>();
         _interactGauge = Managers.Resource.Instantiate("UI/WorldSpace/UI_InteractGauge", Context.transform).GetComponent<UI_InteractGauge>();
 
+        _progress.transform.SetParent(Context.transform);
+        _interactGauge.transform.SetParent(Context.transform);
+
         _progress.ProgressChangedEvents -= OnProgressChanged;
         _progress.ProgressChangedEvents += OnProgressChanged;
         _progress.ProgressCompleteEvents -= OnProgressComplete;
@@ -65,7 +68,7 @@ public class StateUsePhoneCustomer : StateCustomer
         Managers.Resource.Destroy(_progress.gameObject, 0f);
         _progress = null;
 
-        Managers.Resource.Destroy(_interactGauge.gameObject, 0f);
+        _interactGauge.Destroy();
         _interactGauge = null;
     }
 
@@ -82,6 +85,8 @@ public class StateUsePhoneCustomer : StateCustomer
     {
         if (collider.tag == "Player")
         {
+            PlayerController playerController = (Managers.Scene.CurrentScene as GameScene)?.GamePlayer;
+            playerController.State = Define.State.Interact;
             _progress.Process();
         }
     }

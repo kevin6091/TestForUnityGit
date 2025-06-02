@@ -70,11 +70,31 @@ public class WaitingLine : MonoBehaviour
         {
             creature.State = Define.State.UsePhone;
         }
-
         else if (creature.State == Define.State.Move)
         {
-            StartCoroutine(Co_ChangeStateAngryWhenReached(creature));
+            StartCoroutine(Co_ChangeStateWhenReached(creature, Define.State.UsePhone));
         }
+
+        while (true)
+        {
+            node = node.Next;
+            if(node == null)
+            {
+                break;
+            }
+
+            creature = node.Value;
+            if (creature.State == Define.State.Idle)
+            {
+                creature.State = Define.State.Angry;
+            }
+            else if (creature.State == Define.State.Move)
+            {
+                StartCoroutine(Co_ChangeStateWhenReached(creature, Define.State.Angry));
+            }
+        }
+
+
     }
 
     private void SubscribeTopCreature()
@@ -133,7 +153,7 @@ public class WaitingLine : MonoBehaviour
 
         if (isUsePhone)
         {
-            StartCoroutine(Co_ChangeStateAngryWhenReached(creature));
+            StartCoroutine(Co_ChangeStateWhenReached(creature, Define.State.Angry));
         }
 
         _lineCreatures.AddLast(creature);
@@ -186,7 +206,7 @@ public class WaitingLine : MonoBehaviour
             {
                 if (curCreature.State != Define.State.Angry)
                 {
-                    StartCoroutine(Co_ChangeStateAngryWhenReached(curCreature));
+                    StartCoroutine(Co_ChangeStateWhenReached(curCreature, Define.State.Angry));
                 }
             }
         }
@@ -201,7 +221,7 @@ public class WaitingLine : MonoBehaviour
         return creature;
     }
 
-    IEnumerator Co_ChangeStateAngryWhenReached(CreatureController creature)
+    IEnumerator Co_ChangeStateWhenReached(CreatureController creature, Define.State state)
     {
         while (true)
         {
@@ -211,7 +231,7 @@ public class WaitingLine : MonoBehaviour
                 {
                     if(curCreature.State == Define.State.UsePhone)
                     {
-                        creature.State = Define.State.Angry;
+                        creature.State = state;
                     }
 
                     if (curCreature == creature)

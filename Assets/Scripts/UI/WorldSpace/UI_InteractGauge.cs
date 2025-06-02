@@ -16,10 +16,6 @@ public class UI_InteractGauge : UI_World
             fillMaskImage.fillAmount = _ratio;
         }
     }
-    enum Texts
-    {
-        RemainMoneyText,
-    }
 
     enum Images
     {
@@ -28,12 +24,10 @@ public class UI_InteractGauge : UI_World
         FillMask,
         Frame,
         Icon,
-        END,
     }
 
     public void Awake()
     {
-        Bind<Text>(typeof(Texts));
         Bind<Image>(typeof(Images));
     }
 
@@ -51,9 +45,22 @@ public class UI_InteractGauge : UI_World
 
     private void OnEnable()
     {
-        for(int i = 0; i < (int)Images.END; ++i)
-        {
-            StartCoroutine(Co_FadeinImage(i, 0.2f));
-        }
+        Enter();
+    }
+
+    //private IEnumerator RingingAnimation()
+    //{
+
+    //}
+
+    private void Enter()
+    {
+        StartCoroutine(Util.Co_LerpLocalScaleSin(this.gameObject, Vector3.zero, transform.localScale * 1.2f, transform.localScale, 0.5f));
+    }
+
+    public void Destroy()
+    {
+        StartCoroutine(Util.Co_LerpLocalScale(this.gameObject, transform.localScale, Vector3.zero, 0.2f));
+        Managers.Resource.Destroy(gameObject, 0.2f);
     }
 }
