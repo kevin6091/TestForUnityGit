@@ -39,10 +39,9 @@ public class ProbManager : BaseManager
     {
         return Probs[type];
     }
-
-    public GameObject CreateProb(Define.ProbType type)
+    public GameObject Create(Define.ProbType type, Transform parent = null)
     {
-        GameObject gameObject = Managers.Resource.Instantiate($"Probs/{type.ToString()}");
+        GameObject gameObject = Managers.Resource.Instantiate($"Probs/{type.ToString()}", parent);
         ProbController controller = null;
 
         if (gameObject != null)
@@ -52,8 +51,7 @@ public class ProbManager : BaseManager
 
         if (controller != null)
         {
-            Probs[type].Add(controller);
-            controller.transform.SetParent(ProbRoots[type].transform);
+            Register(controller); 
 
             return gameObject;
         }
@@ -63,7 +61,7 @@ public class ProbManager : BaseManager
         return null;
     }
 
-    public bool ReleaseProb(ProbController controller, float time = 0f)
+    public bool Destroy(ProbController controller, float time = 0f)
     {
         GameObject gameObject = controller.gameObject;
         Define.ProbType type = controller.ProbType;
@@ -78,6 +76,19 @@ public class ProbManager : BaseManager
         Managers.Resource.Destroy(gameObject, time);
 
         return true;
+    }
+
+    public void Register(ProbController controller)
+    {
+        Define.ProbType type = controller.ProbType;
+
+        if(Probs[type].Contains(controller) == true)
+        {
+            return;
+        }
+
+        Probs[type].Add(controller);
+        controller.transform.SetParent(ProbRoots[type].transform);
     }
 
     //  외부에서 selectorFunc 를 추가로 던지면 제약조건이된다. 

@@ -33,7 +33,7 @@ public class GameScene : BaseScene
         
         _stand = Component.FindAnyObjectByType<StandController>();
 
-        GameObject go = Managers.Prob.CreateProb(Define.ProbType.Table);
+        GameObject go = Managers.Prob.Create(Define.ProbType.Table);
         go.transform.position = Vector3.zero;
     }
 
