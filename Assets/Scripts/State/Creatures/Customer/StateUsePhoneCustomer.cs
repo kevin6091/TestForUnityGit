@@ -38,6 +38,8 @@ public class StateUsePhoneCustomer : StateCustomer
         _progress.ProgressCompleteEvents += OnProgressComplete;
         _progress.ProgressDecorator -= ProgressDeco;
         _progress.ProgressDecorator += ProgressDeco;
+
+        Managers.Event.TriggerEvent(Define.Events.CustomerUsePhoneEnter);
     }
 
     public override void Execute()
