@@ -130,9 +130,14 @@ public class GameScene : BaseScene
 
     private void Update() // Test Update
     {
-        if(Input.GetMouseButtonDown(0))
+        if(Input.GetMouseButtonDown(1))
         {
             WorldEvents.Invoke();
         }
+
+        if(Input.GetKeyDown(KeyCode.K))
+        {
+
+        }    
     }
 }

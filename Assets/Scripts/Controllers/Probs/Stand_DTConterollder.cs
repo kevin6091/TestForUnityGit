@@ -17,9 +17,9 @@ public class Stand_DTConterollder : ProbController // Todo : ITipBox
     {
         base.Init();
 
-        Holder = Util.FindChild<ObjectHolder>(gameObject, "ObjectHolder", false);
-        Stacker = Util.FindChild<Stacker>(gameObject, "Stacker", false);
-        WaitingLine = Util.FindChild<WaitingLing_Stand_DT>(gameObject, "WaitingLing_Stand_DT", false);
+        Holder = GetComponentInChildren<ObjectHolder>();
+        Stacker = GetComponentInChildren<Stacker>();
+        WaitingLine = GetComponentInChildren<WaitingLing_Stand_DT>();
         //TipBox = GetComponentInChildren<TipBox>();
 
         StateMachine.RegisterState<StateIdleStand_DT>(Define.State.Idle, this);
@@ -38,5 +38,13 @@ public class Stand_DTConterollder : ProbController // Todo : ITipBox
             !WaitingLine.IsEmpty &&
             WaitingLine.Peek.State == Define.State.Idle;
         return value;
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+
+        if(Input.GetKeyDown(KeyCode.K))
+            WaitingLine.DequeueLine();
     }
 }

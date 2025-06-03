@@ -18,16 +18,18 @@ public class WaitingLing_Stand_DT : MonoBehaviour
 
     void Awake()
     {
-        for(int i = 0; i < 8; i++)
+        WayPointStart = Util.FindChild(gameObject, "WayPoint_Start", false);
+        WayPointEnd = Util.FindChild(gameObject, "WayPoint_End", false);
+
+        for (int i = 0; i < 8; i++)
         {
             WayPoints.Add(Util.FindChild(gameObject, $"WayPoint_{i}", true));
 
             GameObject vehicleObject = Managers.Resource.Instantiate("Vehicles/Vehicles_PizzaCar");
+            vehicleObject.transform.position = WayPointStart.transform.position;
             vehicleObject.SetActive(false);
             Prepares.Enqueue(vehicleObject.GetComponent<VehicleController>());
         }
-        WayPointStart = Util.FindChild(gameObject, "WayPoint_Start", false);
-        WayPointEnd = Util.FindChild(gameObject, "WayPoint_End", false);
 
         // AddWorldEvent
         (Managers.Scene.CurrentScene as GameScene).WorldEvents -= EnqueueLine;
@@ -59,6 +61,8 @@ public class WaitingLing_Stand_DT : MonoBehaviour
         vehicle.Target.TargetObj = WayPointEnd;
         vehicle.State = Define.State.Move;
 
+        StartCoroutine(DequeueMoveRoutine());
+
         yield return new WaitForSeconds(2.0f);
 
         vehicle.transform.position = WayPointStart.transform.position;
@@ -66,33 +70,40 @@ public class WaitingLing_Stand_DT : MonoBehaviour
 
         vehicle.gameObject.SetActive(false);
         Prepares.Enqueue(vehicle);
-        StartCoroutine(DequeueMoveRoutine());
     }
 
     private IEnumerator EnqueueMoveRoutine(VehicleController curVehicle)
     {
         yield return null;
 
+        float accTime = 0.0f;
+
         int curIndex = 7;
+        int targetIndex = 6;
 
         while(true)
         {
-            GameObject wayPoint = WayPoints[curIndex];
+            accTime += Time.deltaTime;
 
-            curVehicle.transform.position = Vector3.Lerp(curVehicle.transform.position, wayPoint.transform.position, 0.01f);
-            curVehicle.transform.rotation = Quaternion.Slerp(curVehicle.transform.rotation, wayPoint.transform.rotation, 0.1f);
-
-            if ((curVehicle.transform.position - wayPoint.transform.position).magnitude <= 1.0f)
+            if (accTime >= 1.0f)
             {
-                if (curIndex == curVehicle.WaitingLineIndex)
+                accTime = 0.0f;
+                if (targetIndex == curVehicle.WaitingLineIndex)
                 {
                     yield break;
                 }
                 else
                 {
                     curIndex--;
+                    targetIndex--;
                 }
             }
+
+            GameObject wayPoint = WayPoints[curIndex];
+            GameObject targetWayPoint = WayPoints[targetIndex];
+
+            curVehicle.transform.position = Vector3.Lerp(wayPoint.transform.position, targetWayPoint.transform.position, accTime);
+            curVehicle.transform.rotation = Quaternion.Slerp(wayPoint.transform.rotation, targetWayPoint.transform.rotation, accTime);
 
             yield return null;
         }
@@ -102,15 +113,22 @@ public class WaitingLing_Stand_DT : MonoBehaviour
     {
         yield return null;
 
-        float ratio = 0.0f; // position, rotation을 보간할 비율
+        float ratio = 0.0f;
+
         while (true)
         {
-            ratio += Time.deltaTime * 0.5f;
+            ratio += Time.deltaTime;
+
             foreach (VehicleController vehicle in Line)
             {
-                GameObject wayPoint = WayPoints[--vehicle.WaitingLineIndex];
-                Vector3.Lerp(vehicle.transform.position, wayPoint.transform.position, ratio);
-                Quaternion.Slerp(vehicle.transform.rotation, wayPoint.transform.rotation, ratio * 0.7f);
+                GameObject curWayPoint = WayPoints[vehicle.WaitingLineIndex];
+                GameObject targetWayPoint = WayPoints[vehicle.WaitingLineIndex - 1];
+                vehicle.transform.position = Vector3.Lerp(curWayPoint.transform.position, targetWayPoint.transform.position, ratio);
+                vehicle.transform.rotation =Quaternion.Slerp(curWayPoint.transform.rotation, targetWayPoint.transform.rotation, ratio);
+                if (ratio >= 1.0f)
+                {
+                    vehicle.WaitingLineIndex--;
+                }
             }
 
             if(ratio >= 1.0f)

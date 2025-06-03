@@ -39,5 +39,11 @@ public class VehicleController : ProbController
         base.Init();
 
         UI_Needs = Managers.UI.MakeWorldSpaceUI<UI_Needs>(transform);
+
+        StateMachine.RegisterState<StateIdleVehicle>(Define.State.Idle, this);
+        StateMachine.RegisterState<StateMoveVehicle>(Define.State.Move, this);
+
+        ProbType = Define.ProbType.Vehicle;
+        State = Define.State.Idle;
     }
 }

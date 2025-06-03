@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Transactions;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UIElements;
@@ -49,5 +51,19 @@ public abstract class ProbController : MonoBehaviour
         {
             Events.Add((EventType)i, null);
         }
+    }
+
+    public bool MoveToTarget(float moveSpeed)
+    {
+        Target.DirectionXZ(out Vector3 dir);
+        if (dir.magnitude <= Target.Range)
+        {
+            return true;
+        }
+
+        float dist = Mathf.Min(moveSpeed * Time.deltaTime, dir.magnitude);
+        dir = dir.normalized;
+        transform.position += dir * dist;
+        return false;
     }
 }
