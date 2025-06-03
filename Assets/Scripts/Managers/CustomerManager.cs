@@ -77,6 +77,11 @@ public class CustomerManager : BaseManager
 
     public CustomerController FindCustomer(Func<CustomerController, bool> selectFunc = null)
     {
+        CustomerController foundCustomer = null;
+        if(selectFunc == null)
+        {
+            return null;
+        }
 
         foreach (CustomerController customer in _customers)
         {
@@ -85,9 +90,31 @@ public class CustomerManager : BaseManager
                 continue;
             }
 
-            return customer;
+            foundCustomer = customer;
+            break;
         }
 
-        return null;
+        return foundCustomer;
+    }
+
+    public List<CustomerController> FindCustomers(Func<CustomerController, bool> selectFunc = null)
+    {
+        List<CustomerController> foundCustomers = new List<CustomerController>();
+        if( selectFunc == null)
+        {
+            return foundCustomers;
+        }
+
+        foreach (CustomerController customer in _customers)
+        {
+            if (selectFunc(customer) == false)
+            {
+                continue;
+            }
+
+            foundCustomers.Add(customer);
+        }
+
+        return foundCustomers;
     }
 }
