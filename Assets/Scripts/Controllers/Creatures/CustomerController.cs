@@ -121,6 +121,9 @@ public class CustomerController : CreatureController
 
     public IEnumerator Co_FindEmptyTable()
     {
+        GameObject dialogueBoxObject = Managers.Resource.Instantiate("UI/WorldSpace/UI_DialogueBox", transform);
+        dialogueBoxObject.transform.localPosition = Vector3.zero;
+
         while(true)
         {
             ProbController nearestProb = Managers.Prob.GetNearestProb(Define.ProbType.Table, transform.position, TableController.HasEmptySeat);
@@ -130,6 +133,8 @@ public class CustomerController : CreatureController
                 ObjectHolder emptySeat = table.GetEmptySeat();
                 if (emptySeat != null)
                 {
+                    Managers.Resource.Destroy(dialogueBoxObject, 0f);
+
                     StartCoroutine(Co_EatSequence(table, emptySeat));
                     yield break;
                 }

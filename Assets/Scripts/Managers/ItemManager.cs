@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -48,6 +49,7 @@ public class ItemManager : BaseManager
 
         if (item != null)
         {
+            item.ItemType = type;
             Items.Add(gameObject, item);
             return item;
         }

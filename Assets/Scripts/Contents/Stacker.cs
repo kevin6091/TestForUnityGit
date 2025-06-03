@@ -15,7 +15,6 @@ public class Stacker : MonoBehaviour
     public int MaxSize { get; set; } = 10;
     private List<Vector3> Offsets { get; set; }
     private List<Transform> Roots { get; set; }
-
     private int NumLine { get { return _stacks.Count; } }
     public int Count
     {
@@ -360,7 +359,7 @@ public class Stacker : MonoBehaviour
                 float ratio = Mathf.Pow(((j + 1) / (float)baseUnit), 1f);
                 ratio = ratio / Mathf.Ceil(((j + 1) / (float)baseUnit));
 
-                if(j % baseUnit == 0)
+                if (j % baseUnit == 0)
                 {
                     curTargetRotation = targetRotation * curTargetRotation;
                 }
@@ -451,7 +450,7 @@ public class Stacker : MonoBehaviour
 
     private IEnumerator Co_TransferOtherStacker(Stacker other, float time, Func<bool> func = null)
     {
-        while (other.MaxSize > other.Count && 
+        while (other.MaxSize > other.Count &&
             !IsEmpty)
         {
             if (func != null &&
@@ -460,7 +459,12 @@ public class Stacker : MonoBehaviour
                 yield break;
             }
 
-            other.Push(Pop());
+            GameObject popObject = Pop();
+            if (other.Push(popObject) == false)
+            {
+                Push(popObject);
+                yield break;
+            }
             yield return new WaitForSeconds(time);
         }
 
