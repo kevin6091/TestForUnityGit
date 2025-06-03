@@ -31,6 +31,7 @@ public class Stacker : MonoBehaviour
         }
     }
     public bool IsEmpty { get { return Count == 0; } }
+    public bool IsFull { get { return Count >= MaxSize; } }
     private int LastIndex { get { return (Count % NumLine); } }
     private int NextIndex { get { return (LastIndex + 1) % NumLine; } }
 
@@ -159,38 +160,15 @@ public class Stacker : MonoBehaviour
     public Transform RightHandSocket { get; private set; } = null;
     public Define.ItemType ItemType { get; private set; } = Define.ItemType.END;
 
-    private StackerState _state = StackerState.Idle;
-
     public Action popEvent;
     public Action pushEvent;
     public Action emptyEvent;
-
-    public StackerState State
-    {
-        get { return _state; }
-        set
-        {
-            _state = value;
-            switch (_state)
-            {
-                case StackerState.Idle:
-                    break;
-                case StackerState.Lean:
-                    break;
-            }
-        }
-    }
+    public Action fullEvent;
 
     //  time == 물건을 하나씩 빼서 전달하는 시간
     public void TransferOtherStacker(Stacker other, float time)
     {
         StartCoroutine(Co_TransferOtherStacker(other, time));
-    }
-
-    public enum StackerState
-    {
-        Idle,
-        Lean,
     }
 
     private void Awake()
@@ -221,10 +199,6 @@ public class Stacker : MonoBehaviour
         _offsetFromParent.y = 0.1f;
     }
 
-    private void Update()
-    {
-    }
-
     public bool Push(GameObject gameObject)
     {
         if (null == gameObject)
@@ -235,6 +209,12 @@ public class Stacker : MonoBehaviour
         Define.ItemType newItemType = Managers.Item.GetType(gameObject);
         if (!IsEmpty &&
             newItemType != ItemType)
+        {
+            return false;
+        }
+
+        if (Count >= MaxSize && 
+            ItemType != Define.ItemType.Trash)
         {
             return false;
         }
@@ -271,6 +251,13 @@ public class Stacker : MonoBehaviour
 
         PushNextStack(gameObject);
         pushEvent?.Invoke();
+
+        if (IsFull &&
+            ItemType != Define.ItemType.Trash)
+        {
+            fullEvent?.Invoke();
+        }
+
         return true;
     }
 
