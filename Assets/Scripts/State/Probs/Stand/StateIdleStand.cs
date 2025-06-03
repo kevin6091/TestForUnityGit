@@ -41,8 +41,7 @@ public class StateIdleStand : StateStand
         if (TopCustomer != null)
             return;
 
-        if (Context.IsWaitingLineEmpty == false &&
-            Context.WaitingLine.Peek().State != Define.State.UsePhone)
+        if (Context.IsWaitingLineEmpty == false)
         {
             TopCustomer = Context.WaitingLine.Peek() as CustomerController;
         }
@@ -70,7 +69,6 @@ public class StateIdleStand : StateStand
                 if (TopCustomer.State == Define.State.Move)
                 {
                     Context.WaitingLine.Dequeue();
-                    TopCustomer.SetActiveUINeeds(false);
                     TopCustomer = null;
                     yield break;
                 }

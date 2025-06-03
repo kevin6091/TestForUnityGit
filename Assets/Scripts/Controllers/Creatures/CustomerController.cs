@@ -87,6 +87,7 @@ public class CustomerController : CreatureController
 
         if (Needs.IsEnough)
         {
+            SetActiveUINeeds(false);
             StartCoroutine(Co_FindEmptyTable());
         }
     }
