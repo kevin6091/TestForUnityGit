@@ -90,7 +90,7 @@ namespace Data
     [Serializable]
     public class Infra          //  플레이어가 진행하는것들, 테이블등 설치와 레벨업
     {
-        public int tableLevel;
+        public int upgradeLevel;
     }
 
     [Serializable]

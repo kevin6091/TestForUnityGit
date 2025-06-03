@@ -90,7 +90,7 @@ public class TipBox : MonoBehaviour
         UpdateMoneyActive();
 
         Managers.PlayData.ResourceData.Money += money;
-        Managers.Event.TriggerEvent(Define.Events.MoneyGain);
+        Managers.Event.TriggerEvent(Define.Events.MoneyChanged);
 
         return true;
     }

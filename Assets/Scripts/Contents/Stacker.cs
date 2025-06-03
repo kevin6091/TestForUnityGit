@@ -12,7 +12,7 @@ using UnityEngine.UIElements;
 public class Stacker : MonoBehaviour
 {
     private List<Stack<GameObject>> _stacks = new List<Stack<GameObject>> { new Stack<GameObject>() };
-    public int MaxSize { get; set; } = 10;
+    public int MaxSize { get; set; } = 999;
     private List<Vector3> Offsets { get; set; }
     private List<Transform> Roots { get; set; }
     private int NumLine { get { return _stacks.Count; } }

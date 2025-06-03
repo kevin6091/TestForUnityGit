@@ -37,58 +37,60 @@ public class GameScene : BaseScene
     List<GameObject> customerObjects = new List<GameObject>();
     public void TestInit()
     {
-        #region Table
-        //GameObject table1 = Managers.Prob.Create(Define.ProbType.Table);
-        //GameObject table2 = Managers.Prob.Create(Define.ProbType.Table);
-        //GameObject table3 = Managers.Prob.Create(Define.ProbType.Table);
-        //GameObject table4 = Managers.Prob.Create(Define.ProbType.Table);
-        //GameObject table5 = Managers.Prob.Create(Define.ProbType.Table);
-        //GameObject table6 = Managers.Prob.Create(Define.ProbType.Table);
+        Managers.PlayData.InfraData.upgradeLevel = 0;
 
-        //table1.transform.position = new Vector3(9f, 0f, 0f);
-        //table2.transform.position = new Vector3(3f, 0f, 0f);
-        //table3.transform.position = new Vector3(6f, 0f, 0f);
-        //table4.transform.position = new Vector3(3f, 0f, -4f);
-        //table5.transform.position = new Vector3(6f, 0f, -4f);
-        //table6.transform.position = new Vector3(9f, 0f, -4f);
+        //#region Table
+        ////GameObject table1 = Managers.Prob.Create(Define.ProbType.Table);
+        ////GameObject table2 = Managers.Prob.Create(Define.ProbType.Table);
+        ////GameObject table3 = Managers.Prob.Create(Define.ProbType.Table);
+        ////GameObject table4 = Managers.Prob.Create(Define.ProbType.Table);
+        ////GameObject table5 = Managers.Prob.Create(Define.ProbType.Table);
+        ////GameObject table6 = Managers.Prob.Create(Define.ProbType.Table);
 
-        GameObject upgradeTaskObj = Managers.Resource.Instantiate("UpgradeTask");
+        ////table1.transform.position = new Vector3(9f, 0f, 0f);
+        ////table2.transform.position = new Vector3(3f, 0f, 0f);
+        ////table3.transform.position = new Vector3(6f, 0f, 0f);
+        ////table4.transform.position = new Vector3(3f, 0f, -4f);
+        ////table5.transform.position = new Vector3(6f, 0f, -4f);
+        ////table6.transform.position = new Vector3(9f, 0f, -4f);
 
-        UpgradeTask upgradeTask = upgradeTaskObj.GetComponent<UpgradeTask>();
-        upgradeTask.Progress.MaxProgress = 2000f;
-        upgradeTask.Progress.ProgressCompleteEvents += CreateTable;
-        upgradeTask.Progress.ProgressDecorator += ProgressDeco;
+        //GameObject upgradeTaskObj = Managers.Resource.Instantiate("UpgradeTask");
 
-        upgradeTask.transform.position = new Vector3(7f, 0f, 0f);
+        //UpgradeTask upgradeTask = upgradeTaskObj.GetComponent<UpgradeTask>();
+        //upgradeTask.Progress.MaxProgress = 2000f;
+        //upgradeTask.Progress.ProgressCompleteEvents += CreateTable;
+        //upgradeTask.Progress.ProgressDecorator += ProgressDeco;
 
-        #endregion
+        //upgradeTask.transform.position = new Vector3(7f, 0f, 0f);
 
-        #region Generator
-        GameObject generator1 = Managers.Prob.Create(Define.ProbType.Generator);
-        GameObject generator2 = Managers.Prob.Create(Define.ProbType.Generator);
-        GameObject generator3 = Managers.Prob.Create(Define.ProbType.Generator);
+        //#endregion
 
-        generator1.transform.position = new Vector3(0, 0, -2);
-        generator1.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        generator2.transform.position = new Vector3(0, 0, 0);
-        generator2.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        generator3.transform.position = new Vector3(0, 0, 2);
-        generator3.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        #endregion
+        //#region Generator
+        //GameObject generator1 = Managers.Prob.Create(Define.ProbType.Generator);
+        //GameObject generator2 = Managers.Prob.Create(Define.ProbType.Generator);
+        //GameObject generator3 = Managers.Prob.Create(Define.ProbType.Generator);
 
-        #region GarbageCan
-        GameObject can = Managers.Prob.Create(Define.ProbType.GarbageCan);
+        //generator1.transform.position = new Vector3(0, 0, -2);
+        //generator1.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        //generator2.transform.position = new Vector3(0, 0, 0);
+        //generator2.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        //generator3.transform.position = new Vector3(0, 0, 2);
+        //generator3.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        //#endregion
 
-        can.transform.position = new Vector3(15, 0, 0);
-        can.transform.LookAt(can.transform.position + Vector3.right * -1f);
-        #endregion
+        //#region GarbageCan
+        //GameObject can = Managers.Prob.Create(Define.ProbType.GarbageCan);
 
-        #region Stand
-        GameObject standGameObject1 = Managers.Prob.Create(Define.ProbType.Stand);
-        GameObject standGameObject2 = Managers.Prob.Create(Define.ProbType.Stand);
-        standGameObject1.transform.position = new Vector3(6f, 0f, -10f);
-        standGameObject2.transform.position = new Vector3(6f, 0f, 10f);
-        #endregion
+        //can.transform.position = new Vector3(15, 0, 0);
+        //can.transform.LookAt(can.transform.position + Vector3.right * -1f);
+        //#endregion
+
+        //#region Stand
+        //GameObject standGameObject1 = Managers.Prob.Create(Define.ProbType.Stand);
+        //GameObject standGameObject2 = Managers.Prob.Create(Define.ProbType.Stand);
+        //standGameObject1.transform.position = new Vector3(6f, 0f, -10f);
+        //standGameObject2.transform.position = new Vector3(6f, 0f, 10f);
+        //#endregion
 
         #region Customer
         for (int i = 0; i < 30; ++i)
@@ -105,40 +107,6 @@ public class GameScene : BaseScene
             Managers.Employee.GenerateEmployee();
         }
         #endregion
-    }
-
-    bool ProgressDeco(Progress progress)
-    {
-        int curMoney = Managers.PlayData.ResourceData.Money;
-        int curProgress = (int)Mathf.Ceil(progress.ProgressPerSec * Time.deltaTime * progress.MaxProgress);
-
-        if(curMoney < curProgress)
-        {
-            return false;
-        }
-
-        Item money = Managers.Item.Create(Define.ItemType.Money);
-        money.transform.position = GamePlayer.transform.position;
-
-        StartCoroutine(Util.Co_MoveParabolic(money.gameObject, progress.transform, 0.1f));
-        Managers.Item.Destoy(money.gameObject, 0.1f);
-
-        Managers.PlayData.ResourceData.Money -= curProgress;
-        Managers.Event.TriggerEvent(Define.Events.MoneyGain);
-
-        return true;
-    }
-
-    void CreateTable(Progress progress)
-    {
-        GameObject gameObject = Managers.Prob.Create(Define.ProbType.Table);
-        gameObject.transform.position = progress.transform.position;
-        gameObject.transform.position += new Vector3(2f, 0f, 0f);
-
-        StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, Vector3.zero, gameObject.transform.localScale * 1.5f, gameObject.transform.localScale, 0.5f));
-
-        progress.ProgressCompleteEvents -= CreateTable;
-        progress.ProgressDecorator -= ProgressDeco;
     }
 
     public IEnumerator Co_TestMoveToStand()

@@ -53,6 +53,8 @@ class GarbageCanController : ProbController
 
         Anim = transform.GetComponentInChildren<Animator>();
 
+        ProbType = Define.ProbType.GarbageCan;
+
         if (_targetTransform == null)
         {
             Debug.Log("TargetTransform is Null!");

@@ -12,6 +12,12 @@ public class WorkMediator : BaseManager
         if (work != null && employee != null)
         {
             work = Managers.Work.DeQueueToWorks;
+
+            while (work.gameObject.activeInHierarchy == false)
+            {
+                work = Managers.Work.DeQueueToWorks;
+            }
+
             employee = Managers.Employee.DeQueueEmployees;
 
             // 알바를 Work로 이동시키는 코루틴 실행

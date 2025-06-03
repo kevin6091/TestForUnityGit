@@ -110,6 +110,11 @@ public class ProbManager : BaseManager
             float minDist = Mathf.Infinity;
             foreach (ProbController item in controllers)
             {
+                if(!item.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+
                 if (selectFunc != null &&
                     selectFunc(item) == false)
                 {

@@ -88,7 +88,11 @@ public class StateUsePhoneCustomer : StateCustomer
         if (collider.tag == "Player")
         {
             PlayerController playerController = (Managers.Scene.CurrentScene as GameScene)?.GamePlayer;
-            playerController.State = Define.State.Interact;
+            if(playerController.State == Define.State.Idle)
+            {
+                playerController.State = Define.State.Interact;
+            }
+
             _progress.Process();
         }
     }

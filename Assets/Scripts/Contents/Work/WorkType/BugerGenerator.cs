@@ -5,11 +5,15 @@ using UnityEngine;
 
 public class BugerGenerator : Work
 {
-    void Start()
+    void Awake()
     {
-        Managers.Work.AddWork(this);
         Managers.Work.ActionAddNextWork -= OnAddNextWork;
         Managers.Work.ActionAddNextWork += OnAddNextWork;
+    }
+
+    private void OnEnable()
+    {
+        AddWork();
     }
 
     public override IEnumerator Co_WorkRoutine(IEnumerator employeeWorkDoneRoutine, EmployeeController employee)
