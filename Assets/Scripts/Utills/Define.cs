@@ -130,6 +130,7 @@ namespace Define
         MoneyGain,
         GemGain,
         CustomerUsePhone,
+        CustomerUsePhoneEnter,
         END,
     }
 }
