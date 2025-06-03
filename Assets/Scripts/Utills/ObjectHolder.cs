@@ -8,7 +8,7 @@ public class ObjectHolder : MonoBehaviour
     public Action LeavEvents;
 
     private GameObject _holdObject = null;
-    public GameObject HoldObject 
+    public GameObject HoldObject
     {
         get { return _holdObject; }
         set 
@@ -18,6 +18,11 @@ public class ObjectHolder : MonoBehaviour
             if (null == value && _holdObject != null)
             {
                 isLeave = true;
+            }
+
+            if (null != value)
+            {
+                IsUsed = true;
             }
 
             _holdObject = value;
@@ -30,4 +35,9 @@ public class ObjectHolder : MonoBehaviour
     }
 
     public bool IsEmpty { get { return HoldObject == null; } }
+    public bool IsUsed { get; private set; } = false;
+    public void Clear()
+    {
+        IsUsed = false;
+    }
 }

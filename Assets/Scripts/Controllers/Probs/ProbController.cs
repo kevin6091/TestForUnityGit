@@ -2,8 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using System.Transactions;
-using Unity.VisualScripting;
+using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UIElements;
@@ -20,7 +19,9 @@ public abstract class ProbController : MonoBehaviour
     public NavMeshObstacle Obstacle { get; private set; } = null;
 
     Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();
-    public TargetHolder Target { get; private set; }
+
+    [field: SerializeField] private int _upgradeLevel { get; set; } = 0;
+
     public Define.ProbType ProbType { get; protected set; } = Define.ProbType.END;
 
     public Define.State State
@@ -29,9 +30,15 @@ public abstract class ProbController : MonoBehaviour
         set { _stateMachine.ChangeState(value); }
     }
 
+    private void Awake()
+    {
+        SyncWorldUpgrade();
+    }
+
     protected virtual void Start()
     {
         Init();
+        LateInit();
     }
 
     protected virtual void Update()
@@ -45,25 +52,130 @@ public abstract class ProbController : MonoBehaviour
         Obstacle = gameObject.GetOrAddComponent<NavMeshObstacle>();
         Target = gameObject.GetOrAddComponent<TargetHolder>();
 
-        Obstacle.carving = true;
+        MeshRenderer[] meshRenderers = GetComponentsInChildren<MeshRenderer>();
+        Bounds combinedBounds = new Bounds(transform.position, Vector3.zero);
 
-        for(int i = 0; i < (int)EventType.END; ++i)
+        foreach (MeshRenderer meshRenderer in meshRenderers)
+        {
+            if (meshRenderer.gameObject.tag != "Obstacle")
+            {
+                continue;
+            }
+
+            Bounds bounds = meshRenderer.bounds;
+            combinedBounds.Encapsulate(bounds);
+        }
+
+        combinedBounds.min = transform.InverseTransformPoint(combinedBounds.min);
+        combinedBounds.max = transform.InverseTransformPoint(combinedBounds.max);
+
+        Obstacle.size = combinedBounds.size;
+        Obstacle.center = combinedBounds.center;
+
+        Obstacle.carving  = true;
+
+        for (int i = 0; i < (int)EventType.END; ++i)
         {
             Events.Add((EventType)i, null);
         }
     }
 
-    public bool MoveToTarget(float moveSpeed)
+    public virtual void LateInit()
     {
-        Target.DirectionXZ(out Vector3 dir);
-        if (dir.magnitude <= Target.Range)
+        if (ProbType == Define.ProbType.END)
         {
-            return true;
+            Debug.Log($"PleaseSetupProbtype : {gameObject.name}");
+            return;
         }
 
-        float dist = Mathf.Min(moveSpeed * Time.deltaTime, dir.magnitude);
-        dir = dir.normalized;
-        transform.position += dir * dist;
-        return false;
+        Transform root = GameObject.Find("@Probs").transform;
+        Transform parent = root.Find($"Prob_{ProbType.ToString()}s");
+
+        Managers.Prob.Register(this, ProbType);
+
+        transform.SetParent(parent);
     }
+
+    private void SyncWorldUpgrade()
+    {
+
+        int upgradeLevel = Managers.PlayData.InfraData.upgradeLevel;
+        if (_upgradeLevel <= upgradeLevel)
+        {
+            return;
+        }
+        
+        if (_upgradeLevel == upgradeLevel + 1)
+        {
+            CreateUpgradeTask();
+        }
+
+        else
+        {
+            Managers.Event.Unsubscribe(Define.Events.UpgradeInfra, OnUpgradeInfra);
+            Managers.Event.Subscribe(Define.Events.UpgradeInfra, OnUpgradeInfra);
+        }
+
+        gameObject.SetActive(false);
+    }
+
+    private void OnUpgradeInfra()
+    {
+        int upgradeLevel = Managers.PlayData.InfraData.upgradeLevel;
+        if (_upgradeLevel == upgradeLevel + 1)
+        {
+            Managers.Event.Unsubscribe(Define.Events.UpgradeInfra, OnUpgradeInfra);
+            CreateUpgradeTask();
+        }
+
+        return;
+    }
+
+    private void CreateUpgradeTask()
+    {
+        GameObject upgradeTaskObj = Managers.Resource.Instantiate("UpgradeTask");
+
+        UpgradeTask upgradeTask = upgradeTaskObj.GetComponent<UpgradeTask>();
+        upgradeTask.Progress.MaxProgress = 2000f;
+        upgradeTask.Progress.ProgressCompleteEvents += OnProgressComplete;
+        upgradeTask.Progress.ProgressDecorator += ProgressDeco;
+
+        upgradeTask.transform.position = transform.position + new Vector3(2f, 0f, 0f);
+    }
+
+    private void OnProgressComplete(Progress progress)
+    {
+        gameObject.SetActive(true);
+
+        progress.ProgressCompleteEvents -= OnProgressComplete;
+        progress.ProgressDecorator -= ProgressDeco;
+
+        ++Managers.PlayData.InfraData.upgradeLevel;
+        Managers.Event.TriggerEvent(Define.Events.UpgradeInfra);
+    }
+
+    bool ProgressDeco(Progress progress)
+    {
+        int curMoney = Managers.PlayData.ResourceData.Money;
+        int curProgress = (int)Mathf.Ceil(progress.ProgressPerSec * Time.deltaTime * progress.MaxProgress);
+
+        if (curMoney < curProgress)
+        {
+            return false;
+        }
+
+        GameScene scene = Managers.Scene.CurrentScene as GameScene;
+
+        Item money = Managers.Item.Create(Define.ItemType.Money);
+        money.transform.position = scene.GamePlayer.transform.position;
+
+        progress.StartCoroutine(Util.Co_MoveParabolic(money.gameObject, progress.transform, 0.1f));
+        Managers.Item.Destoy(money.gameObject, 0.1f);
+
+        Managers.PlayData.ResourceData.Money -= curProgress;
+        Managers.Event.TriggerEvent(Define.Events.MoneyChanged);
+
+        return true;
+    }
+   
 }

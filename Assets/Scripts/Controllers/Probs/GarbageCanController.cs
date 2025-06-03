@@ -9,7 +9,6 @@ using UnityEngine;
 
 class GarbageCanController : ProbController
 {
-    private Coroutine _coroutineHandle = null;
     [SerializeField]
     private Transform _targetTransform = null;
 
@@ -53,6 +52,8 @@ class GarbageCanController : ProbController
         base.Init();
 
         Anim = transform.GetComponentInChildren<Animator>();
+
+        ProbType = Define.ProbType.GarbageCan;
 
         if (_targetTransform == null)
         {
@@ -130,7 +131,7 @@ class GarbageCanController : ProbController
             if (gameObject != null)
             {
                 StartCoroutine(Util.Co_MoveParabolic(gameObject, _targetTransform, lerpTime));
-                Managers.Item.DestoyItem(gameObject, lerpTime);
+                Managers.Item.Destoy(gameObject, lerpTime);
             }
 
             yield return new WaitForSeconds(coolTime);

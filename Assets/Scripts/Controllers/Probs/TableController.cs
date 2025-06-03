@@ -20,7 +20,7 @@ public class TableController : ProbController, ITipBox
         base.Init();
 
         ObjectHolder[] holders = transform.GetComponentsInChildren<ObjectHolder>();
-        foreach(ObjectHolder holder in holders)
+        foreach (ObjectHolder holder in holders)
         {
             holder.LeavEvents += OnLeaveCustomer;
             _holders.Add(holder);
@@ -49,7 +49,7 @@ public class TableController : ProbController, ITipBox
     {
         for(int i = 0; i < UnityEngine.Random.Range(3, 7); i++)
         {
-            Item trash = Managers.Item.CreateItem(Define.ItemType.Trash);
+            Item trash = Managers.Item.Create(Define.ItemType.Trash);
             trash.gameObject.SetActive(false);
             trash.transform.position = Stacker.transform.position;
             Trashes.Add(trash);
@@ -57,7 +57,7 @@ public class TableController : ProbController, ITipBox
 
         foreach (ObjectHolder holder in _holders)
         {
-            if(!holder.IsEmpty)
+            if (!holder.IsEmpty)
             {
                 return;
             }
@@ -74,14 +74,15 @@ public class TableController : ProbController, ITipBox
         }
 
         TableController table = prob as TableController;
-        if(table == null)
+        if (table == null)
         {
             return false;
-        }    
+        }
 
-        foreach(ObjectHolder holder in table._holders)
+        foreach (ObjectHolder holder in table._holders)
         {
-            if (holder.IsEmpty)
+            if (!holder.IsUsed &&
+                holder.IsEmpty)
             {
                 return true;
             }
@@ -92,9 +93,9 @@ public class TableController : ProbController, ITipBox
 
     public ObjectHolder GetEmptySeat()
     {
-        foreach(ObjectHolder holder in _holders)
+        foreach (ObjectHolder holder in _holders)
         {
-            if(holder.IsEmpty)
+            if (holder.IsEmpty)
             {
                 return holder;
             }
@@ -106,5 +107,13 @@ public class TableController : ProbController, ITipBox
     public void AddMoney(int money)
     {
         TipBox.AddMoney(money);
+    }
+
+    public void ClearHolders()
+    {
+        foreach (ObjectHolder holder in _holders)
+        {
+            holder.Clear();
+        }
     }
 }

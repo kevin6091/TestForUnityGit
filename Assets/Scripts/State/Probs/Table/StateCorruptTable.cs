@@ -22,5 +22,7 @@ public class StateCorruptTable : StateTable
     public override void Exit()
     {
         base.Exit();
+
+        Context.ClearHolders();
     }
 }

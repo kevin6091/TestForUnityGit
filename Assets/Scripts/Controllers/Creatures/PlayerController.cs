@@ -15,6 +15,7 @@ public class PlayerController : CreatureController
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
         Stacker = GetComponentInChildren<Stacker>();
+        gameObject.GetOrAddComponent<StackerMax>();
 
         StateMachine.RegisterState<StateIdlePlayer>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMovePlayer>(Define.State.Move, this);
@@ -40,9 +41,7 @@ public class PlayerController : CreatureController
 
         Managers.UI.ShowSceneUI<UI_Joystick>("UI_Joystick");
 
-        //Test
-        Stat.MaxStackSize = 1000;
-        Stat.MoveSpeed = 10.0f;
+        Stacker.MaxSize = Stat.MaxStackSize;
     }
 
     void JoyStickMove(object[] objects)

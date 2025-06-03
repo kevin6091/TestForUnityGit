@@ -87,6 +87,7 @@ public class CustomerController : CreatureController
 
         if (Needs.IsEnough)
         {
+            SetActiveUINeeds(false);
             StartCoroutine(Co_FindEmptyTable());
         }
     }
@@ -120,6 +121,9 @@ public class CustomerController : CreatureController
 
     public IEnumerator Co_FindEmptyTable()
     {
+        GameObject dialogueBoxObject = Managers.Resource.Instantiate("UI/WorldSpace/UI_DialogueBox", transform);
+        dialogueBoxObject.transform.localPosition = Vector3.zero;
+
         while(true)
         {
             ProbController nearestProb = Managers.Prob.GetNearestProb(Define.ProbType.Table, transform.position, TableController.HasEmptySeat);
@@ -129,6 +133,8 @@ public class CustomerController : CreatureController
                 ObjectHolder emptySeat = table.GetEmptySeat();
                 if (emptySeat != null)
                 {
+                    Managers.Resource.Destroy(dialogueBoxObject, 0f);
+
                     StartCoroutine(Co_EatSequence(table, emptySeat));
                     yield break;
                 }
@@ -157,7 +163,6 @@ public class CustomerController : CreatureController
         }
 
         Target.Range = 0f;
-
         Stacker.TransferOtherStacker(table.Stacker, 0f);
 
         State = Define.State.Eat;
@@ -172,7 +177,7 @@ public class CustomerController : CreatureController
                 GameObject eatObject = table.Stacker.Pop();
                 if(eatObject != null)
                 {
-                    Managers.Item.DestoyItem(eatObject);
+                    Managers.Item.Destoy(eatObject);
                     table.AddMoney(30);
                 }
 

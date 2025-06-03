@@ -16,8 +16,6 @@ public class StateCounterPlayer : StatePlayer
     public override void Execute()
     {
         base.Execute();
-
-
     }
 
     public override void Exit()

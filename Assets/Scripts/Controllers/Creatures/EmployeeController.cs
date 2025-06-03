@@ -14,6 +14,7 @@ public class EmployeeController : CreatureController
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
         Stacker = GetComponentInChildren<Stacker>();
+        gameObject.GetOrAddComponent<StackerMax>();
 
         StateMachine.RegisterState<StateIdleEmployee>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMoveEmployee>(Define.State.Move, this);

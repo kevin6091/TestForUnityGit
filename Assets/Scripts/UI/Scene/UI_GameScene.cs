@@ -6,6 +6,7 @@ public class UI_GameScene : UI_Scene
     enum GameObjects
     {
         StatDisplays,
+        Indicators,
     }
 
     public override void Init()

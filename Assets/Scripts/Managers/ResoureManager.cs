@@ -62,6 +62,6 @@ public class ResourceManager : BaseManager
             return;
         }
 
-        Object.Destroy(gameObject);
+        Object.Destroy(gameObject, time);
     }
 }

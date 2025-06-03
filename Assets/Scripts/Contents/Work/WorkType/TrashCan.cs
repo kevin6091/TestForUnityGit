@@ -4,9 +4,6 @@ using UnityEngine;
 
 public class TrashCan : Work
 {
-    void Start()
-    {
-    }
 
     public override IEnumerator Co_WorkRoutine(IEnumerator employeeWorkDoneRoutine, EmployeeController employee)
     {

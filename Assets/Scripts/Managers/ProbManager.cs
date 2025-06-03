@@ -12,11 +12,11 @@ public class ProbManager : BaseManager
     public override void Init()
     {
         GameObject root = new GameObject() { name = "@Probs" };
-        
-        for(int i = 0; i < (int)Define.ProbType.END; ++i)
+
+        for (int i = 0; i < (int)Define.ProbType.END; ++i)
         {
             string typeName = ((Define.ProbType)i).ToString();
-            GameObject child = new GameObject() { name = $"Prob_{typeName}" };
+            GameObject child = new GameObject() { name = $"Prob_{typeName}s" };
             child.transform.SetParent(root.transform, false);
 
             ProbRoots.Add((Define.ProbType)i, child);
@@ -27,9 +27,9 @@ public class ProbManager : BaseManager
 
     public override void Clear()
     {
-        foreach(HashSet<ProbController> controllers in Probs.Values)
+        foreach (HashSet<ProbController> controllers in Probs.Values)
         {
-            controllers.Clear(); 
+            controllers.Clear();
         }
 
         Probs.Clear();
@@ -39,10 +39,9 @@ public class ProbManager : BaseManager
     {
         return Probs[type];
     }
-
-    public GameObject CreateProb(Define.ProbType type)
+    public GameObject Create(Define.ProbType type, Transform parent = null)
     {
-        GameObject gameObject = Managers.Resource.Instantiate($"Probs/{type.ToString()}");
+        GameObject gameObject = Managers.Resource.Instantiate($"Probs/{type.ToString()}", parent);
         ProbController controller = null;
 
         if (gameObject != null)
@@ -52,9 +51,7 @@ public class ProbManager : BaseManager
 
         if (controller != null)
         {
-            Probs[type].Add(controller);
-            controller.transform.SetParent(ProbRoots[type].transform);
-
+            Register(controller, type);
             return gameObject;
         }
 
@@ -63,12 +60,12 @@ public class ProbManager : BaseManager
         return null;
     }
 
-    public bool DestoryProb(ProbController controller, float time = 0f)
+    public bool Destory(ProbController controller, float time = 0f)
     {
-        if(controller == null)
+        if (controller == null)
         {
             return false;
-        }    
+        }
 
         GameObject gameObject = controller.gameObject;
         Define.ProbType type = controller.ProbType;
@@ -85,17 +82,39 @@ public class ProbManager : BaseManager
         return true;
     }
 
+    public void Register(ProbController controller, Define.ProbType type)
+    {
+        if (type == Define.ProbType.END)
+        {
+            Debug.Log($"Non Setup ProbType, {controller.gameObject.name}");
+            return;
+        }
+
+        if (Probs[type].Contains(controller) == true)
+        {
+            return;
+        }
+
+        Probs[type].Add(controller);
+        controller.transform.SetParent(ProbRoots[type].transform);
+    }
+
     //  외부에서 selectorFunc 를 추가로 던지면 제약조건이된다. 
     //  ex) Table의 빈좌석이있는지 확인하는 함수를 던진다.
     public ProbController GetNearestProb(Define.ProbType type, Vector3 pos, Func<ProbController, bool> selectFunc = null)
     {
-        ProbController controller = null;
+        ProbController prob = null;
 
         if (Probs.TryGetValue(type, out HashSet<ProbController> controllers) == true)
         {
             float minDist = Mathf.Infinity;
-            foreach(ProbController item in controllers)
+            foreach (ProbController item in controllers)
             {
+                if(!item.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+
                 if (selectFunc != null &&
                     selectFunc(item) == false)
                 {
@@ -103,14 +122,14 @@ public class ProbManager : BaseManager
                 }
 
                 float dist = (item.transform.position - pos).magnitude;
-                if(dist < minDist)
+                if (dist < minDist)
                 {
-                    controller = item;
+                    prob = item;
                     minDist = dist;
                 }
             }
         }
 
-        return controller;
+        return prob;
     }
 }

@@ -21,6 +21,8 @@ public class GeneratorController : ProbController
         StateMachine.RegisterState<StateWaitGenerator>(Define.State.Wait, this);
         State = Define.State.Idle;
 
+        ProbType = Define.ProbType.Generator;
+
         Stacker.MaxSize = 10;
 
         List<Vector3> offsets = new List<Vector3>();

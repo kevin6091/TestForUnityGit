@@ -6,9 +6,9 @@ public class Counter : Work
 {
     [SerializeField] float WorkTime = 3.0f;
 
-    private void Start()
+    private void OnEnable()
     {
-        Managers.Work.AddWork(this);
+        AddWork();
     }
 
     public override IEnumerator Co_WorkRoutine(IEnumerator employeeWorkDoneRoutine, EmployeeController employee)

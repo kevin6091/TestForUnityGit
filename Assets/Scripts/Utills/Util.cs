@@ -54,7 +54,7 @@ public class Util
         return null;
     }
 
-    #region MOVE_COROUTINE
+    #region TRANSFORM_COROUTINE
 
     public static IEnumerator Co_MoveParabolic(GameObject gameObject, Transform targetTransform, float lerpTime)
     // 이후 범용 함수가 있다면 그것으로 교체
@@ -73,6 +73,58 @@ public class Util
             Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
             Vector3 targetPos = targetTransform.position + curAdditonalForce;
             gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
+
+            if (ratio >= 1f - Mathf.Epsilon)
+            {
+                yield break;
+            }
+
+            yield return null;
+        }
+    }
+
+    //  Sin 그래프를 따라 시작 크기 => 최대 크기 => 목표 크기 순으로 적용
+    public static IEnumerator Co_LerpLocalScaleSin(GameObject gameObject, Vector3 startScale, Vector3 maxScale, Vector3 targetScale, float time)
+    {
+        float accTime = 0f;
+
+        while(true)
+        {
+            accTime += Time.deltaTime;
+            float ratio = Mathf.Min(accTime / time, 1f);
+
+            float sinValue = Mathf.Sin(ratio * 180f * Mathf.Deg2Rad);
+            Vector3 curScale = Vector3.zero;
+            if(ratio < 0.5f)
+            {
+                curScale = Vector3.Lerp(startScale, maxScale, sinValue); 
+            }
+            else
+            {
+                curScale = Vector3.Lerp(targetScale, maxScale, sinValue);
+            }
+
+            gameObject.transform.localScale = curScale;
+
+            if (ratio >= 1f - Mathf.Epsilon)
+            {
+                yield break;
+            }
+
+            yield return null;
+        }
+    }
+
+    public static IEnumerator Co_LerpLocalScale(GameObject gameObject, Vector3 startScale, Vector3 targetScale, float time)
+    {
+        float accTime = 0f;
+
+        while (true)
+        {
+            accTime += Time.deltaTime;
+            float ratio = Mathf.Min(accTime / time, 1f);
+            Vector3 curScale = Vector3.Lerp(startScale, targetScale, ratio);
+            gameObject.transform.localScale = curScale;
 
             if (ratio >= 1f - Mathf.Epsilon)
             {

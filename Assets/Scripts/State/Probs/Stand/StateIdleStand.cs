@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Runtime.Remoting.Contexts;
 using UnityEngine;
 
 public class StateIdleStand : StateStand
@@ -66,21 +67,23 @@ public class StateIdleStand : StateStand
             {
                 accTime -= coolTime;
 
-                if(Context.Stacker.IsEmpty || Context.Holder.HoldObject == null)
+                if (TopCustomer.State == Define.State.Move)
+                {
+                    Context.WaitingLine.Dequeue();
+                    TopCustomer = null;
+                    yield break;
+                }
+
+                if (Context.Stacker.IsEmpty || Context.Holder.HoldObject == null)
                 {
                     continue;
                 }
 
-                GameObject gameObject = Context.Stacker.Pop();
-
-                TopCustomer.Stacker.Push(gameObject);
-
-                if (TopCustomer.Needs.IsEnough)
+                if (!TopCustomer.Needs.IsEnough)
                 {
-                    Context.WaitingLine.Dequeue();
-                    TopCustomer.SetActiveUINeeds(false);
-                    TopCustomer = null;
-                    yield break;
+                    GameObject gameObject = Context.Stacker.Pop();
+                    TopCustomer.Stacker.Push(gameObject);
+                    Context.AddMoney(120);
                 }
             }
 

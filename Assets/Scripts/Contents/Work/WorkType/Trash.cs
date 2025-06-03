@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,11 +8,15 @@ using UnityEngine;
 
 public class Trash : Work
 {
-    void Start()
+    void Awake()
     {
-        Managers.Work.AddWork(this);
         Managers.Work.ActionAddNextWork -= OnAddNextWork;
         Managers.Work.ActionAddNextWork += OnAddNextWork;
+    }
+
+    private void OnEnable()
+    {
+        AddWork();
     }
 
     public override IEnumerator Co_WorkRoutine(IEnumerator employeeWorkDoneRoutine, EmployeeController employee)
@@ -35,7 +40,7 @@ public class Trash : Work
 
         if(employee.Stacker.IsEmpty == false)
         {
-            int randomIndex = Random.Range(0, NextWorks.Count);
+            int randomIndex = UnityEngine.Random.Range(0, NextWorks.Count);
             StartCoroutine(NextWorks[randomIndex].Co_WorkRoutine(employeeWorkDoneRoutine, employee));
         }
         else

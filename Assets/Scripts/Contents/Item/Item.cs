@@ -5,7 +5,7 @@ using UnityEngine;
 public class Item : MonoBehaviour
 {
     [SerializeField]
-    public Define.ItemType ItemType { get; private set; } = Define.ItemType.END;
+    public Define.ItemType ItemType { get; set; } = Define.ItemType.END;
 
     private void OnEnable()
     {
