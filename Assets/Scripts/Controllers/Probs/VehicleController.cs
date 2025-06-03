@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public class VehicleController : ProbController
 {
@@ -33,7 +35,9 @@ public class VehicleController : ProbController
     }
 
     public int WaitingLineIndex { get; set; } = 0;
-    
+
+    public TargetHolder Target { get; set; } = null;
+
     public override void Init()
     {
         base.Init();
@@ -45,5 +49,22 @@ public class VehicleController : ProbController
 
         ProbType = Define.ProbType.Vehicle;
         State = Define.State.Idle;
+
+        Target = gameObject.GetOrAddComponent<TargetHolder>();
+    }
+
+    public bool MoveToTarget(float moveSpeed)
+    {
+        Target.DirectionXZ(out Vector3 dir);
+        if(dir.magnitude <= Target.Range)
+        {
+            return true;
+        }
+
+        float dist = Mathf.Min(moveSpeed * Time.deltaTime, dir.magnitude);
+        dir = dir.normalized;
+        transform.position += dir * dist;
+
+        return false;
     }
 }

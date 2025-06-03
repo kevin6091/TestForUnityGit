@@ -50,7 +50,6 @@ public abstract class ProbController : MonoBehaviour
     {
         StateMachine = new StateMachine();
         Obstacle = gameObject.GetOrAddComponent<NavMeshObstacle>();
-        Target = gameObject.GetOrAddComponent<TargetHolder>();
 
         MeshRenderer[] meshRenderers = GetComponentsInChildren<MeshRenderer>();
         Bounds combinedBounds = new Bounds(transform.position, Vector3.zero);

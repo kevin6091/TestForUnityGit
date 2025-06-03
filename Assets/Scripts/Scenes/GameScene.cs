@@ -97,7 +97,7 @@ public class GameScene : BaseScene
         #region Customer
         for (int i = 0; i < 30; ++i)
         {
-            Vector3 pos = new Vector3(Random.Range(-20f, 20f), 0f, Random.Range(-20f, 20f));
+            Vector3 pos = new Vector3(UnityEngine.Random.Range(-20f, 20f), 0f, UnityEngine.Random.Range(-20f, 20f));
             GameObject go = Managers.Customer.Create(pos);
             customerObjects.Add(go);
         }
