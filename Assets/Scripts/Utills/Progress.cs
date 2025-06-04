@@ -22,6 +22,11 @@ public class Progress : MonoBehaviour
 
     public void Process()
     {
+        if(ProgressRatio >= 1f)
+        {
+            return;
+        }
+
         if (ProgressDecorator == null)
         {
             UnityEngine.Debug.Log("Setup Progress Decorator in UpgradeTask");

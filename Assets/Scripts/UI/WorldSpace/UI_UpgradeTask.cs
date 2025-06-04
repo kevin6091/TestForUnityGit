@@ -80,8 +80,7 @@ public class UI_UpgradeTask : UI_World
 
     private void OnProgressComplete(Progress progress)
     {
-        //  Todo : 삭제 정의
-
         StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, transform.localScale, transform.localScale * 1.3f, Vector3.zero, 0.5f));
+        Managers.Resource.Destroy(transform.parent.gameObject, 0.5f);
     }
 }

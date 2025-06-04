@@ -11,7 +11,6 @@ public class UpgradeTask : MonoBehaviour
 {
     public InteractCollider InteractCollider { get; private set; } = null;
     public Progress Progress { get; private set; } = null;   
-
     public UI_UpgradeTask UI { get; private set; } = null;
 
     private void Awake()

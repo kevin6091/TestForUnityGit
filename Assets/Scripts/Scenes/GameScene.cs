@@ -17,8 +17,6 @@ public class GameScene : BaseScene
         SceneType = Define.Scene.Game;
         Dictionary<int, Data.Stat> dict = Managers.Data.StatDict;
 
-        gameObject.GetOrAddComponent<CursorController>();
-
         //  Todo : Refactoring
         //  TestZone
         TestInit();
@@ -40,6 +38,8 @@ public class GameScene : BaseScene
     List<GameObject> customerObjects = new List<GameObject>();
     public void TestInit()
     {
+        Managers.PlayData.InfraData.upgradeLevel = 0;
+        Managers.PlayData.SaveAll();
 
         //#region Table
         ////GameObject table1 = Managers.Prob.Create(Define.ProbType.Table);

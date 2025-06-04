@@ -13,6 +13,8 @@ public class TableController : ProbController, ITipBox
     #region Scetion Work Property
     [field: SerializeField] Work Work_Trash { get; set; } = null;
     public List<Item> Trashes { get; set; } = new List<Item>();
+
+    private Transform _trashRoot = null;
     #endregion
 
     public override void Init()
@@ -30,6 +32,11 @@ public class TableController : ProbController, ITipBox
         TipBox = GetComponentInChildren<TipBox>();
         StateMachine.RegisterState<StateIdleTable>(Define.State.Idle, this);
         StateMachine.RegisterState<StateCorruptTable>(Define.State.Corrupt, this);
+
+        GameObject trashRootObject = new GameObject { name = "Trashes" };
+        _trashRoot = trashRootObject.transform;
+        _trashRoot.SetParent(transform);
+        _trashRoot.localPosition = Vector3.zero;
 
         ProbType = Define.ProbType.Table;
         State = Define.State.Idle;
@@ -52,6 +59,8 @@ public class TableController : ProbController, ITipBox
             Item trash = Managers.Item.Create(Define.ItemType.Trash);
             trash.gameObject.SetActive(false);
             trash.transform.position = Stacker.transform.position;
+            trash.transform.SetParent(_trashRoot);
+
             Trashes.Add(trash);
         }
 

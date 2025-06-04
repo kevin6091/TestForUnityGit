@@ -546,6 +546,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Table (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2405432491192993107, guid: 3de3b38429c1c184e94166a798e6ecb4, type: 3}
+      propertyPath: <_upgradeLevel>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6468315762578589509, guid: 3de3b38429c1c184e94166a798e6ecb4, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -799,6 +803,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2206292794133710049, guid: a27051822b6c2c54d8a2f556b28d8dc3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2206292794133710049, guid: a27051822b6c2c54d8a2f556b28d8dc3, type: 3}
+      propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5138811369794128100, guid: a27051822b6c2c54d8a2f556b28d8dc3, type: 3}
@@ -1191,6 +1199,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1525909366}
     m_Modifications:
+    - target: {fileID: 4841080152553266007, guid: 69bdebef10ebf6144940f70dc524fa36, type: 3}
+      propertyPath: <_upgradeLevel>k__BackingField
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8129402211728189028, guid: 69bdebef10ebf6144940f70dc524fa36, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -1248,6 +1260,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1525909366}
     m_Modifications:
+    - target: {fileID: 3253038217074935159, guid: b830c90520e1c1043b2072bc3424e7ed, type: 3}
+      propertyPath: <_upgradeLevel>k__BackingField
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4612661702954547152, guid: b830c90520e1c1043b2072bc3424e7ed, type: 3}
       propertyPath: m_RootOrder
       value: 5
@@ -1781,6 +1797,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1525909366}
     m_Modifications:
+    - target: {fileID: 4841080152553266007, guid: 69bdebef10ebf6144940f70dc524fa36, type: 3}
+      propertyPath: <_upgradeLevel>k__BackingField
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8129402211728189028, guid: 69bdebef10ebf6144940f70dc524fa36, type: 3}
       propertyPath: m_RootOrder
       value: 2
