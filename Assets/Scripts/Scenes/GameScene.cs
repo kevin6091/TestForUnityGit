@@ -26,6 +26,14 @@ public class GameScene : BaseScene
 
         Managers.PlayData.SetAutoSave(true, 30f);
         Managers.UI.ShowSceneUI<UI_GameScene>();
+        Managers.Data.OnUpgradeHandler -= OnUpgrade;
+        Managers.Data.OnUpgradeHandler += OnUpgrade;
+
+        int numEmployee = Managers.PlayData.UpgradeData.EmployeeCountLevel;
+        for(int i = 0; i < numEmployee; ++i)
+        {
+            Managers.Employee.GenerateEmployee();
+        }
     }
 
     public override void Clear()
@@ -38,8 +46,8 @@ public class GameScene : BaseScene
     List<GameObject> customerObjects = new List<GameObject>();
     public void TestInit()
     {
-        Managers.PlayData.InfraData.upgradeLevel = 0;
-        Managers.PlayData.SaveAll();
+        //Managers.PlayData.InfraData.upgradeLevel = 0;
+        //Managers.PlayData.SaveAll();
 
         //#region Table
         ////GameObject table1 = Managers.Prob.Create(Define.ProbType.Table);
@@ -104,10 +112,10 @@ public class GameScene : BaseScene
         #endregion
 
         #region Employee
-        for (int i = 0; i < 6; ++i)
-        {
-            Managers.Employee.GenerateEmployee();
-        }
+        //for (int i = 0; i < 6; ++i)
+        //{
+        //    Managers.Employee.GenerateEmployee();
+        //}
         #endregion
     }
 
@@ -140,14 +148,29 @@ public class GameScene : BaseScene
 
     private void Update() // Test Update
     {
-        if(Input.GetMouseButtonDown(1))
+        if (Input.GetMouseButtonDown(1))
         {
             WorldEvents.Invoke();
         }
 
-        if(Input.GetKeyDown(KeyCode.K))
+        if (Input.GetKeyDown(KeyCode.K))
         {
 
-        }    
+        }
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            Managers.UI.ShowPopupUI<UI_Popup_HR>();
+        }
+    }
+
+    private void OnUpgrade(Define.UpgradeType type, int level)
+    {
+        switch(type)
+        {
+            case Define.UpgradeType.EmployeeCountUpgrade:
+                Managers.Employee.GenerateEmployee();
+                break;
+        }
     }
 }

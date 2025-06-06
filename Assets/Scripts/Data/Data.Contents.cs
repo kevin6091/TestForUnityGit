@@ -2,6 +2,7 @@ using Define;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 
 namespace Data
@@ -69,6 +70,42 @@ namespace Data
         }
     }
 
+    [Serializable]
+    public class UpgradePrices
+    {
+        public int[] EmployeeCountUpgrade;
+        public int[] EmployeeStackingUpgrade;
+        public int[] EmployeeSpeedUpgrade;
+        public int[] GrossUprgade;
+        public int[] PlayerSpeedUpgrade;
+        public int[] PlayerStackingUpgrade;
+    }
+
+    [Serializable]
+    public struct UpgradePriceData : ILoader<Define.UpgradeType, List<int>>
+    {
+        public UpgradePrices upgradePrices;
+
+        public Dictionary<Define.UpgradeType, List<int>> MakeDict()
+        {
+            Dictionary<Define.UpgradeType, List<int>> dict = new Dictionary<Define.UpgradeType, List<int>>();
+
+            foreach (UpgradeType type in Enum.GetValues(typeof(UpgradeType)))
+            {
+                if (type == UpgradeType.END) continue;
+
+                FieldInfo fieldInfo = typeof(UpgradePrices).GetField(type.ToString());
+                if (fieldInfo != null)
+                {
+                    int[] values = (int[])fieldInfo.GetValue(upgradePrices);
+                    dict.Add(type, new List<int>(values));
+                }
+            }
+
+            return dict;
+        }
+    }
+
     #endregion
 
     #region PlayData
@@ -76,9 +113,20 @@ namespace Data
     [Serializable]
     public class Upgrade       //  HR 룸
     {
+        Upgrade()
+        {
+            EmployeeCountLevel = 1;
+            EmployeeStackingLevel = 1;
+            EmployeeSpeedLevel = 1;
+
+            GrossLevel = 1;
+            PlayerSpeedLevel = 1;
+            PlayerStackingLevel = 1;
+        }
+
         public int EmployeeCountLevel;      //  임플로이 개수
 
-        public int EmployeeStackingLeve;
+        public int EmployeeStackingLevel;
         public int EmployeeSpeedLevel;
 
         public int GrossLevel;              //  수익 레벨

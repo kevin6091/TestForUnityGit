@@ -58,6 +58,8 @@ public class UI_Joystick : UI_Scene
         handle.SetActive(false);
 
         handle.BindEvent(DragJoystickHandle, Define.UIEvent.Drag);
+
+        Managers.Input.MyJoyStickHandler?.Invoke(Vector3.zero);
     }
 
     private void DragJoystickHandle(PointerEventData data)
@@ -70,5 +72,7 @@ public class UI_Joystick : UI_Scene
         dir = dir.normalized * MathF.Min(dir.magnitude, _joystickRadius);
 
         handle.transform.position = outline.transform.position + (Vector3)dir;
+
+        Managers.Input.MyJoyStickHandler?.Invoke(dir.normalized);
     }
 }

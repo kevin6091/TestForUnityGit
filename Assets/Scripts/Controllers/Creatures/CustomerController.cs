@@ -61,8 +61,6 @@ public class CustomerController : CreatureController
 
         State = Define.State.Idle;
 
-        Agent.radius = 0.1f;
-
         UI_Needs = Managers.UI.MakeWorldSpaceUI<UI_Needs>(transform);
 
         //  Sync Hand Socket Stacker

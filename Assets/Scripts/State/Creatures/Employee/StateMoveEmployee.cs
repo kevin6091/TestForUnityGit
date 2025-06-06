@@ -17,6 +17,8 @@ public class StateMoveEmployee : StateEmployee
 
         Context.Target.Events[TargetHolder.EventType.TargetChanged] -= OnTargetChanged;
         Context.Target.Events[TargetHolder.EventType.TargetChanged] += OnTargetChanged;
+
+        Context.Anim.speed = Context.Stat.MoveSpeed / 3f;
     }
 
     public override void Execute()
@@ -42,6 +44,8 @@ public class StateMoveEmployee : StateEmployee
         Context.Agent.ResetPath();
 
         Context.Target.Events[TargetHolder.EventType.TargetChanged] -= OnTargetChanged;
+
+        Context.Anim.speed = 1f;
     }
 
     private void OnTargetChanged()

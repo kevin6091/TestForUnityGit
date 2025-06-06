@@ -68,6 +68,7 @@ public abstract class CreatureController : MonoBehaviour
         Stat = gameObject.GetOrAddComponent<Stat>();
 
         Agent.acceleration = 100f;
+        Agent.radius = 0.01f;
     }
 
     public virtual void LateInit()

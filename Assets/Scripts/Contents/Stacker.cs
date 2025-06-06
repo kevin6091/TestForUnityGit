@@ -35,6 +35,8 @@ public class Stacker : MonoBehaviour
     private int LastIndex { get { return (Count % NumLine); } }
     private int NextIndex { get { return (LastIndex + 1) % NumLine; } }
 
+    private GameObject _trayModelObject = null;
+
     private Dictionary<GameObject, Coroutine> _moveCoroutinHandles = new Dictionary<GameObject, Coroutine>();
     private Dictionary<GameObject, Coroutine> _rotateCoroutinHandles = new Dictionary<GameObject, Coroutine>();
 
@@ -110,12 +112,22 @@ public class Stacker : MonoBehaviour
             return null;
         }
 
-        return _stacks[LastIndex].Pop();
+        if(Count == 1)
+        {
+            _trayModelObject.SetActive(false);
+        }
+
+        return _stacks[LastIndex].Pop(); 
     }
 
     private void PushNextStack(GameObject gameObject)
     {
         _stacks[NextIndex].Push(gameObject);
+
+        if(Count == 1)
+        {
+            _trayModelObject.SetActive(true);
+        }
     }
 
     private Stack<GameObject> CurLine()
@@ -197,6 +209,9 @@ public class Stacker : MonoBehaviour
     private void Start()
     {
         _offsetFromParent.y = 0.1f;
+
+        _trayModelObject = transform.Find("Tray").gameObject;
+        _trayModelObject.SetActive(false);
     }
 
     public bool Push(GameObject gameObject)
@@ -235,7 +250,6 @@ public class Stacker : MonoBehaviour
         const float lerpTime = 0.2f;
 
         gameObject.transform.SetParent(parent);
-        //  TODO: Scale 깨지는 버그있음 이유 모름 스케일따로 안건드는데
         gameObject.transform.localScale = new Vector3(1f, 1f, 1f);
         Coroutine moveCoroutine = StartCoroutine(Co_MoveToStackingPosition(gameObject, lerpTime));
         if (moveCoroutine != null)

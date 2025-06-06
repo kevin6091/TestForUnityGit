@@ -1,11 +1,14 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.EventSystems;
 
 public class PlayerController : CreatureController
 {
     private IKController _IKController = null;
     public Stacker Stacker { get; private set; } = null;
+
+    public Vector3 MoveDirection { get; set; } = Vector3.zero;
 
     public int MaxCount { get; set; } = 6;  // 추후에 수정 요망
 
@@ -23,10 +26,14 @@ public class PlayerController : CreatureController
 
         State = Define.State.Idle;
 
-        Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Drag)] -= JoyStickMove;
-        Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Drag)] += JoyStickMove;
-        Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Up)] -= StopJoyStickMove;
-        Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Up)] += StopJoyStickMove;
+        //  Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Drag)] -= JoyStickMove;
+        //  Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Drag)] += JoyStickMove;
+        //  Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Up)] -= StopJoyStickMove;
+        //  Managers.Input.Actions[(Define.InputEvent.MouseEvent, Define.InputType.Up)] += StopJoyStickMove;
+
+        Managers.Input.MyJoyStickHandler -= OnMyJoyStickMove;
+        Managers.Input.MyJoyStickHandler += OnMyJoyStickMove;
+
 
         //  Sync Hand Socket Stacker
         for (int i = 0; i < transform.childCount; ++i)
@@ -41,7 +48,57 @@ public class PlayerController : CreatureController
 
         Managers.UI.ShowSceneUI<UI_Joystick>("UI_Joystick");
 
+        int SpeedLevel = Managers.PlayData.UpgradeData.PlayerSpeedLevel;
+        int StackingLevel = Managers.PlayData.UpgradeData.PlayerStackingLevel;
+
+        Stat.MoveSpeed = Managers.Data.StatDict[SpeedLevel].moveSpeed;
+        Stat.MaxStackSize = Managers.Data.StatDict[StackingLevel].maxStackSize;
+
         Stacker.MaxSize = Stat.MaxStackSize;
+        Agent.speed = Stat.MoveSpeed;
+
+        Managers.Data.OnUpgradeHandler -= OnUpgrade;
+        Managers.Data.OnUpgradeHandler += OnUpgrade;
+    }
+
+    public void OnUpgrade(Define.UpgradeType type, int level)
+    {
+        switch (type)
+        {
+            case Define.UpgradeType.PlayerStackingUpgrade:
+                Stat.MaxStackSize = Managers.Data.StatDict[level].maxStackSize;
+                Stacker.MaxSize = Stat.MaxStackSize;
+                break;
+
+            case Define.UpgradeType.PlayerSpeedUpgrade:
+                Stat.MoveSpeed = Managers.Data.StatDict[level].moveSpeed;
+                Agent.speed = Stat.MoveSpeed;
+                break;
+        }
+    }
+
+    void OnMyJoyStickMove(Vector3 dir)
+    {
+        if(dir.magnitude < Mathf.Epsilon)
+        {
+            State = Define.State.Idle;
+            return;
+        }
+
+        Transform camTransform = Camera.main.transform;
+        Vector3 camForward = camTransform.forward;
+        Vector3 camRight = camTransform.right;
+
+        dir = new Vector3(dir.x, 0.0f, dir.y);
+
+        camForward.y = 0;
+        camRight.y = 0;
+        camForward.Normalize();
+        camRight.Normalize();
+
+        MoveDirection = dir.x * camRight + dir.z * camForward;
+
+        State = Define.State.Move;
     }
 
     void JoyStickMove(object[] objects)

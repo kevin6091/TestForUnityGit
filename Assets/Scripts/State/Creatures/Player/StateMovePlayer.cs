@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class StateMovePlayer : StatePlayer, IKeyHandler
@@ -21,6 +22,15 @@ public class StateMovePlayer : StatePlayer, IKeyHandler
     public override void Execute() 
     {
         base.Execute();
+
+        if(Context.MoveDirection.magnitude < Mathf.Epsilon)
+        {
+            Context.State = Define.State.Idle;
+            return;
+        }
+
+        Context.Agent.Move(Context.MoveDirection * Time.deltaTime * Context.Stat.MoveSpeed);
+        Context.transform.rotation = Quaternion.Slerp(Context.transform.rotation, Quaternion.LookRotation(Context.MoveDirection), 0.2f);
 
         Context.UpdateArm();
     }

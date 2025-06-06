@@ -9,46 +9,50 @@ public class UI_Button : UI_Popup
 {
     enum Buttons
     {
-        PointButton
+        Button,
     }
 
     enum Texts
     {
-        PointText,
-        ScoreText,
-    }
-
-    enum GameObjects
-    {
-        TestObject,
+        Text,
     }
 
     enum Images
     {
-        ItemIcon,
+        Icon,
+    }
+
+    public string Text
+    {
+        get
+        {
+            return GetText((int)Texts.Text).text;
+        }
+
+        set
+        {
+            GetText((int)Texts.Text).text = value;
+        }
+    }
+
+    public Action ButtonClickedEvent = null;
+
+    private void Awake()
+    {
+        Bind<Button>(typeof(Buttons));
+        Bind<Text>(typeof(Texts));
+        Bind<Image>(typeof(Images));
     }
 
     public override void Init()
     {
         base.Init();
 
-		Bind<Button>(typeof(Buttons));
-		Bind<Text>(typeof(Texts));
-		Bind<GameObject>(typeof(GameObjects));
-		Bind<Image>(typeof(Images));
-
-		GetButton((int)Buttons.PointButton).gameObject.BindEvent(OnButtonClicked);
-
-		GameObject go = GetImage((int)Images.ItemIcon).gameObject;
-		BindEvent(go, (PointerEventData data) => { go.transform.position = data.position; }, Define.UIEvent.Drag);
-	}
-
-    int _score = 0;
+        GetButton((int)Buttons.Button).gameObject.BindEvent(OnButtonClicked);
+    }
 
     public void OnButtonClicked(PointerEventData data)
     {
-        _score++;
-        GetText((int)Texts.ScoreText).text = $"점수 : {_score}";
+        ButtonClickedEvent?.Invoke();
     }
-
 }

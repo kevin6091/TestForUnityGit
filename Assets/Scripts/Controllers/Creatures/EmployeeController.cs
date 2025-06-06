@@ -21,7 +21,6 @@ public class EmployeeController : CreatureController
         StateMachine.RegisterState<StateInteractEmployee>(Define.State.Interact, this);
 
         State = Define.State.Idle;
-        Agent.radius = 0.1f;
 
         //  Sync Hand Socket Stacker
         for (int i = 0; i < transform.childCount; ++i)
@@ -32,6 +31,34 @@ public class EmployeeController : CreatureController
                 _IKController.RightHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().RightHandSocket;
                 break;
             }
+        }
+
+        int SpeedLevel = Managers.PlayData.UpgradeData.EmployeeSpeedLevel;
+        int StackingLevel = Managers.PlayData.UpgradeData.EmployeeStackingLevel;
+
+        Stat.MoveSpeed = Managers.Data.StatDict[SpeedLevel].moveSpeed;
+        Stat.MaxStackSize = Managers.Data.StatDict[StackingLevel].maxStackSize;
+
+        Stacker.MaxSize = Stat.MaxStackSize;
+        Agent.speed = Stat.MoveSpeed;
+
+        Managers.Data.OnUpgradeHandler -= OnUpgrade;
+        Managers.Data.OnUpgradeHandler += OnUpgrade;
+    }
+
+    public void OnUpgrade(Define.UpgradeType type, int level)
+    {
+        switch(type)
+        {
+            case Define.UpgradeType.EmployeeStackingUpgrade:
+                Stat.MaxStackSize = Managers.Data.StatDict[level].maxStackSize;
+                Stacker.MaxSize = Stat.MaxStackSize;
+                break;
+
+            case Define.UpgradeType.EmployeeSpeedUpgrade:
+                Stat.MoveSpeed = Managers.Data.StatDict[level].moveSpeed;
+                Agent.speed = Stat.MoveSpeed;
+                break;
         }
     }
 

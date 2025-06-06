@@ -17,6 +17,36 @@
       "maxStackSize": "5",
       "moveSpeed": "5f",
       "rotateSpeed": "1000f"
+    },
+    {
+      "level": "4",
+      "maxStackSize": "6",
+      "moveSpeed": "6f",
+      "rotateSpeed": "1000f"
+    },
+    {
+      "level": "5",
+      "maxStackSize": "7",
+      "moveSpeed": "7f",
+      "rotateSpeed": "1000f"
+    },
+    {
+      "level": "6",
+      "maxStackSize": "8",
+      "moveSpeed": "8f",
+      "rotateSpeed": "1000f"
+    },
+    {
+      "level": "7",
+      "maxStackSize": "9",
+      "moveSpeed": "9f",
+      "rotateSpeed": "1000f"
+    },
+    {
+      "level": "8",
+      "maxStackSize": "10",
+      "moveSpeed": "10f",
+      "rotateSpeed": "1000f"
     }
   ]
 }

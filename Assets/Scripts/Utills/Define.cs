@@ -52,6 +52,17 @@ namespace Define
         Customer,
         END,
     }
+
+    public enum UpgradeType
+    {
+        EmployeeCountUpgrade,
+        EmployeeStackingUpgrade,
+        EmployeeSpeedUpgrade,
+        GrossUprgade,
+        PlayerSpeedUpgrade,
+        PlayerStackingUpgrade,
+        END,
+    }
     #endregion
 
     public enum Sequence

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class InputManager : BaseManager
 {
@@ -11,6 +12,8 @@ public class InputManager : BaseManager
     private float _pressedTime = 0f;
 
     private Vector3 _dragStartPoint = Vector3.zero;
+
+    public Action<Vector3> MyJoyStickHandler = null;
 
     public override void Init()
     {

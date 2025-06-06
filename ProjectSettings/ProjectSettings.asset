@@ -925,7 +925,7 @@ PlayerSettings:
     m_VersionCode: 1
     m_VersionName: 
   apiCompatibilityLevel: 6
-  activeInputHandler: 0
+  activeInputHandler: 2
   windowsGamepadBackendHint: 0
   cloudProjectId: fe59ae6d-7f7c-4cd2-aa2c-dd7a8e101f1f
   framebufferDepthMemorylessMode: 0

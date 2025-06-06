@@ -1,0 +1,10 @@
+{
+  "upgradePrices": {
+    "EmployeeCountUpgrade": [ 100, 150, 200, 250, 300, 350, 400, 450 ],
+    "EmployeeStackingUpgrade": [ 100, 150, 200, 250, 300, 350, 400, 450 ],
+    "EmployeeSpeedUpgrade": [ 100, 150, 200, 250, 300, 350, 400, 450 ],
+    "GrossUprgade": [ 100, 150, 200, 250, 300, 350, 400, 450 ],
+    "PlayerSpeedUpgrade": [ 100, 150, 200, 250, 300, 350, 400, 450 ],
+    "PlayerStackingUpgrade": [ 100, 150, 200, 250, 300, 350, 400, 450 ]
+  }
+}
