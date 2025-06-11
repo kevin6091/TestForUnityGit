@@ -45,8 +45,8 @@ public abstract class Work : MonoBehaviour
         else
         {
             employee.Target.TargetObj = gameObject;
-            employee.State = Define.State.Move;
             employee.Target.Range = WorkRange;
+            employee.State = Define.State.Move;
             employee.Events[EmployeeController.EventType.TargetReached] -= OnEmployeeTargetReached;
             employee.Events[EmployeeController.EventType.TargetReached] += OnEmployeeTargetReached;
         }

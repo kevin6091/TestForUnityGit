@@ -12,6 +12,15 @@ public class UI_StatDisplays : UI_Base
         GemDisplay,
     }
 
+    enum Sprites
+    {
+        Money,
+        Gem,
+    }
+
+    [SerializeField]
+    List<Sprite> _Sprites = new List<Sprite>();
+
     public override void Init()
     {
         Bind<GameObject>(typeof(GameObjects));
@@ -19,16 +28,12 @@ public class UI_StatDisplays : UI_Base
         Managers.Event.Subscribe(Define.Events.MoneyChanged, OnMoneyChanged);
         Managers.Event.Subscribe(Define.Events.GemGain, OnGemChanged);
 
-        Sprite[] sprites = Resources.LoadAll<Sprite>("Sprites/Icon/icons");
-        Sprite moneySprite = sprites.FirstOrDefault(s => s.name == "icons_17");
-        Sprite gemSprite = sprites.FirstOrDefault(s => s.name == "icons_57");
-
         UI_StatDisplay moneyDisplay = Get<GameObject>((int)GameObjects.MoneyDisplay).GetOrAddComponent<UI_StatDisplay>();
-        moneyDisplay.Sprite = moneySprite;
+        moneyDisplay.Sprite = _Sprites[(int)Sprites.Money];
         moneyDisplay.Value = Managers.PlayData.ResourceData.Money;
 
         UI_StatDisplay gemDisplay = Get<GameObject>((int)GameObjects.GemDisplay).GetOrAddComponent<UI_StatDisplay>();
-        gemDisplay.Sprite = gemSprite;
+        gemDisplay.Sprite = _Sprites[(int)Sprites.Gem];
         gemDisplay.Value = Managers.PlayData.ResourceData.Gem;
     }
 

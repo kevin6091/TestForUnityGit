@@ -82,6 +82,7 @@ public class Stacker : MonoBehaviour
             Transform root = new GameObject { name = $"Root{i + 1}" }.transform;
             root.parent = transform;
             root.localPosition = Offsets[i];
+            root.localScale = Vector3.one;
             Roots.Add(root);
         }
 
@@ -126,6 +127,14 @@ public class Stacker : MonoBehaviour
 
         if(Count == 1)
         {
+            Bounds bounds = Managers.Item.GetWorldBounds(gameObject);
+
+            Vector3 dir = bounds.max - bounds.min;
+            dir.x = 0f;
+            dir.z = 0f;
+
+            _offsetFromParent = dir;
+
             _trayModelObject.SetActive(true);
         }
     }
@@ -437,8 +446,18 @@ public class Stacker : MonoBehaviour
 
             Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
             Vector3 parentPos = gameObject.transform.parent.position;
-            Vector3 targetPos = parentPos + gameObject.transform.parent.TransformDirection(_offsetFromParent) + curAdditonalForce;
-            gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
+
+            if(gameObject.transform.parent.name.Contains("Root") == true)
+            {
+                Vector3 targetPos = parentPos + curAdditonalForce;
+                gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
+            }
+
+            else
+            {
+                Vector3 targetPos = parentPos + gameObject.transform.parent.TransformDirection(_offsetFromParent) + curAdditonalForce;
+                gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
+            }
 
             if (ratio >= 1f - Mathf.Epsilon)
             {

@@ -32,10 +32,10 @@ public class StateUsePhoneCustomer : StateCustomer
         _progress.transform.SetParent(Context.transform);
         _interactGauge.transform.SetParent(Context.transform);
 
-        _progress.ProgressChangedEvents -= OnProgressChanged;
-        _progress.ProgressChangedEvents += OnProgressChanged;
-        _progress.ProgressCompleteEvents -= OnProgressComplete;
-        _progress.ProgressCompleteEvents += OnProgressComplete;
+        _progress.OnChangedHandler -= OnProgressChanged;
+        _progress.OnChangedHandler += OnProgressChanged;
+        _progress.OnCompleteHandler -= OnProgressComplete;
+        _progress.OnCompleteHandler += OnProgressComplete;
         _progress.ProgressDecorator -= ProgressDeco;
         _progress.ProgressDecorator += ProgressDeco;
 
@@ -63,8 +63,8 @@ public class StateUsePhoneCustomer : StateCustomer
         Context.Events[CreatureController.EventType.UsePhoneFinished]?.Invoke();
         Context.Events[CreatureController.EventType.UsePhoneFinished] = null;
 
-        _progress.ProgressChangedEvents -= OnProgressChanged;
-        _progress.ProgressCompleteEvents -= OnProgressComplete;
+        _progress.OnChangedHandler -= OnProgressChanged;
+        _progress.OnCompleteHandler -= OnProgressComplete;
         _progress.ProgressDecorator -= ProgressDeco;
 
         Managers.Resource.Destroy(_progress.gameObject, 0f);

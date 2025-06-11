@@ -11,7 +11,7 @@ public class StandController : ProbController, ITipBox
     public TipBox TipBox { get; private set; } = null;
 
     [SerializeField]
-    private Define.ItemType _needsType = Define.ItemType.Pizza;
+    private Define.ItemType _needsType = Define.ItemType.Apple;
 
     public bool IsWaitingLineEmpty
     { get { return WaitingLine == null || WaitingLine.IsEmpty; } }
@@ -33,7 +33,7 @@ public class StandController : ProbController, ITipBox
         WaitingLine = GetComponentInChildren<WaitingLine>();
         TipBox = GetComponentInChildren<TipBox>();
         NeedsIndicator needs = gameObject.GetOrAddComponent<NeedsIndicator>();
-        needs.NeedsType = Define.ItemType.Pizza;
+        needs.NeedsType = Define.ItemType.Apple;
 
         StateMachine.RegisterState<StateIdleStand>(Define.State.Idle, this);
 

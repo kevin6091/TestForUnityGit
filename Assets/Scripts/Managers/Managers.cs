@@ -24,6 +24,7 @@ public class Managers : MonoBehaviour
     private SoundManager _sound = new SoundManager();
     private TileManager _tile = new TileManager();
     private UIManager _ui = new UIManager();
+    private UpgradeManager _upgrade = new UpgradeManager();
     private EmployeeManager _employee = new EmployeeManager();
     private WorkManager _work = new WorkManager();
     private WorkMediator _workMediator = new WorkMediator();
@@ -45,11 +46,17 @@ public class Managers : MonoBehaviour
     public static SoundManager Sound { get { return Instance._sound; } } 
     public static TileManager Tile { get { return Instance._tile; } }
     public static UIManager UI { get { return Instance._ui; } }
+    public static UpgradeManager Upgrade { get { return Instance._upgrade; } }
     public static EmployeeManager Employee { get { return Instance._employee; } }
     public static WorkManager Work { get { return Instance._work; } }
     private WorkMediator WorkMediator { get { return Instance._workMediator; } }
     private static WorldEventManager WorldEvent { get { return Instance._worldEvent; } }
 
+
+    private void Awake()
+    {
+        Application.targetFrameRate = 120;
+    }
     void Start()
     {
         Init();

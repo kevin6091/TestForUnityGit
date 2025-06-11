@@ -30,9 +30,10 @@ public abstract class ProbController : MonoBehaviour
         set { _stateMachine.ChangeState(value); }
     }
 
-    private void Awake()
+    protected virtual void Awake()
     {
         SyncWorldUpgrade();
+        CreateObstacle();
     }
 
     protected virtual void Start()
@@ -49,6 +50,31 @@ public abstract class ProbController : MonoBehaviour
     public virtual void Init()
     {
         StateMachine = new StateMachine();
+
+        for (int i = 0; i < (int)EventType.END; ++i)
+        {
+            Events.Add((EventType)i, null);
+        }
+    }
+
+    public virtual void LateInit()
+    {
+        if (ProbType == Define.ProbType.END)
+        {
+            Debug.Log($"PleaseSetupProbtype : {gameObject.name}");
+            return;
+        }
+
+        Transform root = GameObject.Find("@Probs").transform;
+        Transform parent = root.Find($"Prob_{ProbType.ToString()}s");
+
+        Managers.Prob.Register(this, ProbType);
+
+        transform.SetParent(parent);
+    }
+
+    private void CreateObstacle()
+    {
         Obstacle = gameObject.GetOrAddComponent<NavMeshObstacle>();
 
         MeshRenderer[] meshRenderers = GetComponentsInChildren<MeshRenderer>();
@@ -72,27 +98,6 @@ public abstract class ProbController : MonoBehaviour
         Obstacle.center = combinedBounds.center;
 
         Obstacle.carving  = true;
-
-        for (int i = 0; i < (int)EventType.END; ++i)
-        {
-            Events.Add((EventType)i, null);
-        }
-    }
-
-    public virtual void LateInit()
-    {
-        if (ProbType == Define.ProbType.END)
-        {
-            Debug.Log($"PleaseSetupProbtype : {gameObject.name}");
-            return;
-        }
-
-        Transform root = GameObject.Find("@Probs").transform;
-        Transform parent = root.Find($"Prob_{ProbType.ToString()}s");
-
-        Managers.Prob.Register(this, ProbType);
-
-        transform.SetParent(parent);
     }
 
     private void SyncWorldUpgrade()
@@ -124,6 +129,7 @@ public abstract class ProbController : MonoBehaviour
         if (_upgradeLevel == upgradeLevel + 1)
         {
             Managers.Event.Unsubscribe(Define.Events.UpgradeInfra, OnUpgradeInfra);
+
             CreateUpgradeTask();
         }
 
@@ -132,28 +138,49 @@ public abstract class ProbController : MonoBehaviour
 
     private void CreateUpgradeTask()
     {
-        GameObject upgradeTaskObj = Managers.Resource.Instantiate("UpgradeTask");
+        UpgradeTask upgradeTask = GetComponentInChildren<UpgradeTask>();
 
-        UpgradeTask upgradeTask = upgradeTaskObj.GetComponent<UpgradeTask>();
-        upgradeTask.Progress.MaxProgress = 2000f;
-        upgradeTask.Progress.ProgressCompleteEvents += OnProgressComplete;
-        upgradeTask.Progress.ProgressDecorator += ProgressDeco;
+        if(upgradeTask == null)
+        {
+            GameObject upgradeTaskObj = Managers.Resource.Instantiate("UpgradeTask");
+            upgradeTask = upgradeTaskObj.GetComponent<UpgradeTask>();
+            upgradeTask.transform.position = transform.position + new Vector3(2f, 0f, 0f);
+        }
 
-        upgradeTask.transform.position = transform.position + new Vector3(2f, 0f, 0f);
+        GameObject root = GameObject.Find("@UpgradeTask");
+        if(root == null)
+        {
+            root = new GameObject { name = "@UpgradeTask" };
+        }
+
+        upgradeTask.transform.SetParent(root.transform);
+        upgradeTask.gameObject.SetActive(true);
+
+        InitUpgradeTask(upgradeTask);
     }
 
-    private void OnProgressComplete(Progress progress)
+    protected virtual void InitUpgradeTask(UpgradeTask upgradeTask)
+    {
+        upgradeTask.Progress.MaxProgress = 300f;
+        upgradeTask.Progress.OnCompleteHandler += OnProgressComplete;
+        upgradeTask.Progress.ProgressDecorator += ProgressDeco;
+    }
+
+    protected virtual void OnProgressComplete(Progress progress)
     {
         gameObject.SetActive(true);
 
-        progress.ProgressCompleteEvents -= OnProgressComplete;
+        StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, Vector3.zero, transform.localScale * 1.3f, transform.localScale, 0.5f));
+        Camera.main.GetComponent<CameraController>().SetFocus(6f, new List<Transform> { transform }, 0.3f, 1f, 0.3f);
+
+        progress.OnCompleteHandler -= OnProgressComplete;
         progress.ProgressDecorator -= ProgressDeco;
 
         ++Managers.PlayData.InfraData.upgradeLevel;
         Managers.Event.TriggerEvent(Define.Events.UpgradeInfra);
     }
 
-    bool ProgressDeco(Progress progress)
+    protected virtual bool ProgressDeco(Progress progress)
     {
         int curMoney = Managers.PlayData.ResourceData.Money;
         int curProgress = (int)Mathf.Ceil(progress.ProgressPerSec * Time.deltaTime * progress.MaxProgress);
@@ -175,6 +202,5 @@ public abstract class ProbController : MonoBehaviour
         Managers.Event.TriggerEvent(Define.Events.MoneyChanged);
 
         return true;
-    }
-   
+    }   
 }

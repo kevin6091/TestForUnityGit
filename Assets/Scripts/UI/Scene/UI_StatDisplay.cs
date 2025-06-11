@@ -11,7 +11,7 @@ public class UI_StatDisplay : UI_Base
         Icon,
     }
 
-    enum Texts
+    enum TMPs
     {
         ValueText,
     }
@@ -23,6 +23,9 @@ public class UI_StatDisplay : UI_Base
         set
         {
             _value = value;
+
+            TextMeshProUGUI text = GetTMP((int)TMPs.ValueText);
+            text.text = $"{_value}";
         }
     }
 
@@ -42,10 +45,14 @@ public class UI_StatDisplay : UI_Base
         }
     }
 
-    public override void Init()
+    private void Awake()
     {
         Bind<Image>(typeof(Images));
-        Bind<Text>(typeof(Texts));
+        Bind<TextMeshProUGUI>(typeof(TMPs));
+    }
+
+    public override void Init()
+    {
 
         if(Sprite != null)
         {
@@ -55,7 +62,5 @@ public class UI_StatDisplay : UI_Base
 
     private void Update()
     {
-        Text text = GetText((int)Texts.ValueText);
-        text.text = $"{_value}";
     }
 }

@@ -47,6 +47,12 @@
       "maxStackSize": "10",
       "moveSpeed": "10f",
       "rotateSpeed": "1000f"
+    },
+    {
+      "level": "9",
+      "maxStackSize": "12",
+      "moveSpeed": "12f",
+      "rotateSpeed": "1000f"
     }
   ]
 }

@@ -10,6 +10,8 @@ public class TableController : ProbController, ITipBox
 
     private List<ObjectHolder> _holders = new List<ObjectHolder>();
 
+    public List<ObjectHolder> Holders { get { return _holders; } }
+
     #region Scetion Work Property
     [field: SerializeField] Work Work_Trash { get; set; } = null;
     public List<Item> Trashes { get; set; } = new List<Item>();
@@ -38,7 +40,7 @@ public class TableController : ProbController, ITipBox
         _trashRoot.SetParent(transform);
         _trashRoot.localPosition = Vector3.zero;
 
-        ProbType = Define.ProbType.Table;
+        ProbType = Define.ProbType.Table_2;
         State = Define.State.Idle;
 
         #region Scetion Work Init
@@ -84,6 +86,11 @@ public class TableController : ProbController, ITipBox
 
         TableController table = prob as TableController;
         if (table == null)
+        {
+            return false;
+        }
+
+        if(prob.State != Define.State.Idle)
         {
             return false;
         }

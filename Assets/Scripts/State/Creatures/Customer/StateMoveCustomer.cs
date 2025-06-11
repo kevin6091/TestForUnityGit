@@ -28,7 +28,8 @@ public class StateMoveCustomer : StateCustomer
         //  Context.RotateToTarget();
         Context.UpdateArm();
 
-        if (Context.IsReachedTarget())
+        if (Context.IsReachedTarget()||
+            Context.Agent.isStopped == true)
         {
             Context.State = Define.State.Idle;
             Context.Events[CustomerController.EventType.TargetReached]?.Invoke();

@@ -1,29 +1,75 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UI_UpgradeTask : UI_World
 {
-    enum Texts
+    enum TMPs
     {
-        RemainMoneyText,
+        CostText,
     }
 
     enum Images
     {
-        FillMask,
-        MoneyIcon,
+        Icon,
         Frame,
-        BackGround,
-        ProgressMask,
+        Background,
+        Fill,
+    }
+
+    private Coroutine _sizeCoroutine = null;
+    private Vector3 _originScale = Vector3.zero;
+
+    [SerializeField]
+    private float _interactScale = 1.3f;
+
+    private const float lerpTime = 0.2f;
+
+    public int RemainMoney
+    {
+        get { return int.Parse(GetTMP((int)TMPs.CostText).text); }
+        set
+        {
+            float result = (float)value;
+            int devideTimes = 0;
+            while (result >= 1000)
+            {
+                result *= 0.001f;
+                ++devideTimes;
+            }
+
+            string text = result.ToString();
+
+            if (devideTimes == 1)
+            {
+                text += "K";
+            }
+
+            else if (devideTimes == 2)
+            {
+                text += "M";
+            }
+
+            GetTMP((int)TMPs.CostText).text = text;
+        }
+    }
+
+    public Sprite Icon
+    {
+        get { return GetImage((int)Images.Icon).sprite; }
+        set
+        {
+            GetImage((int)Images.Icon).sprite = value;
+        }
     }
 
     float _lastScaleBeginTime = 0f;
 
     public void Awake()
     {
-        Bind<Text>(typeof(Texts));
+        Bind<TextMeshProUGUI>(typeof(TMPs));
         Bind<Image>(typeof(Images));
     }
 
@@ -42,11 +88,18 @@ public class UI_UpgradeTask : UI_World
             Debug.Log("UI_UpgradeTask is not Child in UpgradeTask");
         }
 
-        upgradeTask.Progress.ProgressChangedEvents -= OnProgressChanged;
-        upgradeTask.Progress.ProgressChangedEvents += OnProgressChanged;
+        upgradeTask.Progress.OnChangedHandler -= OnProgressChanged;
+        upgradeTask.Progress.OnCompleteHandler -= OnProgressComplete;
+        upgradeTask.Progress.OnChangedHandler += OnProgressChanged;
+        upgradeTask.Progress.OnCompleteHandler += OnProgressComplete;
 
-        upgradeTask.Progress.ProgressCompleteEvents -= OnProgressComplete;
-        upgradeTask.Progress.ProgressCompleteEvents += OnProgressComplete;
+
+        upgradeTask.InteractCollider.TriggerEnterEvents -= OnTriggerEnter;
+        upgradeTask.InteractCollider.TriggerExitEvents -= OnTriggerExit;
+        upgradeTask.InteractCollider.TriggerEnterEvents += OnTriggerEnter;
+        upgradeTask.InteractCollider.TriggerExitEvents += OnTriggerExit;
+
+        _originScale = transform.localScale;
 
         transform.localPosition = transform.localPosition + Vector3.up * 0.1f;
     }
@@ -54,33 +107,49 @@ public class UI_UpgradeTask : UI_World
     private void Update()
     {
         transform.rotation = Quaternion.LookRotation(Vector3.down); 
-        transform.rotation = Quaternion.AngleAxis(-90f, Vector3.up) * transform.rotation; 
+        //  transform.rotation = Quaternion.AngleAxis(-180f, Vector3.up) * transform.rotation; 
     }
 
-    private void OnEnable()
+    private void OnEnable()         
     {
-        StartCoroutine(Co_FadeinImage((int)Images.MoneyIcon, 0.2f));
-        StartCoroutine(Co_FadeinImage((int)Images.BackGround, 0.2f));
+        StartCoroutine(Co_FadeinImage((int)Images.Icon, 0.2f));
+        StartCoroutine(Co_FadeinImage((int)Images.Background, 0.2f));
+    }
+
+    private void OnTriggerEnter(Collider collider)
+    {
+        if(_sizeCoroutine != null)
+        {
+            StopCoroutine(_sizeCoroutine);
+            _sizeCoroutine = null;
+        }
+
+        _sizeCoroutine = StartCoroutine(Util.Co_LerpLocalScale(gameObject, transform.localScale, _originScale * _interactScale, lerpTime));
+    }
+
+    private void OnTriggerExit(Collider collider)
+    {
+        if (_sizeCoroutine != null)
+        {
+            StopCoroutine(_sizeCoroutine);
+            _sizeCoroutine = null;
+        }
+
+        _sizeCoroutine = StartCoroutine(Util.Co_LerpLocalScale(gameObject, transform.localScale, _originScale, lerpTime));
     }
 
     private void OnProgressChanged(Progress progress)
     {
-        Image maskImage = GetImage((int)Images.ProgressMask);
+        Image maskImage = GetImage((int)Images.Fill);
         maskImage.fillAmount = progress.ProgressRatio;
 
-        Text valueText = GetText((int)Texts.RemainMoneyText);
+        TextMeshProUGUI valueText = GetTMP((int)TMPs.CostText);
         valueText.text = $"{progress.MaxProgress - progress.CurProgress}$";            
-
-        if (_lastScaleBeginTime + 0.1f <= Time.time)
-        {
-            _lastScaleBeginTime = Time.time;
-            StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, transform.localScale, transform.localScale * 1.1f, transform.localScale, 0.1f));
-        }
     }
 
     private void OnProgressComplete(Progress progress)
     {
-        StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, transform.localScale, transform.localScale * 1.3f, Vector3.zero, 0.5f));
-        Managers.Resource.Destroy(transform.parent.gameObject, 0.5f);
+        StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, transform.localScale, transform.localScale * 1.3f, Vector3.zero, lerpTime));
+        Managers.Resource.Destroy(transform.parent.gameObject, lerpTime);
     }
 }

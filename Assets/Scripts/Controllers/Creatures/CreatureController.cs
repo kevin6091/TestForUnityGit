@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem.HID;
 
 //  3D 오브젝트
 //  리깅할 오브젝트 => 캐릭터
@@ -34,18 +36,24 @@ public abstract class CreatureController : MonoBehaviour
 
 
     public Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();
-    private void Awake()
-    {
-        for (int i = 0; i < (int)EventType.END; ++i)
-        {
-            Events.Add((EventType)i, null);
-        }
-    }
 
     public Define.State State
     {
         get { return _stateMachine.CurStateType(); }
         set { _stateMachine.ChangeState(value); }
+    }
+    protected virtual void Awake()
+    {
+        for (int i = 0; i < (int)EventType.END; ++i)
+        {
+            Events.Add((EventType)i, null);
+        }
+
+        StateMachine = new StateMachine();
+        Anim = GetComponent<Animator>();
+        Agent = gameObject.GetOrAddComponent<NavMeshAgent>();
+        Target = gameObject.GetOrAddComponent<TargetHolder>();
+        Stat = gameObject.GetOrAddComponent<Stat>();
     }
 
     private void Start()
@@ -61,11 +69,8 @@ public abstract class CreatureController : MonoBehaviour
 
     public virtual void Init()
     {
-        StateMachine = new StateMachine();
-        Anim = GetComponent<Animator>();
-        Agent = gameObject.GetOrAddComponent<NavMeshAgent>();
-        Target = gameObject.GetOrAddComponent<TargetHolder>();
-        Stat = gameObject.GetOrAddComponent<Stat>();
+        Managers.Event.Unsubscribe(Define.Events.NavMeshChanged, OnNavMeshChanged);
+        Managers.Event.Subscribe(Define.Events.NavMeshChanged, OnNavMeshChanged);
 
         Agent.acceleration = 100f;
         Agent.radius = 0.01f;
@@ -143,6 +148,14 @@ public abstract class CreatureController : MonoBehaviour
     //    }
     //}
 
+    private void OnNavMeshChanged()
+    {
+        if(State == Define.State.Move)
+        {
+            SetDestinationToTarget();
+        }
+    }
+
     public void SetDestinationToTarget()
     {
         if (Agent == null ||
@@ -151,7 +164,14 @@ public abstract class CreatureController : MonoBehaviour
             return;
         }
 
-        Agent.SetDestination(targetPos);
+        if(NavMesh.SamplePosition(targetPos, out NavMeshHit hit, Mathf.Max(Target.Range, 0.1f), NavMesh.AllAreas) == false)
+        {
+            return;
+        }
+
+        Target.Offset += hit.position - targetPos;
+
+        Agent.SetDestination(hit.position);
     }
 
     public void ResetPath()

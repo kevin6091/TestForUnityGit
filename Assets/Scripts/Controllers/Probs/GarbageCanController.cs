@@ -5,12 +5,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Unity.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 class GarbageCanController : ProbController
 {
     [SerializeField]
     private Transform _targetTransform = null;
+
+    private InteractCollider _interactCollider = null;
 
     private int _interactCnt = 0;
     private int interactCnt
@@ -52,6 +55,13 @@ class GarbageCanController : ProbController
         base.Init();
 
         Anim = transform.GetComponentInChildren<Animator>();
+        _interactCollider = GetComponentInChildren<InteractCollider>();
+
+        _interactCollider.TriggerEnterEvents -= OnTriggerEnter;
+        _interactCollider.TriggerEnterEvents += OnTriggerEnter;
+
+        _interactCollider.TriggerExitEvents -= OnTriggerExit;
+        _interactCollider.TriggerExitEvents += OnTriggerExit;
 
         ProbType = Define.ProbType.GarbageCan;
 

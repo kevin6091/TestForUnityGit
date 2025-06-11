@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Rendering;
 using UnityEngine;
 
 public class ItemManager : BaseManager
 {
     Dictionary<GameObject, Item> Items { get; set; } = new Dictionary<GameObject, Item>();
+    private Dictionary<Define.ItemType, Bounds> _bounds { get; set; } = new Dictionary<Define.ItemType, Bounds>();
 
     public override void Init()
     {
@@ -13,6 +15,7 @@ public class ItemManager : BaseManager
     public override void Clear()
     {
         Items.Clear();
+        _bounds.Clear();
     }
 
     public Define.ItemType GetType(GameObject itemObject)
@@ -24,6 +27,38 @@ public class ItemManager : BaseManager
         }
 
         return item.ItemType;
+    }
+
+    //  Return Local Bounds
+    public Bounds GetLocalBounds(Define.ItemType type)
+    {
+        if(_bounds.TryGetValue(type, out Bounds bounds) == false)
+        {
+            Debug.Log("Bounds not included : ItemManager");
+            return new Bounds();
+        }
+
+        return bounds;
+    }
+
+    //  Return Local Bounds
+    public Bounds GetLocalBounds(GameObject itemObject)
+    {
+        return GetLocalBounds(GetType(itemObject));
+    }
+
+    //  Return World Bounds
+    public Bounds GetWorldBounds(GameObject itemObject)
+    {
+        Bounds localBounds = GetLocalBounds(GetType(itemObject));
+
+        Vector3 worldMin = itemObject.transform.TransformPoint(localBounds.min);
+        Vector3 worldMax = itemObject.transform.TransformPoint(localBounds.max);
+
+        Bounds worldBounds = new Bounds();
+        worldBounds.SetMinMax(worldMin, worldMax);
+
+        return worldBounds;
     }
 
     public Item GetItem(GameObject itemObject)
@@ -45,6 +80,11 @@ public class ItemManager : BaseManager
         if (gameObject != null)
         {
             item = gameObject.GetComponent<Item>();
+        }
+
+        if (_bounds.TryGetValue(type, out Bounds bounds) == false)
+        {
+            AddBounds(gameObject, type);
         }
 
         if (item != null)
@@ -86,5 +126,24 @@ public class ItemManager : BaseManager
 
         Items.Remove(gameObject);
         Managers.Resource.Destroy(gameObject, time);
+    }
+
+    private void AddBounds(GameObject gameObject, Define.ItemType type)
+    {
+        MeshRenderer[] renderers = gameObject.transform.GetComponentsInChildren<MeshRenderer>();
+        Bounds combindWorldBounds = new Bounds();
+        foreach (MeshRenderer renderer in renderers)
+        {
+            Bounds curBounds = renderer.bounds;
+            combindWorldBounds.Encapsulate(curBounds);
+        }
+
+        Vector3 localMin = gameObject.transform.InverseTransformPoint(combindWorldBounds.min);
+        Vector3 localMax = gameObject.transform.InverseTransformPoint(combindWorldBounds.max);
+
+        Bounds localBounds = new Bounds();
+        localBounds.SetMinMax(localMin, localMax);
+
+        _bounds.Add(type, localBounds);
     }
 }

@@ -44,7 +44,7 @@ public class WaitingLing_Stand_DT : MonoBehaviour
         vehicle.WaitingLineIndex = Line.Count - 1; // Index를 설정해준다.
 
         // vehicle의 Needs를 설정한다. - 랜덤
-        vehicle.Needs = new Needs(Define.ItemType.Pizza, UnityEngine.Random.Range(1, 5));
+        vehicle.Needs = new Needs(Define.ItemType.Apple, UnityEngine.Random.Range(1, 5));
         StartCoroutine(EnqueueMoveRoutine(vehicle));
     }
 

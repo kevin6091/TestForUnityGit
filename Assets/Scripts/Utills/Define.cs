@@ -30,18 +30,24 @@ namespace Define
     public enum ItemType
     {
         Pizza,
+        Apple,
         Trash,
         Money,
+        Wood,
         END,
     }
 
     public enum ProbType
     {
         Stand,
-        Table,
+        Table_2,
+        Table_3,
         Generator,
+        AppleTree,
+        FireWood,
         GarbageCan,
         Vehicle,
+        Bridge,
         END,
     }
 
@@ -122,6 +128,7 @@ namespace Define
     public enum CameraMode
     {
         QuarterView,
+        QuarterView_Focus,
         TopView,
         Free,
     }
@@ -143,7 +150,11 @@ namespace Define
         GemGain,
         CustomerUsePhone,
         CustomerUsePhoneEnter,
+        MissionBegin,
+        MissionComplete,
         UpgradeInfra,
+        BuildBridge,
+        NavMeshChanged,
         END,
     }
 }

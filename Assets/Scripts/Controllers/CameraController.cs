@@ -1,3 +1,4 @@
+using Define;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,18 +10,28 @@ public class CameraController : MonoBehaviour
     [SerializeField] Vector3 _delta = new Vector3(100f, 100f, 100f);
     [SerializeField] GameObject _player = null;
 
+    Coroutine _focusHandle = null;
+
     Camera _camera;
     Coroutine _coInterpolateFov;
     float _fov;
     void Start()
     {
-        Managers.Input.Actions[(Define.InputEvent.KeyEvent, Define.InputType.Down)] -= OnKeyboard;
-        Managers.Input.Actions[(Define.InputEvent.KeyEvent, Define.InputType.Down)] += OnKeyboard;
-
         _camera = GetComponent<Camera>();
         if (null == _camera)
         {
             Debug.Log("Camera is Null : CameraController");
+        }
+
+        if(_player == null)
+        {
+            GameScene scene = Managers.Scene.CurrentScene as GameScene;
+            if (scene != null)
+            {
+                _player = scene.GamePlayer.gameObject;
+                transform.position = _player.transform.position + _delta;
+                transform.LookAt(_player.transform);
+            }
         }
     }
 
@@ -54,65 +65,87 @@ public class CameraController : MonoBehaviour
         }
     }
 
-    public void SetQuaterView(Vector3 delta)
+    public void SetFocus(float targetSize, List<Transform> targetTransforms, float lerpTime, float restTime, float returnTime)
     {
+        if (_focusHandle != null)
+        {
+            return;
+        }
 
+        _focusHandle = StartCoroutine(Co_FocusTarget(targetSize, targetTransforms, lerpTime, restTime, returnTime));
     }
 
-    void OnKeyboard(object[] objects)
+    public IEnumerator Co_FocusTarget(float targetSize, List<Transform> targetTransforms, float lerpTime, float restTime, float returnTime)
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            if (_coInterpolateFov != null)
-            {
-                StopCoroutine(_coInterpolateFov);
-                _coInterpolateFov = null;
-            }
+        Define.CameraMode startMode = _mode;
+        _mode = Define.CameraMode.QuarterView_Focus;
+        float originSize = _camera.orthographicSize;
 
-            _coInterpolateFov = StartCoroutine(Co_InterpolateFov(90f, 0.5f));
+
+        StartCoroutine(Co_LerpSize(targetSize, lerpTime));
+        foreach (Transform targetTransform in targetTransforms)
+        {
+            yield return StartCoroutine(Co_LerpToTarget(targetTransform, lerpTime));
+            yield return new WaitForSeconds(restTime);
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            if (_coInterpolateFov != null)
-            {
-                StopCoroutine(_coInterpolateFov);
-                _coInterpolateFov = null;
-            }
+        StartCoroutine(Co_LerpToTarget(_player.transform, returnTime));
+        yield return StartCoroutine(Co_LerpSize(originSize, returnTime));
 
-            _coInterpolateFov = StartCoroutine(Co_InterpolateFov(30f, 0.5f));
-        }
+        _mode = startMode;
+        _focusHandle = null;
 
-        if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            if (_coInterpolateFov != null)
-            {
-                StopCoroutine(_coInterpolateFov);
-                _coInterpolateFov = null;
-            }
-
-            _coInterpolateFov = StartCoroutine(Co_InterpolateFov(60f, 0.5f));
-        }
+        yield break;
     }
 
-    IEnumerator Co_InterpolateFov(float targetFov, float time)
+    private IEnumerator Co_LerpSize(float targetSize, float time)
     {
-
+        float originSize = _camera.orthographicSize;
         float accTime = 0f;
-        float startFov = _camera.fieldOfView;
+        float timeInv = 1f / time;
 
-        while (accTime < time)
+        while (true)
         {
             accTime += Time.deltaTime;
-            float ratio = Mathf.Min(accTime / time, 1f);
+            float ratio = Mathf.Clamp(accTime * timeInv, 0f, 1f);
 
-            float curFov = Mathf.Lerp(startFov, targetFov, ratio);
-            _camera.fieldOfView = curFov;
+            _camera.orthographicSize = Mathf.Lerp(originSize, targetSize, ratio);
+
+            if (ratio >= 1f)
+            {
+                yield break;
+            }
 
             yield return null;
         }
+    }
 
-        _coInterpolateFov = null;
-        yield break;
+    private IEnumerator Co_LerpToTarget(Transform target, float time)
+    {
+        Vector3 startPos = transform.position;
+        Quaternion startQuat = transform.rotation;
+
+        float accTime = 0f;
+        float timeInv = 1f / time;
+
+        while (true)
+        {
+            accTime += Time.deltaTime;
+            float ratio = Mathf.Clamp(accTime * timeInv, 0f, 1f);
+
+            Vector3 curPos = Vector3.Lerp(startPos, target.transform.position + _delta, ratio);
+            Vector3 direction = (target.transform.position - curPos).normalized;
+            Quaternion curRotation = Quaternion.Slerp(startQuat, Quaternion.LookRotation(direction), ratio);
+
+            transform.position = curPos;
+            transform.rotation = curRotation;
+
+            if (ratio >= 1f)
+            {
+                yield break;
+            }
+
+            yield return null;
+        }
     }
 }

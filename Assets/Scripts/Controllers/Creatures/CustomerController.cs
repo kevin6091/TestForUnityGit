@@ -41,20 +41,25 @@ public class CustomerController : CreatureController
     private InteractCollider _interactCollider = null;
     public InteractCollider InteractCollider { get { return _interactCollider; } private set { _interactCollider = value; } }
 
-    public override void Init()
+    protected override void Awake()
     {
-        base.Init();
+        base.Awake();
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
         Stacker = GetComponentInChildren<Stacker>();
 
-        Needs = new Needs(Define.ItemType.Pizza, UnityEngine.Random.Range(3, 5));
+        Needs = new Needs(Define.ItemType.Apple, UnityEngine.Random.Range(3, 5));
 
         StateMachine.RegisterState<StateIdleCustomer>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMoveCustomer>(Define.State.Move, this);
         StateMachine.RegisterState<StateEatCustomer>(Define.State.Eat, this);
         StateMachine.RegisterState<StateUsePhoneCustomer>(Define.State.UsePhone, this);
         StateMachine.RegisterState<StateAngryCustomer>(Define.State.Angry, this);
+    }
+
+    public override void Init()
+    {
+        base.Init();
 
         Stacker.pushEvent -= OnStackerPush;
         Stacker.pushEvent += OnStackerPush;
@@ -124,7 +129,7 @@ public class CustomerController : CreatureController
 
         while(true)
         {
-            ProbController nearestProb = Managers.Prob.GetNearestProb(Define.ProbType.Table, transform.position, TableController.HasEmptySeat);
+            ProbController nearestProb = Managers.Prob.GetNearestProb(Define.ProbType.Table_2, transform.position, TableController.HasEmptySeat);
             if(nearestProb != null)
             {
                 TableController table = nearestProb as TableController;
@@ -183,7 +188,7 @@ public class CustomerController : CreatureController
                 {
                     ProbController nearestStand = Managers.Prob.GetNearestProb(Define.ProbType.Stand, transform.position);
                     (nearestStand as StandController).WaitingLine.Enqueue(this);
-                    Needs = new Needs(Define.ItemType.Pizza, UnityEngine.Random.Range(3, 5));
+                    Needs = new Needs(Define.ItemType.Apple, UnityEngine.Random.Range(3, 5));
                     emptySeat.HoldObject = null;
                     yield break;
                 }

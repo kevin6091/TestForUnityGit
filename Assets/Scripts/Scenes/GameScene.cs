@@ -1,12 +1,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameScene : BaseScene
 {
     public PlayerController GamePlayer { get; private set; } = null;
+    public UI_GameScene SceneUI { get; private set; } = null;
 
     public Action WorldEvents { get; set; } = null;
 
@@ -26,8 +28,11 @@ public class GameScene : BaseScene
 
         Managers.PlayData.SetAutoSave(true, 30f);
         Managers.UI.ShowSceneUI<UI_GameScene>();
-        Managers.Data.OnUpgradeHandler -= OnUpgrade;
-        Managers.Data.OnUpgradeHandler += OnUpgrade;
+        Managers.UI.ShowSceneUI<UI_Joystick>("UI_Joystick");
+        Managers.Upgrade.OnUpgradeHandler -= OnUpgrade;
+        Managers.Upgrade.OnUpgradeHandler += OnUpgrade;
+
+        SceneUI = GameObject.FindAnyObjectByType<UI_GameScene>();
 
         int numEmployee = Managers.PlayData.UpgradeData.EmployeeCountLevel;
         for(int i = 0; i < numEmployee; ++i)
@@ -103,9 +108,11 @@ public class GameScene : BaseScene
         //#endregion
 
         #region Customer
-        for (int i = 0; i < 30; ++i)
+        GameObject entryPoint = GameObject.Find("@EntryPoint");
+        for (int i = 0; i < 14; ++i)
         {
-            Vector3 pos = new Vector3(UnityEngine.Random.Range(-20f, 20f), 0f, UnityEngine.Random.Range(-20f, 20f));
+            //  Vector3 pos = new Vector3(UnityEngine.Random.Range(-20f, 20f), 0f, UnityEngine.Random.Range(-20f, 20f));
+            Vector3 pos = entryPoint.transform.position;
             GameObject go = Managers.Customer.Create(pos);
             customerObjects.Add(go);
         }
@@ -123,9 +130,9 @@ public class GameScene : BaseScene
     {
         yield return null;
 
-        for (int i = 0; i < customerObjects.Count; ++i)
+        while (customerObjects.Count > 0)
         {
-            GameObject go = customerObjects[i];
+            GameObject go = customerObjects.First<GameObject>();
             CustomerController customer = go.GetComponent<CustomerController>();
             StandController nearestStand = Managers.Prob.GetNearestProb(Define.ProbType.Stand, go.transform.position) as StandController;
 
@@ -139,6 +146,7 @@ public class GameScene : BaseScene
                 else
                 {
                     nearestStand.WaitingLine.Enqueue(customer);
+                    customerObjects.Remove(go);
                 }
             }
 

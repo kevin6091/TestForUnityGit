@@ -15,13 +15,25 @@ public class WorkMediator : BaseManager
 
             while (work.gameObject.activeInHierarchy == false)
             {
-                work = Managers.Work.DeQueueToWorks;
+                work = Managers.Work.TryPeekToWorks;
+                if(work != null)
+                {
+                    work = Managers.Work.DeQueueToWorks;
+                }
+                else
+                {
+                    break;
+                }
             }
 
-            employee = Managers.Employee.DeQueueEmployees;
+            if(work != null)
+            {
+                employee = Managers.Employee.DeQueueEmployees;
 
-            // 알바를 Work로 이동시키는 코루틴 실행
-            CoroutineHelper.MyStartCoroutine(work, work.Co_PrepareWorkRoutine(employee), false);
+                // 알바를 Work로 이동시키는 코루틴 실행
+                CoroutineHelper.MyStartCoroutine(work, work.Co_PrepareWorkRoutine(employee), false);
+            }
+
         }
     }
 }

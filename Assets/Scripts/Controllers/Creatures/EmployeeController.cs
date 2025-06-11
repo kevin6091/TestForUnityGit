@@ -8,9 +8,9 @@ public class EmployeeController : CreatureController
 
     public Stacker Stacker { get; private set; } = null;
 
-    public override void Init()
+    protected override void Awake()
     {
-        base.Init(); 
+        base.Awake();
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
         Stacker = GetComponentInChildren<Stacker>();
@@ -19,6 +19,11 @@ public class EmployeeController : CreatureController
         StateMachine.RegisterState<StateIdleEmployee>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMoveEmployee>(Define.State.Move, this);
         StateMachine.RegisterState<StateInteractEmployee>(Define.State.Interact, this);
+    }
+
+    public override void Init()
+    {
+        base.Init(); 
 
         State = Define.State.Idle;
 
@@ -42,8 +47,8 @@ public class EmployeeController : CreatureController
         Stacker.MaxSize = Stat.MaxStackSize;
         Agent.speed = Stat.MoveSpeed;
 
-        Managers.Data.OnUpgradeHandler -= OnUpgrade;
-        Managers.Data.OnUpgradeHandler += OnUpgrade;
+        Managers.Upgrade.OnUpgradeHandler -= OnUpgrade;
+        Managers.Upgrade.OnUpgradeHandler += OnUpgrade;
     }
 
     public void OnUpgrade(Define.UpgradeType type, int level)
