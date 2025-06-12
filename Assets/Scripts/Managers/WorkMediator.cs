@@ -9,23 +9,22 @@ public class WorkMediator : BaseManager
         Work work = Managers.Work.TryPeekToWorks;
         EmployeeController employee = Managers.Employee.TryPeekEmployees;
 
+        while (work != null && work.gameObject.activeInHierarchy == false)
+        {
+            if(Managers.Work.TryPeekToWorks != null)
+            {
+                work = Managers.Work.DeQueueToWorks;
+            }
+            else
+            {
+                break;
+            }
+        }
+
         if (work != null && employee != null)
         {
             work = Managers.Work.DeQueueToWorks;
-
-            while (work.gameObject.activeInHierarchy == false)
-            {
-                work = Managers.Work.TryPeekToWorks;
-                if(work != null)
-                {
-                    work = Managers.Work.DeQueueToWorks;
-                }
-                else
-                {
-                    break;
-                }
-            }
-
+         
             if(work != null)
             {
                 employee = Managers.Employee.DeQueueEmployees;
@@ -33,7 +32,6 @@ public class WorkMediator : BaseManager
                 // 알바를 Work로 이동시키는 코루틴 실행
                 CoroutineHelper.MyStartCoroutine(work, work.Co_PrepareWorkRoutine(employee), false);
             }
-
         }
     }
 }

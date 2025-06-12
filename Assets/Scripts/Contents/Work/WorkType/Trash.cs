@@ -35,7 +35,6 @@ public class Trash : Work
             yield return new WaitForSeconds(0.1f);
         }
 
-        tableController.State = Define.State.Idle;
         AddWork();
 
         if(employee.Stacker.IsEmpty == false)
