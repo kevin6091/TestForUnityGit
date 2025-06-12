@@ -20,12 +20,20 @@ public class TargetHolder : MonoBehaviour
         set { _targetobj = value; Events[EventType.TargetChanged]?.Invoke(); } 
     }
 
+    [SerializeField]
     Vector3 _offset = Vector3.zero;
     public Vector3 Offset 
     { 
         get { return _offset; } 
         set { _offset = value; Events[EventType.TargetChanged]?.Invoke(); } 
     }
+
+    public Vector3 OffsetAddNonTrigger
+    {
+        get { return _offset; }
+        set { _offset = value; }
+    }
+
     public float Range { get; set; } = 0.0f;
 
     public Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();

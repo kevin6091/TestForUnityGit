@@ -86,7 +86,7 @@ public class ProbManager : BaseManager
     {
         if (type == Define.ProbType.END)
         {
-            Debug.Log($"Non Setup ProbType, {controller.gameObject.name}");
+            Debug.Log($"Non Setup ProbType, {controller.gameObject.name}"); 
             return;
         }
 

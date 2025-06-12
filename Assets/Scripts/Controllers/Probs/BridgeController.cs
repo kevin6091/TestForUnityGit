@@ -9,10 +9,16 @@ public class BridgeController : ProbController
 
     Needs UpgradeTaskNeeds { get; set; } = null;
 
+    protected override void Awake()
+    {
+        base.Awake();
+
+        ProbType = Define.ProbType.Bridge;
+    }
+
     public override void Init()
     {
         base.Init();
-        ProbType = Define.ProbType.Bridge;
 
         Managers.Event.TriggerEvent(Define.Events.BuildBridge);
     }
