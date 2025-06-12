@@ -11,6 +11,7 @@ public abstract class ProbController : MonoBehaviour
 {
     enum EventType
     {
+        Build,
         END,
     }
 
@@ -32,6 +33,11 @@ public abstract class ProbController : MonoBehaviour
 
     protected virtual void Awake()
     {
+        for (int i = 0; i < (int)EventType.END; ++i)
+        {
+            Events.Add((EventType)i, null);
+        }
+
         SyncWorldUpgrade();
         CreateObstacle();
     }
@@ -50,11 +56,6 @@ public abstract class ProbController : MonoBehaviour
     public virtual void Init()
     {
         StateMachine = new StateMachine();
-
-        for (int i = 0; i < (int)EventType.END; ++i)
-        {
-            Events.Add((EventType)i, null);
-        }
     }
 
     public virtual void LateInit()
@@ -170,8 +171,14 @@ public abstract class ProbController : MonoBehaviour
     {
         gameObject.SetActive(true);
 
+        const float lerpToTargetTime = 0.3f;
+        const float restTargetTime = 1f;
+        const float returnTime = 0.3f;
+
         StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, Vector3.zero, transform.localScale * 1.3f, transform.localScale, 0.5f));
-        Camera.main.GetComponent<CameraController>().SetFocus(6f, new List<Transform> { transform }, 0.3f, 1f, 0.3f);
+        Camera.main.GetComponent<CameraController>().SetFocus(6f, new List<Transform> { transform }, lerpToTargetTime, restTargetTime, returnTime);
+
+        Events[EventType.Build]?.Invoke();
 
         progress.OnCompleteHandler -= OnProgressComplete;
         progress.ProgressDecorator -= ProgressDeco;

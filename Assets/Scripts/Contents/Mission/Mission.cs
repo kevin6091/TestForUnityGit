@@ -77,9 +77,15 @@ public class Mission : MonoBehaviour
 
     public void Enter()
     {
+        StartCoroutine(Co_EnterSequence());
+    }
+
+    public IEnumerator Co_EnterSequence()
+    {
         //  Focus
         CameraController camera = Camera.main.GetComponent<CameraController>();
 
+        yield return new WaitUntil(() => camera.Mode == Define.CameraMode.QuarterView);
         List<Transform> targets = new List<Transform>();
         foreach (GameObject go in _targetObjects)
         {

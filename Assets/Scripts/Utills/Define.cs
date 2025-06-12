@@ -152,6 +152,7 @@ namespace Define
         CustomerUsePhoneEnter,
         MissionBegin,
         MissionComplete,
+        OpeningBusiness,
         UpgradeInfra,
         BuildBridge,
         NavMeshChanged,

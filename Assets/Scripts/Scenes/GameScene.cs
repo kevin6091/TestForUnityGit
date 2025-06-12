@@ -22,7 +22,6 @@ public class GameScene : BaseScene
         //  Todo : Refactoring
         //  TestZone
         TestInit();
-        StartCoroutine(Co_TestMoveToStand());
 
         GamePlayer = GameObject.Find("Player").GetComponent<PlayerController>();
 
@@ -31,11 +30,13 @@ public class GameScene : BaseScene
         Managers.UI.ShowSceneUI<UI_Joystick>("UI_Joystick");
         Managers.Upgrade.OnUpgradeHandler -= OnUpgrade;
         Managers.Upgrade.OnUpgradeHandler += OnUpgrade;
+        Managers.Event.Unsubscribe(Define.Events.OpeningBusiness, OnOpeningBusiness);
+        Managers.Event.Subscribe(Define.Events.OpeningBusiness, OnOpeningBusiness);
 
         SceneUI = GameObject.FindAnyObjectByType<UI_GameScene>();
 
-        int numEmployee = Managers.PlayData.UpgradeData.EmployeeCountLevel;
-        for(int i = 0; i < numEmployee; ++i)
+        int numEmployee = Managers.PlayData.UpgradeData.EmployeeCountLevel - 1;
+        for (int i = 0; i < numEmployee; ++i)
         {
             Managers.Employee.GenerateEmployee();
         }
@@ -126,9 +127,14 @@ public class GameScene : BaseScene
         #endregion
     }
 
+    public void OnOpeningBusiness()
+    {
+        StartCoroutine(Co_TestMoveToStand());
+    }
+
     public IEnumerator Co_TestMoveToStand()
     {
-        yield return null;
+        yield return new WaitForSeconds(2f);
 
         while (customerObjects.Count > 0)
         {
@@ -174,7 +180,7 @@ public class GameScene : BaseScene
 
     private void OnUpgrade(Define.UpgradeType type, int level)
     {
-        switch(type)
+        switch (type)
         {
             case Define.UpgradeType.EmployeeCountUpgrade:
                 Managers.Employee.GenerateEmployee();

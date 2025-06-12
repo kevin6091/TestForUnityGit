@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class MissionCondition_Get : MissionCondition
 {
-    [SerializeField] PlayerController _player = null;
+    [SerializeField] Stacker _stacker = null;
     [SerializeField] int _numGet = 0;
     [SerializeField] Define.ItemType _type = Define.ItemType.END;
 
@@ -17,17 +17,12 @@ public class MissionCondition_Get : MissionCondition
 
     private void Start()
     {
-        if(_player != null)
-        {
-            _player = (Managers.Scene.CurrentScene as GameScene).GamePlayer;
-        }
-
-        _player.Stacker.pushEvent += OnPushedPlayerStacker;
+        _stacker.pushEvent += OnPushedPlayerStacker;
     }
 
     private void OnPushedPlayerStacker()
     {
-        if(_player.Stacker.ItemType != _needs.NeedType)
+        if(_stacker.ItemType != _needs.NeedType)
         {
             return;
         }

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Mission_CompleteTask : MissionCondition
+public class MissionCondition_CompleteTask : MissionCondition
 {
     [SerializeField] UpgradeTask _upgradeTask = null;
 
@@ -10,7 +10,7 @@ public class Mission_CompleteTask : MissionCondition
     {
         if(_upgradeTask == null)
         {
-            Debug.Log("NonSetup UpgradeTask : Mission_CompleteTask");
+            Debug.Log("NonSetup UpgradeTask : MissionCondition_CompleteTask");
             Complete(this);
         }
 

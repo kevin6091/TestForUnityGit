@@ -158,7 +158,7 @@ public class WaitingLine : MonoBehaviour
 
     private void OnTopCreatureReached()
     {
-        if (_lineCreatures.First.Value.Target.Offset == Vector3.zero)
+        if (_lineCreatures.First.Value.Target.Offset.magnitude < _offset.magnitude)
         {
             topReachedEvents?.Invoke();
         }

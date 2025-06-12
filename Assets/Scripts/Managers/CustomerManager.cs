@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class CustomerManager : BaseManager
 {
@@ -23,9 +24,22 @@ public class CustomerManager : BaseManager
     public GameObject Create(Vector3 startPos)
     {
         GameObject customer = Create();
+
+        NavMeshAgent agent = customer.GetComponent<NavMeshAgent>();
+
+        if(agent != null)
+        {
+            agent.enabled = false;
+        }
+
         if(customer != null)
         {
             customer.transform.position = startPos;
+        }
+
+        if (agent != null)
+        {
+            agent.enabled = true;
         }
 
         return customer;

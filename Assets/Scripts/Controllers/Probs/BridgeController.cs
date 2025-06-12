@@ -15,7 +15,6 @@ public class BridgeController : ProbController
         ProbType = Define.ProbType.Bridge;
 
         Managers.Event.TriggerEvent(Define.Events.BuildBridge);
-
     }
 
     protected override void InitUpgradeTask(UpgradeTask upgradeTask)

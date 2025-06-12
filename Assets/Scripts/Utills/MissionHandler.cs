@@ -17,6 +17,9 @@ public class MissionHandler : MonoBehaviour
     [SerializeField]
     List<Mission> _missions;
 
+    [SerializeField]
+    float _delayEnter = 0f;
+
     private void Start()
     {
         GameObject missionsObj = GameObject.Find("@Missions");
@@ -29,17 +32,17 @@ public class MissionHandler : MonoBehaviour
         Mission[] missions = missionsObj.transform.GetComponentsInChildren<Mission>();
         _missions = new List<Mission>(missions);
 
-        StartCoroutine(Co_DelayedEnter(2f));
+        Mission firstMission = _missions.Find((mission) => mission.IsRequireMissionsComplete);
+        StartCoroutine(Co_DelayedEnter(firstMission, _delayEnter));
     }
 
-    private IEnumerator Co_DelayedEnter(float time)
+    private IEnumerator Co_DelayedEnter(Mission mission, float time)
     {
         yield return new WaitForSeconds(time);
 
-        Mission firstMission = _missions.Find((mission) => mission.IsRequireMissionsComplete);
-        firstMission.OnCompleteHandler -= OnComplete;
-        firstMission.OnCompleteHandler += OnComplete;
-        firstMission.Enter();
+        mission.OnCompleteHandler -= OnComplete;
+        mission.OnCompleteHandler += OnComplete;
+        mission.Enter();
     }
 
     private void OnComplete(Mission completeMission)
@@ -51,9 +54,7 @@ public class MissionHandler : MonoBehaviour
         {
             if (mission.IsRequireMissionsComplete == true)
             {
-                mission.Enter();
-                mission.OnCompleteHandler -= OnComplete;
-                mission.OnCompleteHandler += OnComplete;
+                StartCoroutine(Co_DelayedEnter(mission, _delayEnter));
             }
         }
 

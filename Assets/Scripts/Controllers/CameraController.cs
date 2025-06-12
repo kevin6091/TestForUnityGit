@@ -10,6 +10,8 @@ public class CameraController : MonoBehaviour
     [SerializeField] Vector3 _delta = new Vector3(100f, 100f, 100f);
     [SerializeField] GameObject _player = null;
 
+    public Define.CameraMode Mode { get { return _mode; } }
+
     Coroutine _focusHandle = null;
 
     Camera _camera;

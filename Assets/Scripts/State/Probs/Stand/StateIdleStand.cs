@@ -20,6 +20,8 @@ public class StateIdleStand : StateStand
 
         Context.WaitingLine.topReachedEvents -= OnTopCustomerReached;
         Context.WaitingLine.topReachedEvents += OnTopCustomerReached;
+
+        Managers.Event.TriggerEvent(Define.Events.OpeningBusiness);
     }
 
     public override void Execute()

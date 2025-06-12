@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32af93d78b878164d98154f45cf7d666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _progress: {fileID: 879507396416581413}
 --- !u!114 &879507396416581413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160,6 +161,10 @@ PrefabInstance:
     - target: {fileID: 1792977803190574254, guid: 47527e267a65d0e47976d94ff014cf34, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6170010488760737725, guid: 47527e267a65d0e47976d94ff014cf34, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6714215338489384981, guid: 47527e267a65d0e47976d94ff014cf34, type: 3}
       propertyPath: m_Name
