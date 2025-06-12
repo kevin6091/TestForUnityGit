@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1878473439579223957}
   - component: {fileID: 2908160404465040745}
-  - component: {fileID: 372319273303169998}
   - component: {fileID: 3920013480383036530}
   m_Layer: 0
   m_Name: GarbageCan
@@ -53,19 +52,6 @@ MonoBehaviour:
   <_upgradeLevel>k__BackingField: 0
   _targetTransform: {fileID: 6826980245529595724}
   <NextWork_Trash>k__BackingField: {fileID: 2571665234991998412}
---- !u!65 &372319273303169998
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1878473439579223956}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 3, y: 1, z: 1.5}
-  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!208 &3920013480383036530
 NavMeshObstacle:
   m_ObjectHideFlags: 0
