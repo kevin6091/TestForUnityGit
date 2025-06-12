@@ -11,7 +11,6 @@ public abstract class ProbController : MonoBehaviour
 {
     enum EventType
     {
-        Build,
         END,
     }
 
@@ -33,6 +32,8 @@ public abstract class ProbController : MonoBehaviour
 
     protected virtual void Awake()
     {
+        StateMachine = new StateMachine();
+
         for (int i = 0; i < (int)EventType.END; ++i)
         {
             Events.Add((EventType)i, null);
@@ -55,7 +56,7 @@ public abstract class ProbController : MonoBehaviour
 
     public virtual void Init()
     {
-        StateMachine = new StateMachine();
+        Managers.Prob.Register(this, ProbType);
     }
 
     public virtual void LateInit()
@@ -68,8 +69,6 @@ public abstract class ProbController : MonoBehaviour
 
         Transform root = GameObject.Find("@Probs").transform;
         Transform parent = root.Find($"Prob_{ProbType.ToString()}s");
-
-        Managers.Prob.Register(this, ProbType);
 
         transform.SetParent(parent);
     }
@@ -113,15 +112,15 @@ public abstract class ProbController : MonoBehaviour
         if (_upgradeLevel == upgradeLevel + 1)
         {
             CreateUpgradeTask();
+            gameObject.SetActive(false);
         }
 
         else
         {
             Managers.Event.Unsubscribe(Define.Events.UpgradeInfra, OnUpgradeInfra);
             Managers.Event.Subscribe(Define.Events.UpgradeInfra, OnUpgradeInfra);
+            gameObject.SetActive(false);
         }
-
-        gameObject.SetActive(false);
     }
 
     private void OnUpgradeInfra()
@@ -178,13 +177,20 @@ public abstract class ProbController : MonoBehaviour
         StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, Vector3.zero, transform.localScale * 1.3f, transform.localScale, 0.5f));
         Camera.main.GetComponent<CameraController>().SetFocus(6f, new List<Transform> { transform }, lerpToTargetTime, restTargetTime, returnTime);
 
-        Events[EventType.Build]?.Invoke();
+        StartCoroutine(Co_DelayedBuild(lerpToTargetTime + restTargetTime + returnTime));
 
         progress.OnCompleteHandler -= OnProgressComplete;
         progress.ProgressDecorator -= ProgressDeco;
 
         ++Managers.PlayData.InfraData.upgradeLevel;
         Managers.Event.TriggerEvent(Define.Events.UpgradeInfra);
+    }
+
+    private IEnumerator Co_DelayedBuild(float time)
+    {
+        yield return new WaitForSeconds(time);
+
+        Managers.Prob.Register(this, ProbType);
     }
 
     protected virtual bool ProgressDeco(Progress progress)

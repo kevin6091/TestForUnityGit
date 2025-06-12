@@ -20,19 +20,17 @@ public abstract class CreatureController : MonoBehaviour
         END,
     }
 
-    [SerializeField]
-    public GameObject LockTarget { get; set; } = null;
-
     NavMeshAgent _nma = null;
     Animator _anim = null;
     public NavMeshAgent Agent { get { return _nma; } private set { _nma = value; } }
     public Animator Anim { get { return _anim; } private set { _anim = value; } }
+
+    [SerializeField]
     public TargetHolder Target { get; private set; }
     public Stat Stat { get; protected set; }
 
     protected StateMachine _stateMachine = null;
     public StateMachine StateMachine { get { return _stateMachine; } private set { _stateMachine = value; } }
-    public Define.State NextState { get; set; } = Define.State.END;
 
 
     public Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();
@@ -150,39 +148,43 @@ public abstract class CreatureController : MonoBehaviour
 
     private void OnNavMeshChanged()
     {
-        if(State == Define.State.Move)
+        if (State == Define.State.Move)
         {
             SetDestinationToTarget();
         }
     }
 
-    public void SetDestinationToTarget()
+    public bool SetDestinationToTarget()
     {
         if (Agent == null ||
             Target.Position(out Vector3 targetPos) == false)
         {
-            return;
+            return false;
         }
 
-        if(NavMesh.SamplePosition(targetPos, out NavMeshHit hit, Mathf.Max(Target.Range, 0.1f), NavMesh.AllAreas) == false)
+        if (NavMesh.SamplePosition(targetPos, out NavMeshHit hit, Mathf.Max(Target.Range, 3f), NavMesh.AllAreas) == false)
         {
-            return;
+            return false;
         }
 
-        Target.Offset += hit.position - targetPos;
+        if (Agent.SetDestination(hit.position) == false)
+        {
+            return false;
+        }
 
-        Agent.SetDestination(hit.position);
+        Target.OffsetAddNonTrigger += (hit.position - targetPos);
+        return true;
     }
 
     public void ResetPath()
     {
-        if(Agent == null)
+        if (Agent == null)
         {
             return;
         }
 
         Agent.isStopped = true;
-        Agent.ResetPath(); 
+        Agent.ResetPath();
     }
 
     public void RotateToTarget()
@@ -246,7 +248,7 @@ public abstract class CreatureController : MonoBehaviour
             Quaternion curRotation = Quaternion.Slerp(startRotation, targetRotation, ratio);
             transform.rotation = curRotation;
 
-            if(ratio >= 1f)
+            if (ratio >= 1f)
             {
                 yield break;
             }
@@ -257,7 +259,7 @@ public abstract class CreatureController : MonoBehaviour
 
     public bool IsReachedTarget()
     {
-        if(Target.DirectionXZ(out Vector3 dir))
+        if (Target.DirectionXZ(out Vector3 dir))
         {
             return dir.magnitude < Target.Range + Mathf.Epsilon;
         }
@@ -278,7 +280,7 @@ public abstract class CreatureController : MonoBehaviour
 
         if (upperBodyLayer == -1 ||
             lowerBodyLayer == -1 ||
-            baseLayer == - 1)
+            baseLayer == -1)
         {
             Debug.Log("Separate Layer name Undefined");
             return;
@@ -324,7 +326,7 @@ public abstract class CreatureController : MonoBehaviour
         float baseStartWeight = Anim.GetLayerWeight(baseLayer);
         float separateStartWeight = Anim.GetLayerWeight(upperBodyLayer);
 
-        while(true)
+        while (true)
         {
             accTime += Time.deltaTime;
             float ratio = Mathf.Min(accTime / lerpTime, 1f);
@@ -336,7 +338,7 @@ public abstract class CreatureController : MonoBehaviour
             Anim.SetLayerWeight(lowerBodyLayer, separteWeight);
             Anim.SetLayerWeight(baseLayer, baseWeight);
 
-            if(separteWeight <= Mathf.Epsilon)
+            if (separteWeight <= Mathf.Epsilon)
             {
                 Anim.SetFloat("SeparateWeight", 0f);
             }

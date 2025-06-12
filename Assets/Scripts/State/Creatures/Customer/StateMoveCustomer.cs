@@ -13,12 +13,15 @@ public class StateMoveCustomer : StateCustomer
     {
         base.Enter();
 
-        Context.CrossFadeInFixedTimeAnim("RUN", 0.2f);
-        Context.LeanStacker(Quaternion.Euler(-40f, 0f, 0f), 0.2f);
-        Context.SetDestinationToTarget();
-
         Context.Target.Events[TargetHolder.EventType.TargetChanged] -= OnTargetChanged;
         Context.Target.Events[TargetHolder.EventType.TargetChanged] += OnTargetChanged;
+
+        Context.CrossFadeInFixedTimeAnim("RUN", 0.2f);
+        Context.LeanStacker(Quaternion.Euler(-40f, 0f, 0f), 0.2f);
+        if(Context.SetDestinationToTarget() == false)
+        {
+            Context.State = Define.State.Idle;
+        }
     }
 
     public override void Execute()
