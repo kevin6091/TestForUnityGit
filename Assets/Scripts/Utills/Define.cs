@@ -44,7 +44,7 @@ namespace Define
         Table_3,
         Generator,
         AppleTree,
-        FireWood,
+        FireWoods,
         GarbageCan,
         Vehicle,
         Bridge,

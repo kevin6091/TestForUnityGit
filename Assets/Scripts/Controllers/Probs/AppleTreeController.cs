@@ -15,9 +15,11 @@ public class AppleTreeController : ProbController
     private List<ObjectHolder> _holders = new List<ObjectHolder>();
     public List<GameObject> SampleApples { get; private set; } = new List<GameObject>();
 
-    public override void Init()
+    protected override void Awake()
     {
-        base.Init();
+        base.Awake();
+
+        ProbType = Define.ProbType.AppleTree;
 
         Stacker = GetComponentInChildren<Stacker>();
         StateMachine.RegisterState<StateIdleAppleTree>(Define.State.Idle, this);
@@ -25,8 +27,13 @@ public class AppleTreeController : ProbController
 
         ObjectHolder[] holders = GetComponentsInChildren<ObjectHolder>();
         _holders = new List<ObjectHolder>(holders);
+    }
 
-        foreach (ObjectHolder holder in holders)
+    public override void Init()
+    {
+        base.Init();
+
+        foreach (ObjectHolder holder in _holders)
         {
             GameObject appleObject = Managers.Item.Create(Define.ItemType.Apple).gameObject;
             appleObject.transform.SetParent(holder.transform);
@@ -38,9 +45,6 @@ public class AppleTreeController : ProbController
         }
 
         State = Define.State.Idle;
-
-
-        ProbType = Define.ProbType.AppleTree;
 
         Stacker.MaxSize = 10;
 

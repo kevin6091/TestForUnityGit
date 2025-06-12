@@ -50,6 +50,13 @@ class GarbageCanController : ProbController
     [field: SerializeField] Work NextWork_Trash { get; set; } = null;
     #endregion
 
+    protected override void Awake()
+    {
+        base.Awake();
+
+        ProbType = Define.ProbType.GarbageCan;
+    }
+
     public override void Init()
     {
         base.Init();
@@ -63,7 +70,6 @@ class GarbageCanController : ProbController
         _interactCollider.TriggerExitEvents -= OnTriggerExit;
         _interactCollider.TriggerExitEvents += OnTriggerExit;
 
-        ProbType = Define.ProbType.GarbageCan;
 
         if (_targetTransform == null)
         {

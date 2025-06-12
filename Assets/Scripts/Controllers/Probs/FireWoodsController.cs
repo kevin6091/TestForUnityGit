@@ -14,6 +14,7 @@ public class FireWoodsController : ProbController
     {
         base.Awake();
 
+        ProbType = Define.ProbType.FireWoods;
         _interacCollider = GetComponentInChildren<InteractCollider>();
     }
 
@@ -26,7 +27,6 @@ public class FireWoodsController : ProbController
     {
         base.Init();
 
-        ProbType = Define.ProbType.FireWood;
 
         _interacCollider.TriggerEnterEvents -= OnTriggerEnter;
         _interacCollider.TriggerExitEvents -= OnTriggerExit;

@@ -24,20 +24,27 @@ public class StandController : ProbController, ITipBox
     [field: SerializeField] Work Work_Counter { get; set; } = null;
     #endregion
 
-    public override void Init()
+    protected override void Awake()
     {
-        base.Init();
+        base.Awake();
 
         Holder = GetComponentInChildren<ObjectHolder>();
         Stacker = GetComponentInChildren<Stacker>();
         WaitingLine = GetComponentInChildren<WaitingLine>();
         TipBox = GetComponentInChildren<TipBox>();
         NeedsIndicator needs = gameObject.GetOrAddComponent<NeedsIndicator>();
+
         needs.NeedsType = Define.ItemType.Apple;
 
-        StateMachine.RegisterState<StateIdleStand>(Define.State.Idle, this);
-
         ProbType = Define.ProbType.Stand;
+
+        StateMachine.RegisterState<StateIdleStand>(Define.State.Idle, this);
+    }
+
+    public override void Init()
+    {
+        base.Init();
+
         State = Define.State.Idle;
 
         WaitingLine.topReachedEvents += OnWaitingLineTopReached;

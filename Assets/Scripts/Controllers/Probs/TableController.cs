@@ -19,9 +19,9 @@ public class TableController : ProbController, ITipBox
     private Transform _trashRoot = null;
     #endregion
 
-    public override void Init()
+    protected override void Awake()
     {
-        base.Init();
+        base.Awake();
 
         ObjectHolder[] holders = transform.GetComponentsInChildren<ObjectHolder>();
         foreach (ObjectHolder holder in holders)
@@ -41,6 +41,11 @@ public class TableController : ProbController, ITipBox
         _trashRoot.localPosition = Vector3.zero;
 
         ProbType = Define.ProbType.Table_2;
+    }
+
+    public override void Init()
+    {
+        base.Init();
         State = Define.State.Idle;
 
         #region Scetion Work Init
