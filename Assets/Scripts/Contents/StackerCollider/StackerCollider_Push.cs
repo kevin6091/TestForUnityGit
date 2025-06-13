@@ -25,7 +25,7 @@ public class StackerCollider_Push : MonoBehaviour
         {
             if(_stacker == null)
             {
-                _stacker = transform.parent.GetComponentInChildren<Stacker>();
+                _stacker = transform.parent.GetComponent<Stacker>();
             }
 
             return _stacker;
