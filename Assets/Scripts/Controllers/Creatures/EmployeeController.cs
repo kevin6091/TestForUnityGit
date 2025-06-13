@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 public class EmployeeController : CreatureController
@@ -23,7 +24,7 @@ public class EmployeeController : CreatureController
 
     public override void Init()
     {
-        base.Init(); 
+        base.Init();
 
         State = Define.State.Idle;
 
@@ -53,7 +54,7 @@ public class EmployeeController : CreatureController
 
     public void OnUpgrade(Define.UpgradeType type, int level)
     {
-        switch(type)
+        switch (type)
         {
             case Define.UpgradeType.EmployeeStackingUpgrade:
                 Stat.MaxStackSize = Managers.Data.StatDict[level].maxStackSize;

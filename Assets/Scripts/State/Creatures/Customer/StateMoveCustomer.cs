@@ -35,7 +35,7 @@ public class StateMoveCustomer : StateCustomer
             Context.Agent.isStopped == true)
         {
             Context.State = Define.State.Idle;
-            Context.Events[CustomerController.EventType.TargetReached]?.Invoke();
+            Context.Events[CustomerController.EventType.TargetReached]?.Invoke(Context);
         }
     }
 

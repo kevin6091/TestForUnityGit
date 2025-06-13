@@ -61,7 +61,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _curProcess: 0
-  _maxProcess: 1
+  _maxProcess: 500
   _progressPerSec: 0.5
 --- !u!1001 &2116344717396472147
 PrefabInstance:
@@ -184,6 +184,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1204420795708883140}
     m_Modifications:
+    - target: {fileID: 1693173328444013686, guid: f2ea206000115ce48852f567bb999e08, type: 3}
+      propertyPath: m_Radius
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6402932376457027915, guid: f2ea206000115ce48852f567bb999e08, type: 3}
       propertyPath: m_Name
       value: InteractCollider
@@ -191,6 +195,18 @@ PrefabInstance:
     - target: {fileID: 7687538798496482381, guid: f2ea206000115ce48852f567bb999e08, type: 3}
       propertyPath: m_RootOrder
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7687538798496482381, guid: f2ea206000115ce48852f567bb999e08, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7687538798496482381, guid: f2ea206000115ce48852f567bb999e08, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7687538798496482381, guid: f2ea206000115ce48852f567bb999e08, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7687538798496482381, guid: f2ea206000115ce48852f567bb999e08, type: 3}
       propertyPath: m_LocalPosition.x
@@ -232,10 +248,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1693173328444013686, guid: f2ea206000115ce48852f567bb999e08, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: f2ea206000115ce48852f567bb999e08, type: 3}
 --- !u!4 &5129331314798847171 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7687538798496482381, guid: f2ea206000115ce48852f567bb999e08, type: 3}
   m_PrefabInstance: {fileID: 3278783707832770702}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8456455509843919301 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6402932376457027915, guid: f2ea206000115ce48852f567bb999e08, type: 3}
+  m_PrefabInstance: {fileID: 3278783707832770702}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &4800591647744485739
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8456455509843919301}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 2, y: 2, z: 2}
+  m_Center: {x: 0, y: 0, z: 0}

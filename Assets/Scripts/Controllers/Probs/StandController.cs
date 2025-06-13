@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class StandController : ProbController, ITipBox
 {
@@ -12,12 +13,6 @@ public class StandController : ProbController, ITipBox
 
     [SerializeField]
     private Define.ItemType _needsType = Define.ItemType.Apple;
-
-    public bool IsWaitingLineEmpty
-    { get { return WaitingLine == null || WaitingLine.IsEmpty; } }
-
-    public bool IsStackerEmpty
-    { get { return Stacker == null || Stacker.IsEmpty; } }
 
     #region Scetion Work Property
     [field: SerializeField] Work NextWork_BugerServing_Stand { get; set; } = null;
@@ -32,9 +27,10 @@ public class StandController : ProbController, ITipBox
         Stacker = GetComponentInChildren<Stacker>();
         WaitingLine = GetComponentInChildren<WaitingLine>();
         TipBox = GetComponentInChildren<TipBox>();
-        NeedsIndicator needs = gameObject.GetOrAddComponent<NeedsIndicator>();
 
-        needs.NeedsType = Define.ItemType.Apple;
+        GameObject bluePrint = Managers.Item.CreateBluePrint(Define.ItemType.Apple).gameObject;
+        bluePrint.transform.SetParent(transform, false);
+        bluePrint.transform.position = Stacker.transform.position;
 
         ProbType = Define.ProbType.Stand;
 

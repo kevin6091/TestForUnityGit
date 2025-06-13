@@ -5,7 +5,7 @@ using UnityEngine;
 public class BridgeController : ProbController
 {
     const Define.ItemType _needsType = Define.ItemType.Wood;
-    const int _numNeeds = 3;
+    const int _numNeeds = 9;
 
     Needs UpgradeTaskNeeds { get; set; } = null;
 

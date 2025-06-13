@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,7 +28,7 @@ public class UI_UpgradeTask : UI_World
 
     private const float lerpTime = 0.2f;
 
-    public int RemainMoney
+    public int RemainCost
     {
         get { return int.Parse(GetTMP((int)TMPs.CostText).text); }
         set
@@ -71,8 +72,13 @@ public class UI_UpgradeTask : UI_World
     {
         Bind<TextMeshProUGUI>(typeof(TMPs));
         Bind<Image>(typeof(Images));
-    }
 
+        RemainCost = 0;
+
+        //  fill √ ±‚»≠
+        Image fillImage = GetImage((int)Images.Fill);
+        fillImage.fillAmount = 0f;
+    }
 
     public override void Init()
     {
@@ -113,7 +119,6 @@ public class UI_UpgradeTask : UI_World
     private void OnEnable()         
     {
         StartCoroutine(Co_FadeinImage((int)Images.Icon, 0.2f));
-        StartCoroutine(Co_FadeinImage((int)Images.Background, 0.2f));
     }
 
     private void OnTriggerEnter(Collider collider)
@@ -140,8 +145,8 @@ public class UI_UpgradeTask : UI_World
 
     private void OnProgressChanged(Progress progress)
     {
-        Image maskImage = GetImage((int)Images.Fill);
-        maskImage.fillAmount = progress.ProgressRatio;
+        Image fillImage = GetImage((int)Images.Fill);
+        fillImage.fillAmount = progress.ProgressRatio;
 
         TextMeshProUGUI valueText = GetTMP((int)TMPs.CostText);
         valueText.text = $"{progress.MaxProgress - progress.CurProgress}$";            

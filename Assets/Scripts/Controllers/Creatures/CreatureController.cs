@@ -19,6 +19,7 @@ public abstract class CreatureController : MonoBehaviour
         UsePhoneFinished,
         END,
     }
+    public Dictionary<EventType, Action<CreatureController>> Events = new Dictionary<EventType, Action<CreatureController>>();
 
     NavMeshAgent _nma = null;
     Animator _anim = null;
@@ -31,9 +32,6 @@ public abstract class CreatureController : MonoBehaviour
 
     protected StateMachine _stateMachine = null;
     public StateMachine StateMachine { get { return _stateMachine; } private set { _stateMachine = value; } }
-
-
-    public Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();
 
     public Define.State State
     {

@@ -43,7 +43,7 @@ public class StateIdleStand : StateStand
         if (TopCustomer != null)
             return;
 
-        if (Context.IsWaitingLineEmpty == false)
+        if (Context.WaitingLine.IsEmpty == false)
         {
             TopCustomer = Context.WaitingLine.Peek() as CustomerController;
         }

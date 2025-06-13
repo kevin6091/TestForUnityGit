@@ -71,7 +71,7 @@ public class UI_Indicators : UI_Base
         }
     }
 
-    private void OnUsePhoneFinished()
+    private void OnUsePhoneFinished(CreatureController creature)
     {
         CustomerController eraseCustomer = null;
         UI_Indicator eraseIndicator = null;

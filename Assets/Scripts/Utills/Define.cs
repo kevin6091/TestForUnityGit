@@ -33,6 +33,7 @@ namespace Define
         Apple,
         Trash,
         Money,
+        Package,
         Wood,
         END,
     }

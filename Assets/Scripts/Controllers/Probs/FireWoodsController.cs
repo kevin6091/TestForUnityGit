@@ -8,7 +8,9 @@ public class FireWoodsController : ProbController
     InteractCollider _interacCollider = null;
     Coroutine _coroutineHandle = null;
 
-    private int _remainWoods = 3;
+    private int _remainWoods;
+    private int _originPlayerStackSize;
+    List<GameObject> _dummyWoods = new List<GameObject>();
 
     protected override void Awake()
     {
@@ -16,6 +18,14 @@ public class FireWoodsController : ProbController
 
         ProbType = Define.ProbType.FireWoods;
         _interacCollider = GetComponentInChildren<InteractCollider>();
+
+        Transform child = transform.Find("Models");
+        foreach(Transform woodTransform in child)
+        {
+            _dummyWoods.Add(woodTransform.gameObject);
+        }
+
+        _remainWoods = _dummyWoods.Count;
     }
 
     public bool IsEmpty()
@@ -33,6 +43,11 @@ public class FireWoodsController : ProbController
 
         _interacCollider.TriggerEnterEvents += OnTriggerEnter;
         _interacCollider.TriggerExitEvents += OnTriggerExit;
+
+        GameScene scene = Managers.Scene.CurrentScene as GameScene;
+        PlayerController player = scene.GamePlayer;
+        _originPlayerStackSize = player.Stacker.MaxSize;
+        player.Stacker.MaxSize = _remainWoods;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -86,10 +101,25 @@ public class FireWoodsController : ProbController
 
             --_remainWoods;
             Item wood = Managers.Item.Create(Define.ItemType.Wood);
-            wood.transform.position = transform.position;
+
+            GameObject lastDummy = _dummyWoods[_dummyWoods.Count - 1];
+            MeshRenderer meshRenderer = lastDummy.GetComponent<MeshRenderer>();
+
+            Bounds bounds = meshRenderer.bounds;
+            wood.transform.position = bounds.center;
+            wood.transform.rotation = lastDummy.transform.rotation;
+
+            lastDummy.SetActive(false);
+            _dummyWoods.RemoveAt(_dummyWoods.Count - 1);
+
             dstStacker.Push(wood.gameObject);
 
             yield return new WaitForSeconds(0.1f);
         }
+
+        GameScene scene = Managers.Scene.CurrentScene as GameScene;
+        PlayerController player = scene.GamePlayer;
+
+        player.Stacker.MaxSize = _originPlayerStackSize;
     }
 }

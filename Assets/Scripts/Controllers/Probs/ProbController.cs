@@ -147,6 +147,7 @@ public abstract class ProbController : MonoBehaviour
             upgradeTask.transform.position = transform.position + new Vector3(2f, 0f, 0f);
         }
 
+        //  부모객체가 비활성화되면 함께 비활성화 되므로 대신 활성화되어야할 부모, 컨테이너 역할
         GameObject root = GameObject.Find("@UpgradeTask");
         if(root == null)
         {
@@ -161,7 +162,6 @@ public abstract class ProbController : MonoBehaviour
 
     protected virtual void InitUpgradeTask(UpgradeTask upgradeTask)
     {
-        upgradeTask.Progress.MaxProgress = 300f;
         upgradeTask.Progress.OnCompleteHandler += OnProgressComplete;
         upgradeTask.Progress.ProgressDecorator += ProgressDeco;
     }
