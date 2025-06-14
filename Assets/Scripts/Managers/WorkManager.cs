@@ -43,16 +43,16 @@ public class WorkManager : BaseManager
     {
         switch(workType)
         {
-            case Define.WorkType.BugerGenerator:
+            case Define.WorkType.Generator:
                 AddWork(InstantiateWork<BugerGenerator>("BugerGenerator"));
                 break;
-            case Define.WorkType.BugerServing_Stand:
+            case Define.WorkType.Serving_Stand:
                 AddWork(InstantiateWork<BugerServing_Stand>("BugerServing_Stand"));
                 break;
-            case Define.WorkType.BugerServing_DT:
-                AddWork(InstantiateWork<BugerServing_DT>("BugerServing_DT"));
+            case Define.WorkType.Serving_DT_Package:
+                AddWork(InstantiateWork<NextWork_Serving_DT_Package>("BugerServing_DT"));
                 break;
-            case Define.WorkType.BugerServing_Kiosk:
+            case Define.WorkType.Serving_Kiosk:
                 AddWork(InstantiateWork<BugerServing_Kiosk>("BugerServing_Kiosk"));
                 break;
             case Define.WorkType.Counter:

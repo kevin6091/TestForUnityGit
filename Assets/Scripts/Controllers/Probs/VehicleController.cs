@@ -38,6 +38,8 @@ public class VehicleController : ProbController
 
     public TargetHolder Target { get; set; } = null;
 
+    public bool IsFirst { get; set; } = false;
+
     public override void Init()
     {
         base.Init();

@@ -36,7 +36,6 @@ public class EmployeeManager : BaseManager
     {
         GameObject gameObject = Managers.Resource.Instantiate($"Employee/Employee");
         gameObject.transform.SetParent(Root.transform);
-
         return gameObject.GetOrAddComponent<EmployeeController>();
     }
 }

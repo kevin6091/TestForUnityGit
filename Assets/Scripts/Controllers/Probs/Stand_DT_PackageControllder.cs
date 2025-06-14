@@ -15,6 +15,9 @@ public class Stand_DT_PackageControllder : ProbController
     bool IsMaking { get; set; }
 
     #region Section Work Property
+    [field : SerializeField] Work NextWork_Serving_DT { get; set; } = null;
+    [field : SerializeField] Work Work_MakePackage { get; set; } = null;
+    [field : SerializeField] Work Work_GetPackage { get; set; } = null;
     #endregion
 
     public override void Init()
@@ -31,6 +34,14 @@ public class Stand_DT_PackageControllder : ProbController
         InstantiateBasket();
 
         #region Section Work Init
+        NextWork_Serving_DT.Context = this;
+        Managers.Work.ActionAddNextWork.Invoke(Define.WorkType.Serving_DT_Package, NextWork_Serving_DT);
+
+        Work_MakePackage.Context = this;
+        Work_MakePackage.ConditionCheck = Work_MakePackage_ConditionCheck;
+
+        Work_GetPackage.Context = this;
+        Work_GetPackage.ConditionCheck = Work_GetPackage_ConditionCheck;
         #endregion
     }
 
@@ -38,7 +49,7 @@ public class Stand_DT_PackageControllder : ProbController
     {
         base.Update();
 
-        if(/*true == Holder.IsEmpty ||*/ true == Stacker.IsEmpty)
+        if(true == Holder.IsEmpty || true == Stacker.IsEmpty)
         {
             return;
         }
@@ -52,10 +63,15 @@ public class Stand_DT_PackageControllder : ProbController
         StartCoroutine(Co_PackageRoutine());
     }
 
-    bool WorkConditionCheck()
+    bool Work_MakePackage_ConditionCheck()
     {
-        bool value = Holder.IsEmpty &&
-            !Stacker.IsEmpty;
+        bool value = Holder.IsEmpty && !Stacker.IsEmpty;
+        return value;
+    }
+
+    bool Work_GetPackage_ConditionCheck()
+    {
+        bool value = !Stacker_Package.IsEmpty;
         return value;
     }
 

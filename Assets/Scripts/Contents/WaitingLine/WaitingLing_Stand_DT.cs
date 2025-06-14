@@ -42,6 +42,7 @@ public class WaitingLing_Stand_DT : MonoBehaviour
         vehicle.gameObject.SetActive(true); // 대기 큐에서 뺐으니 Active켜준다.
         Line.Enqueue(vehicle); // 실제 Line에 넣는다.
         vehicle.WaitingLineIndex = Line.Count - 1; // Index를 설정해준다.
+        vehicle.IsFirst = false;
 
         // vehicle의 Needs를 설정한다. - 랜덤
         vehicle.Needs = new Needs(Define.ItemType.Apple, UnityEngine.Random.Range(1, 5));
@@ -90,6 +91,7 @@ public class WaitingLing_Stand_DT : MonoBehaviour
                 accTime = 0.0f;
                 if (targetIndex == curVehicle.WaitingLineIndex)
                 {
+                    curVehicle.IsFirst = true;
                     yield break;
                 }
                 else

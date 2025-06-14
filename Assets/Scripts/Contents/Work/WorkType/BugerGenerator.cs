@@ -50,9 +50,9 @@ public class BugerGenerator : Work
 
     protected override void OnAddNextWork(Define.WorkType workType, Work nextWork)
     {
-        if((Define.WorkType.BugerServing_Stand == workType || 
-            Define.WorkType.BugerServing_DT == workType ||
-            Define.WorkType.BugerServing_Kiosk == workType) && nextWork != null) 
+        if((Define.WorkType.Serving_Stand == workType || 
+            Define.WorkType.Serving_DT_Package == workType ||
+            Define.WorkType.Serving_Kiosk == workType) && nextWork != null) 
         {
             NextWorks.Add(nextWork);
         }

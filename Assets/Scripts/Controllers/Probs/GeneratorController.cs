@@ -10,7 +10,7 @@ public class GeneratorController : ProbController
     [field : SerializeField]
     public float GenerateSpeed { get; set; } = 2f;
 
-    [field: SerializeField] Work NextWork_BugerGenerator { get; set; } = null;
+    [field: SerializeField] Work Work_BugerGenerator { get; set; } = null;
 
     public override void Init()
     {
@@ -31,8 +31,8 @@ public class GeneratorController : ProbController
         Stacker.SetLineOffsets(offsets);
 
         // Work Init
-        NextWork_BugerGenerator.Context = this;
-        NextWork_BugerGenerator.ConditionCheck = IsStackerEmpty;
+        Work_BugerGenerator.Context = this;
+        Work_BugerGenerator.ConditionCheck = IsStackerEmpty;
     }
 
     public bool IsStackerEmpty()

@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Stand_DTConterollder : ProbController // Todo : ITipBox
+public class Stand_DTController : ProbController // Todo : ITipBox
 {
     public Stacker Stacker { get; private set; } = null;
     public ObjectHolder Holder { get; private set; } = null;
@@ -11,6 +11,8 @@ public class Stand_DTConterollder : ProbController // Todo : ITipBox
     //public TipBox TipBox { get; private set; } = null;
 
     #region Section Work Property
+    [field: SerializeField] Work NextWork_Serving_DT { get; set; } = null;
+    [field: SerializeField] Work Work_Counter_DT { get; set; } = null;
     #endregion
 
     public override void Init()
@@ -28,15 +30,20 @@ public class Stand_DTConterollder : ProbController // Todo : ITipBox
         State = Define.State.Idle;
 
         #region Section Work Init
+        NextWork_Serving_DT.Context = this;
+        Managers.Work.ActionAddNextWork.Invoke(Define.WorkType.Servine_DT, NextWork_Serving_DT);
+
+        Work_Counter_DT.Context = this;
+        Work_Counter_DT.ConditionCheck = Work_Counter_DT_ConditionCheck;
         #endregion
     }
 
-    bool WorkConditionCheck()
+    bool Work_Counter_DT_ConditionCheck()
     {
         bool value = Holder.IsEmpty &&
             !Stacker.IsEmpty &&
             !WaitingLine.IsEmpty &&
-            WaitingLine.Peek.State == Define.State.Idle;
+            WaitingLine.Peek.IsFirst == true;
         return value;
     }
 

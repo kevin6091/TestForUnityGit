@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class StateStand_DT : State
 {
-    Stand_DTConterollder _context;
-    protected Stand_DTConterollder Context { get { return _context; } }
+    Stand_DTController _context;
+    protected Stand_DTController Context { get { return _context; } }
 
     public StateStand_DT(StateMachine stateMachine, MonoBehaviour context) : base(stateMachine)
     {
-        _context = (Stand_DTConterollder)context;
+        _context = (Stand_DTController)context;
     }
 
     public override void Enter()

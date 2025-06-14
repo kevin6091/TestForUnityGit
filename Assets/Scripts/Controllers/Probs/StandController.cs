@@ -55,7 +55,7 @@ public class StandController : ProbController, ITipBox
         #region Section Work Init
         // BugerSeving Stand
         NextWork_BugerServing_Stand.Context = this;
-        Managers.Work.ActionAddNextWork.Invoke(Define.WorkType.BugerServing_Stand, NextWork_BugerServing_Stand);
+        Managers.Work.ActionAddNextWork.Invoke(Define.WorkType.Serving_Stand, NextWork_BugerServing_Stand);
         // Counter
         Work_Counter.ConditionCheck = WorkConditionCheck;
         Work_Counter.Context = this;

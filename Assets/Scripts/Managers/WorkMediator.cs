@@ -11,14 +11,8 @@ public class WorkMediator : BaseManager
 
         while (work != null && work.gameObject.activeInHierarchy == false)
         {
-            if(Managers.Work.TryPeekToWorks != null)
-            {
-                work = Managers.Work.DeQueueToWorks;
-            }
-            else
-            {
-                break;
-            }
+            work = Managers.Work.DeQueueToWorks;
+            work = Managers.Work.TryPeekToWorks;
         }
 
         if (work != null && employee != null)

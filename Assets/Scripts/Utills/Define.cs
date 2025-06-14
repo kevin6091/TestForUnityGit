@@ -34,6 +34,7 @@ namespace Define
         Trash,
         Money,
         Package,
+        Wood,
         END,
     }
 
@@ -135,10 +136,11 @@ namespace Define
 
     public enum WorkType
     {
-        BugerGenerator,
-        BugerServing_Stand,
-        BugerServing_DT,
-        BugerServing_Kiosk,
+        Generator,
+        Serving_Stand,
+        Serving_DT_Package,
+        Servine_DT,
+        Serving_Kiosk,
         Trash,
         TrashCan,
         Counter,
