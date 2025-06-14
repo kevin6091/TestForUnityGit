@@ -6,6 +6,9 @@ public class StateIdleStand : StateStand
     public StateIdleStand(StateMachine stateMachine, MonoBehaviour context) : base(stateMachine, context)
     { }
 
+    const int price = 120;
+    int _numNeeds = 0;
+
     CustomerController _topCustomer = null;
     CustomerController TopCustomer
     {
@@ -46,13 +49,25 @@ public class StateIdleStand : StateStand
         if (Context.WaitingLine.IsEmpty == false)
         {
             TopCustomer = Context.WaitingLine.Peek() as CustomerController;
+            _numNeeds = TopCustomer.Needs.NumNeeds;
         }
     }
 
     void OnTopCustomerReached()
     {
+        TopCustomer.Events[CreatureController.EventType.NeedsEnough] -= OnTopCustomerNeedsEnough;
+        TopCustomer.Events[CreatureController.EventType.NeedsEnough] += OnTopCustomerNeedsEnough;
+
         TopCustomer.SetActiveUINeeds(true);
         Context.StartCoroutine(Co_TransferToCustomer());
+    }
+
+    void OnTopCustomerNeedsEnough(CreatureController creature)
+    {
+        Context.AddMoney(price * _numNeeds);
+        Managers.Sound.Play("SFX_Money_Get");
+
+        TopCustomer.Events[CreatureController.EventType.NeedsEnough] -= OnTopCustomerNeedsEnough;
     }
 
     private IEnumerator Co_TransferToCustomer()
@@ -72,10 +87,12 @@ public class StateIdleStand : StateStand
                 {
                     Context.WaitingLine.Dequeue();
                     TopCustomer = null;
+
                     yield break;
                 }
 
-                if (Context.Stacker.IsEmpty || Context.Holder.HoldObject == null)
+                if (Context.Stacker.IsEmpty || 
+                    Context.Holder.HoldObject == null)
                 {
                     continue;
                 }
@@ -84,7 +101,6 @@ public class StateIdleStand : StateStand
                 {
                     GameObject gameObject = Context.Stacker.Pop();
                     TopCustomer.Stacker.Push(gameObject);
-                    Context.AddMoney(120);
                 }
             }
 

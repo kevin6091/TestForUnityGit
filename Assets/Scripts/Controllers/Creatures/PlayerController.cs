@@ -7,6 +7,7 @@ public class PlayerController : CreatureController
 {
     private IKController _IKController = null;
     public Stacker Stacker { get; private set; } = null;
+    public Emote Emote { get; private set; } = null;
 
     public Vector3 MoveDirection { get; set; } = Vector3.zero;
 
@@ -17,12 +18,14 @@ public class PlayerController : CreatureController
         base.Awake();
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
+        Emote = gameObject.GetOrAddComponent<Emote>();
         Stacker = GetComponentInChildren<Stacker>();
         gameObject.GetOrAddComponent<StackerMax>();
 
         StateMachine.RegisterState<StateIdlePlayer>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMovePlayer>(Define.State.Move, this);
         StateMachine.RegisterState<StateInteractPlayer>(Define.State.Interact, this);
+        StateMachine.RegisterState<StateEmotePlayer>(Define.State.Emote, this);
     }
 
     public override void Init()
@@ -38,6 +41,9 @@ public class PlayerController : CreatureController
 
         Managers.Input.MyJoyStickHandler -= OnMyJoyStickMove;
         Managers.Input.MyJoyStickHandler += OnMyJoyStickMove;
+
+        Managers.Event.Unsubscribe(Define.Events.MissionComplete, OnMissionComplete);
+        Managers.Event.Subscribe(Define.Events.MissionComplete, OnMissionComplete);
 
 
         //  Sync Hand Socket Stacker
@@ -62,6 +68,30 @@ public class PlayerController : CreatureController
 
         Managers.Upgrade.OnUpgradeHandler -= OnUpgrade;
         Managers.Upgrade.OnUpgradeHandler += OnUpgrade;
+
+        Stacker.pushEvent -= OnStackPushedSound;
+        Stacker.pushEvent += OnStackPushedSound;
+    }
+
+    public void OnFootSound()
+    {
+        Managers.Sound.Play("SFX_Footstep");
+    }
+
+    public void OnStackPushedSound()
+    {
+        Managers.Sound.Play("SFX_Stack");        
+    }
+
+    public void OnStackPopSound()
+    {
+        Managers.Sound.Play("SFX_Stack");
+    }
+
+    private void OnMissionComplete()
+    {
+        Emote.Type = Emote.EmoteType.Nice;
+        State = Define.State.Emote;
     }
 
     public void OnUpgrade(Define.UpgradeType type, int level)
@@ -152,9 +182,7 @@ public class PlayerController : CreatureController
     {
         if (0 == Stacker.Count)
         {
-            float curWeight = _IKController.Weight;
-            curWeight = Mathf.Max(curWeight - Time.deltaTime * 5f, 0f);
-            _IKController.Weight = curWeight;
+            UpdateArmToZero();
         }
         else
         {
@@ -162,6 +190,13 @@ public class PlayerController : CreatureController
             curWeight = Mathf.Min(curWeight + Time.deltaTime * 5f, 1f);
             _IKController.Weight = curWeight;
         }
+    }
+
+    public void UpdateArmToZero()
+    {
+        float curWeight = _IKController.Weight;
+        curWeight = Mathf.Max(curWeight - Time.deltaTime * 5f, 0f);
+        _IKController.Weight = curWeight;
     }
 
     public IEnumerator Co_Test()

@@ -16,6 +16,7 @@ namespace Define
         Corrupt,
         Interact,
         UsePhone,
+        Emote,
         END,
     }
 

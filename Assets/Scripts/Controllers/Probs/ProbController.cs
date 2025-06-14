@@ -132,8 +132,6 @@ public abstract class ProbController : MonoBehaviour
 
             CreateUpgradeTask();
         }
-
-        return;
     }
 
     private void CreateUpgradeTask()
@@ -176,6 +174,7 @@ public abstract class ProbController : MonoBehaviour
 
         StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, Vector3.zero, transform.localScale * 1.3f, transform.localScale, 0.5f));
         Camera.main.GetComponent<CameraController>().SetFocus(6f, new List<Transform> { transform }, lerpToTargetTime, restTargetTime, returnTime);
+        Managers.Sound.Play("SFX_UpgradeButton");
 
         StartCoroutine(Co_DelayedBuild(lerpToTargetTime + restTargetTime + returnTime));
 

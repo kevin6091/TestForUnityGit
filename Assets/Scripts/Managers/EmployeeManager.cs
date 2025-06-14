@@ -22,6 +22,9 @@ public class EmployeeManager : BaseManager
         }
     }
 
+
+    private int _characterIndex = 0;
+
     public void GenerateEmployee()
     {
         AddEmployee(InstantiateEmployee());
@@ -36,6 +39,8 @@ public class EmployeeManager : BaseManager
     {
         GameObject gameObject = Managers.Resource.Instantiate($"Employee/Employee");
         gameObject.transform.SetParent(Root.transform);
+
+        Managers.Character.AddCharacter(gameObject, _characterIndex++);
 
         return gameObject.GetOrAddComponent<EmployeeController>();
     }

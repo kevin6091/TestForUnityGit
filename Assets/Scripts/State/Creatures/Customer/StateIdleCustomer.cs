@@ -11,6 +11,9 @@ public class StateIdleCustomer : StateCustomer
     {
         base.Enter();
         Context.CrossFadeInFixedTimeAnim("WAIT", 0.2f);
+
+        Context.Needs.enoughEvent -= OnNeedsEnough;
+        Context.Needs.enoughEvent += OnNeedsEnough;
     }
 
     public override void Execute()
@@ -22,5 +25,12 @@ public class StateIdleCustomer : StateCustomer
     public override void Exit()
     {
         base.Exit();
+
+        Context.Needs.enoughEvent -= OnNeedsEnough;
+    }
+
+    private void OnNeedsEnough()
+    {
+        Context.Events[CreatureController.EventType.NeedsEnough]?.Invoke(Context);
     }
 }

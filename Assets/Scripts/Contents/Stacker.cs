@@ -38,6 +38,30 @@ public class Stacker : MonoBehaviour
     private Dictionary<GameObject, Coroutine> _moveCoroutinHandles = new Dictionary<GameObject, Coroutine>();
     private Dictionary<GameObject, Coroutine> _rotateCoroutinHandles = new Dictionary<GameObject, Coroutine>();
 
+    public bool Render
+    {
+        set
+        {
+            if(value == true)
+            {
+                Renderer[] renderers = GetComponentsInChildren<Renderer>();
+                foreach(Renderer renderer in renderers)
+                {
+                    renderer.enabled = true;
+                }
+            }
+
+            else
+            {
+                Renderer[] renderers = GetComponentsInChildren<Renderer>();
+                foreach (Renderer renderer in renderers)
+                {
+                    renderer.enabled = false;
+                }
+            }
+        }
+    }
+
     private Quaternion TargetRotation
     {
         get; set;
