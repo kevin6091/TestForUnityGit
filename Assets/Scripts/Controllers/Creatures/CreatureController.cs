@@ -17,8 +17,10 @@ public abstract class CreatureController : MonoBehaviour
         TargetReached,
         Leave,
         UsePhoneFinished,
+        NeedsEnough,
         END,
     }
+    public Dictionary<EventType, Action<CreatureController>> Events = new Dictionary<EventType, Action<CreatureController>>();
 
     NavMeshAgent _nma = null;
     Animator _anim = null;
@@ -31,9 +33,6 @@ public abstract class CreatureController : MonoBehaviour
 
     protected StateMachine _stateMachine = null;
     public StateMachine StateMachine { get { return _stateMachine; } private set { _stateMachine = value; } }
-
-
-    public Dictionary<EventType, Action> Events = new Dictionary<EventType, Action>();
 
     public Define.State State
     {
@@ -187,22 +186,34 @@ public abstract class CreatureController : MonoBehaviour
         Agent.ResetPath();
     }
 
-    public void RotateToTarget()
+    public IEnumerator Co_RotateToTarget_XZ(GameObject targetObject, float lerpTime)
     {
-        if (false == Target.DirectionXZ(out Vector3 dir) ||
-            dir.magnitude <= /*Mathf.Epsilon */0.0001f)
+        Quaternion startRotation = transform.rotation;
+
+        float accTime = 0f;
+        float timeInv = 1f / lerpTime;
+
+        while(true)
         {
-            return;
+            accTime += Time.deltaTime;
+
+            float ratio = Mathf.Clamp(accTime * timeInv, 0f, 1f);
+
+            Vector3 dir = (targetObject.transform.position - transform.position);
+            dir.y = 0f;
+            dir.Normalize();
+
+            Quaternion targetRotation = Quaternion.LookRotation(dir);
+
+            transform.rotation = Quaternion.Slerp(startRotation, targetRotation, ratio);
+
+            if(ratio >= 1f - Mathf.Epsilon)
+            {
+                yield break;
+            }
+
+            yield return null;
         }
-
-        Quaternion rotateSrc = transform.rotation;
-        Quaternion rotateDst = Quaternion.LookRotation(dir);
-
-        float rotateAngle = Mathf.Min(Stat.RotateSpeed * Time.deltaTime, Quaternion.Angle(rotateSrc, rotateDst));
-
-        Quaternion rotation = Quaternion.RotateTowards(rotateSrc, rotateDst, rotateAngle);
-
-        transform.rotation = rotation;
     }
 
     public IEnumerator Co_LerpToObject_Wrap(GameObject gameObject, float time)

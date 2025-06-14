@@ -61,7 +61,7 @@ public class UpgradeTask : MonoBehaviour
             }
         }
 
-        UI.RemainMoney = (int)(Progress.MaxProgress - Progress.CurProgress);
+        UI.RemainCost = (int)(Progress.MaxProgress - Progress.CurProgress);
     }
 
     private void OnTriggerEnter(Collider collision)
@@ -75,7 +75,7 @@ public class UpgradeTask : MonoBehaviour
         {
             Progress.Process();
 
-            UI.RemainMoney = (int)(Progress.MaxProgress - Progress.CurProgress);
+            UI.RemainCost = (int)(Progress.MaxProgress - Progress.CurProgress);
         }
     }
 

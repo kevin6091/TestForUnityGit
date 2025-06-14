@@ -35,64 +35,44 @@ public class UI_Indicators : UI_Base
 
     public void OnCustomerUsePhoneEnter()
     {
-        List<CustomerController> customers = Managers.Customer.FindCustomers((CustomerController customer) => true);
+        List<CustomerController> customers = Managers.Customer.FindCustomers(
+            (CustomerController customer) =>
+            customer.State == Define.State.UsePhone && customer.gameObject.activeInHierarchy);
 
         foreach (CustomerController customer in customers)
         {
-            if (customer == null ||
-                customer.gameObject.activeInHierarchy == false)
+            if (_usePhoneIndicators.ContainsKey(customer.gameObject))
             {
                 continue;
             }
 
-            if (customer.State == Define.State.UsePhone)
-            {
-                if (_usePhoneIndicators.ContainsKey(customer.gameObject))
-                {
-                    continue;
-                }
+            GameObject indicatorObject = Managers.Resource.Instantiate("UI/Scene/UI_Indicator");
+            UI_Indicator indicator = indicatorObject.GetComponent<UI_Indicator>();
+            indicator.transform.SetParent(transform);
+            indicator.transform.localPosition = Vector3.zero;
 
-                GameObject indicatorObject = Managers.Resource.Instantiate("UI/Scene/UI_Indicator");
-                UI_Indicator indicator = indicatorObject.GetComponent<UI_Indicator>();
-                indicator.transform.SetParent(transform);
-                indicator.transform.localPosition = Vector3.zero;
+            indicator.Color = Color.blue;
+            indicator.Target = customer.gameObject;
+            indicator.gameObject.SetActive(true);
 
-                indicator.Color = Color.blue;
-                indicator.Target = customer.gameObject;
-                indicator.gameObject.SetActive(true);
+            customer.Events[CreatureController.EventType.UsePhoneFinished] -= OnUsePhoneFinished;
+            customer.Events[CreatureController.EventType.UsePhoneFinished] += OnUsePhoneFinished;
 
-                customer.Events[CreatureController.EventType.UsePhoneFinished] -= OnUsePhoneFinished;
-                customer.Events[CreatureController.EventType.UsePhoneFinished] += OnUsePhoneFinished;
+            _usePhoneIndicators.Add(customer.gameObject, indicator);
 
-                _usePhoneIndicators.Add(customer.gameObject, indicator);
-
-                break;
-            }
+            break;
         }
     }
 
-    private void OnUsePhoneFinished()
+    private void OnUsePhoneFinished(CreatureController creature)
     {
-        CustomerController eraseCustomer = null;
-        UI_Indicator eraseIndicator = null;
-        foreach(KeyValuePair<GameObject, UI_Indicator> pair in _usePhoneIndicators)
-        {
-            GameObject gameObject = pair.Key;
-            CustomerController customer = gameObject.GetComponent<CustomerController>();    
+        GameObject gameObject = creature.gameObject;
 
-            if(customer.State != Define.State.UsePhone)
-            {
-                eraseCustomer = customer;
-                eraseIndicator = pair.Value;
-                break;
-            }
-        }
-
-        if(eraseCustomer != null)
+        if(_usePhoneIndicators.TryGetValue(gameObject, out UI_Indicator indicator) == true)
         {
-            eraseCustomer.Events[CreatureController.EventType.UsePhoneFinished] -= OnUsePhoneFinished;
-            _usePhoneIndicators.Remove(eraseCustomer.gameObject);
-            Managers.Resource.Destroy(eraseIndicator.gameObject, 0f);
+            creature.Events[CreatureController.EventType.UsePhoneFinished] -= OnUsePhoneFinished;
+            _usePhoneIndicators.Remove(creature.gameObject);
+            Managers.Resource.Destroy(indicator.gameObject, 0f);
         }
     }
 }

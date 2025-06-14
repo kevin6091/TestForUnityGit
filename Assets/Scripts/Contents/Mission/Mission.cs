@@ -116,5 +116,6 @@ public class Mission : MonoBehaviour
     public void Complete()
     {
         OnCompleteHandler?.Invoke(this);
+        Managers.Event.TriggerEvent(Define.Events.MissionComplete);
     }
 }

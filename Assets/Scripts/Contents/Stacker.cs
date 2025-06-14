@@ -35,10 +35,32 @@ public class Stacker : MonoBehaviour
     private int LastIndex { get { return (Count % NumLine); } }
     private int NextIndex { get { return (LastIndex + 1) % NumLine; } }
 
-    private GameObject _trayModelObject = null;
-
     private Dictionary<GameObject, Coroutine> _moveCoroutinHandles = new Dictionary<GameObject, Coroutine>();
     private Dictionary<GameObject, Coroutine> _rotateCoroutinHandles = new Dictionary<GameObject, Coroutine>();
+
+    public bool Render
+    {
+        set
+        {
+            if(value == true)
+            {
+                Renderer[] renderers = GetComponentsInChildren<Renderer>();
+                foreach(Renderer renderer in renderers)
+                {
+                    renderer.enabled = true;
+                }
+            }
+
+            else
+            {
+                Renderer[] renderers = GetComponentsInChildren<Renderer>();
+                foreach (Renderer renderer in renderers)
+                {
+                    renderer.enabled = false;
+                }
+            }
+        }
+    }
 
     private Quaternion TargetRotation
     {
@@ -113,11 +135,6 @@ public class Stacker : MonoBehaviour
             return null;
         }
 
-        if(Count == 1)
-        {
-            _trayModelObject.SetActive(false);
-        }
-
         return _stacks[LastIndex].Pop(); 
     }
 
@@ -134,8 +151,6 @@ public class Stacker : MonoBehaviour
             dir.z = 0f;
 
             _offsetFromParent = dir;
-
-            _trayModelObject.SetActive(true);
         }
     }
 
@@ -218,9 +233,6 @@ public class Stacker : MonoBehaviour
     private void Start()
     {
         _offsetFromParent.y = 0.1f;
-
-        _trayModelObject = transform.Find("Tray").gameObject;
-        _trayModelObject.SetActive(false);
     }
 
     public bool Push(GameObject gameObject)

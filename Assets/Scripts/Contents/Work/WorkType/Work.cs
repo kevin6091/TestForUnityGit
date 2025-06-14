@@ -51,7 +51,7 @@ public abstract class Work : MonoBehaviour
             employee.Events[EmployeeController.EventType.TargetReached] += OnEmployeeTargetReached;
         }
 
-        void OnEmployeeTargetReached() // Employee가 Work에 도착했다는 콜백함수
+        void OnEmployeeTargetReached(CreatureController creature) // Employee가 Work에 도착했다는 콜백함수
         {
             StartCoroutine(Co_WorkRoutine(employee.Co_WorkDoenRoutine(), employee));
             employee.Events[EmployeeController.EventType.TargetReached] -= OnEmployeeTargetReached;

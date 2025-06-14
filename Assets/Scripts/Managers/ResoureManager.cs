@@ -21,7 +21,7 @@ public class ResourceManager : BaseManager
             {
                 return gameObject as T;
             }
-        }
+        }       
 
         return Resources.Load<T>(path);
     }

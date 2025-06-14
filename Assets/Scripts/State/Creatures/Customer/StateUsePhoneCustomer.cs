@@ -60,7 +60,7 @@ public class StateUsePhoneCustomer : StateCustomer
         Context.InteractCollider.TriggerStayEvents -= OnTriggerStay;
         Context.InteractCollider.TriggerExitEvents -= OnTriggerExit;
 
-        Context.Events[CreatureController.EventType.UsePhoneFinished]?.Invoke();
+        Context.Events[CreatureController.EventType.UsePhoneFinished]?.Invoke(Context);
         Context.Events[CreatureController.EventType.UsePhoneFinished] = null;
 
         _progress.OnChangedHandler -= OnProgressChanged;

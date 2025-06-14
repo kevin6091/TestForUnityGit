@@ -2,7 +2,7 @@
   "events": [
     {
       "sceneName": "Game",
-      "coolTime": "60f",
+      "coolTime": "60000f",
       "eventName": "CustomerUsePhone"
     }
   ]

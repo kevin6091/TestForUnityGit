@@ -35,7 +35,7 @@ public class StateMoveEmployee : StateEmployee
             Context.Agent.isStopped == true)
         {
             Context.State = Define.State.Idle;
-            Context.Events[EmployeeController.EventType.TargetReached]?.Invoke();
+            Context.Events[EmployeeController.EventType.TargetReached]?.Invoke(Context);
         }
     }
 

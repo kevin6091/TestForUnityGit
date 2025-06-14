@@ -132,8 +132,6 @@ public abstract class ProbController : MonoBehaviour
 
             CreateUpgradeTask();
         }
-
-        return;
     }
 
     private void CreateUpgradeTask()
@@ -147,6 +145,7 @@ public abstract class ProbController : MonoBehaviour
             upgradeTask.transform.position = transform.position + new Vector3(2f, 0f, 0f);
         }
 
+        //  부모객체가 비활성화되면 함께 비활성화 되므로 대신 활성화되어야할 부모, 컨테이너 역할
         GameObject root = GameObject.Find("@UpgradeTask");
         if(root == null)
         {
@@ -161,7 +160,6 @@ public abstract class ProbController : MonoBehaviour
 
     protected virtual void InitUpgradeTask(UpgradeTask upgradeTask)
     {
-        upgradeTask.Progress.MaxProgress = 300f;
         upgradeTask.Progress.OnCompleteHandler += OnProgressComplete;
         upgradeTask.Progress.ProgressDecorator += ProgressDeco;
     }
@@ -176,6 +174,7 @@ public abstract class ProbController : MonoBehaviour
 
         StartCoroutine(Util.Co_LerpLocalScaleSin(gameObject, Vector3.zero, transform.localScale * 1.3f, transform.localScale, 0.5f));
         Camera.main.GetComponent<CameraController>().SetFocus(6f, new List<Transform> { transform }, lerpToTargetTime, restTargetTime, returnTime);
+        Managers.Sound.Play("SFX_UpgradeButton");
 
         StartCoroutine(Co_DelayedBuild(lerpToTargetTime + restTargetTime + returnTime));
 

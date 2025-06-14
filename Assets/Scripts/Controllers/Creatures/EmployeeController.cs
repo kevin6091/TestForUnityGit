@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 public class EmployeeController : CreatureController
@@ -8,22 +9,26 @@ public class EmployeeController : CreatureController
 
     public Stacker Stacker { get; private set; } = null;
 
+    public Emote Emote { get; private set; } = null;
+
     protected override void Awake()
     {
         base.Awake();
 
         _IKController = gameObject.GetOrAddComponent<IKController>();
+        Emote = gameObject.GetOrAddComponent<Emote>();
         Stacker = GetComponentInChildren<Stacker>();
         gameObject.GetOrAddComponent<StackerMax>();
 
         StateMachine.RegisterState<StateIdleEmployee>(Define.State.Idle, this);
         StateMachine.RegisterState<StateMoveEmployee>(Define.State.Move, this);
         StateMachine.RegisterState<StateInteractEmployee>(Define.State.Interact, this);
+        StateMachine.RegisterState<StateEmoteEmployee>(Define.State.Emote, this);
     }
 
     public override void Init()
     {
-        base.Init(); 
+        base.Init();
 
         State = Define.State.Idle;
 
@@ -53,7 +58,7 @@ public class EmployeeController : CreatureController
 
     public void OnUpgrade(Define.UpgradeType type, int level)
     {
-        switch(type)
+        switch (type)
         {
             case Define.UpgradeType.EmployeeStackingUpgrade:
                 Stat.MaxStackSize = Managers.Data.StatDict[level].maxStackSize;
@@ -76,9 +81,7 @@ public class EmployeeController : CreatureController
     {
         if (0 == Stacker.Count)
         {
-            float curWeight = _IKController.Weight;
-            curWeight = Mathf.Max(curWeight - Time.deltaTime * 5f, 0f);
-            _IKController.Weight = curWeight;
+            UpdateArmToZero();
         }
         else
         {
@@ -86,6 +89,18 @@ public class EmployeeController : CreatureController
             curWeight = Mathf.Min(curWeight + Time.deltaTime * 5f, 1f);
             _IKController.Weight = curWeight;
         }
+    }
+
+    public void UpdateArmToZero()
+    {
+        float curWeight = _IKController.Weight;
+        curWeight = Mathf.Max(curWeight - Time.deltaTime * 5f, 0f);
+        _IKController.Weight = curWeight;
+    }
+
+    public void OnFootSound()
+    {
+        Managers.Sound.Play("SFX_Footstep");
     }
 
     public IEnumerator Co_WorkEscapeRoutine()

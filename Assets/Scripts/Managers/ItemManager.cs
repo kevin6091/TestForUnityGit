@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor.Rendering;
 using UnityEngine;
 
@@ -9,6 +10,8 @@ public class ItemManager : BaseManager
     Dictionary<GameObject, Item> Items { get; set; } = new Dictionary<GameObject, Item>();
     private Dictionary<Define.ItemType, Bounds> _bounds { get; set; } = new Dictionary<Define.ItemType, Bounds>();
 
+    private Dictionary<Define.ItemType, List<Material>> _bluePrintMaterials { get; set; } = new Dictionary<Define.ItemType, List<Material>>();
+
     public override void Init()
     {
     }
@@ -16,6 +19,7 @@ public class ItemManager : BaseManager
     {
         Items.Clear();
         _bounds.Clear();
+        _bluePrintMaterials.Clear(); 
     }
 
     public Define.ItemType GetType(GameObject itemObject)
@@ -67,6 +71,23 @@ public class ItemManager : BaseManager
             Items.TryGetValue(itemObject, out Item item) == false)
         {
             return null;
+        }
+
+        return item;
+    }
+
+    public Item CreateBluePrint(Define.ItemType type)
+    {
+        Item item = Create(type);
+
+        if(item != null)
+        {
+            if (_bluePrintMaterials.TryGetValue(type, out List<Material> materials) == false)
+            {
+                AddBluePrintMaterial(item.gameObject, type);
+            }
+
+            SetMaterial_BluePrint(item);
         }
 
         return item;
@@ -146,4 +167,60 @@ public class ItemManager : BaseManager
 
         _bounds.Add(type, localBounds);
     }
+
+    private void SetMaterial_BluePrint(Item item)
+    {
+        if(_bluePrintMaterials.TryGetValue(item.ItemType, out List<Material> materials) == true)
+        {
+            MeshRenderer[] renderers = item.GetComponentsInChildren<MeshRenderer>();
+            
+            for(int i = 0; i < renderers.Length; ++i)
+            {
+                renderers[i].material = materials[i];
+            }
+        }
+    }
+
+    private void AddBluePrintMaterial(GameObject gameObject, Define.ItemType type)
+    {
+        MeshRenderer[] renderers = gameObject.GetComponentsInChildren<MeshRenderer>();
+
+        List<Material> blendMaterials = new List<Material>();
+
+        foreach(MeshRenderer renderer in renderers)
+        {
+            Material blendMaterial = new Material(renderer.material);
+            SetMaterialTransparent(blendMaterial);
+
+            Color blendCoror = blendMaterial.color;
+            blendCoror.a = 0.5f;
+            blendMaterial.color = blendCoror;
+
+            blendMaterials.Add(blendMaterial);
+        }
+
+        _bluePrintMaterials.Add(type, blendMaterials);
+    }
+
+    void SetMaterialOpaque(Material mat)
+    {
+        mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.One);
+        mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.Zero);
+        mat.SetInt("_ZWrite", 1);
+        mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Geometry; // Opaque 큐 설정
+    }
+
+    void SetMaterialTransparent(Material mat)
+    {
+        mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        mat.SetInt("_ZWrite", 0);
+        mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent; // Transparent 큐 설정
+
+        mat.SetOverrideTag("RenderType", "Transparent");
+        mat.EnableKeyword("_ALPHABLEND_ON");
+        mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+        mat.DisableKeyword("_ALPHATEST_ON");
+    }
+
 }
