@@ -2,6 +2,7 @@ using Data;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 
 public class PlayDataManager : BaseManager
@@ -11,6 +12,30 @@ public class PlayDataManager : BaseManager
     public Resource ResourceData { get { return _playData.Resource; } }
     public Infra InfraData { get { return _playData.Infra; } }
     public Upgrade UpgradeData { get { return _playData.Upgrade; } }
+    public MissionClear MissionClear { get { return _playData.MissionClear; } }
+
+    public void AddClearMission(string missionTag)
+    {
+        if(IsClearedMission(missionTag))
+        {
+            return;
+        }
+
+        string[] newArr = new string[MissionClear.clearMissions.Length + 1];
+        for(int i = 0; i < MissionClear.clearMissions.Length; ++i)
+        {
+            newArr[i] = MissionClear.clearMissions[i];
+        }
+
+        newArr[MissionClear.clearMissions.Length] = missionTag;
+        MissionClear.clearMissions = newArr;
+    }
+
+    public bool IsClearedMission(string missionTag)
+    {
+        return MissionClear.clearMissions.Contains<string>(missionTag);
+    }
+
 
     public override void Init()
     {
@@ -36,6 +61,7 @@ public class PlayDataManager : BaseManager
         SaveUpgradeData();
         SaveResourceData();
         SaveInfraData();
+        SaveMissionClearData();
     }
 
     public void SaveUpgradeData()
@@ -53,11 +79,17 @@ public class PlayDataManager : BaseManager
         SaveJson<Infra>("InfraData", _playData.Infra);
     }
 
+    public void SaveMissionClearData()
+    {
+        SaveJson<MissionClear>("MissionClearData", _playData.MissionClear);
+    }
+
     public void LoadAll()
     {
         LoadUpgradeData();
         LoadInfraData();
         LoadResourceData();
+        LoadMissionClearData();
     }
 
     public void LoadUpgradeData()
@@ -73,6 +105,11 @@ public class PlayDataManager : BaseManager
     public void LoadResourceData()
     {
         _playData.Resource = LoadJson<Data.Resource>("ResourceData");
+    }
+
+    public void LoadMissionClearData()
+    {
+        _playData.MissionClear = LoadJson<Data.MissionClear>("MissionClearData");
     }
 
     private void SaveJson<T>(string fileName, T data)

@@ -55,6 +55,15 @@ public class StateIdlePlayer : StatePlayer, IKeyHandler
         }
 
         AnimatorClipInfo[] clipInfo = Context.Anim.GetCurrentAnimatorClipInfo(0);
-        _animLoopCoroutine = Context.StartCoroutine(Co_RandAnimLoop(clipInfo[0].clip.length));
+        if (clipInfo.Length > 0)
+        {
+            _animLoopCoroutine = Context.StartCoroutine(Co_RandAnimLoop(clipInfo[0].clip.length));
+        }
+        else
+        {
+            Debug.LogWarning("No AnimatorClipInfo found on layer 0.");
+            _animLoopCoroutine = Context.StartCoroutine(Co_RandAnimLoop(1.0f)); // fallback duration
+        }
+
     }
 }

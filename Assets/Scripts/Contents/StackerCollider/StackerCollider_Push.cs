@@ -48,18 +48,10 @@ public class StackerCollider_Push : MonoBehaviour
     {
         // Player -> StackerCollider
         while (true)
-        {
-            if (Stacker.IsEmpty == false &&
-               (PlayerController.Stacker.ItemType != Stacker.ItemType))
+        {            
+            if(Stacker.Transfer(PlayerController.Stacker) == false)
             {
                 yield break;
-            }
-            
-            if (!PlayerController.Stacker.IsEmpty&&
-                (!Stacker.IsFull ||
-                Stacker.ItemType == Define.ItemType.Trash))
-            {
-                Stacker.Push(PlayerController.Stacker.Pop());
             }
 
             yield return new WaitForSeconds(0.1f);

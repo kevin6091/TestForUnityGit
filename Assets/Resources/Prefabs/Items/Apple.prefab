@@ -66,6 +66,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 4734839734984104830}
     m_Modifications:
+    - target: {fileID: 2446567563804415280, guid: 27e6ee32cb725477eaa93f0fa28f3231, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3582851961022705247, guid: 27e6ee32cb725477eaa93f0fa28f3231, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -126,7 +130,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Model
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 4439878912943649867, guid: 27e6ee32cb725477eaa93f0fa28f3231, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6194534373595066415, guid: 27e6ee32cb725477eaa93f0fa28f3231, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 682551421229649262, guid: 27e6ee32cb725477eaa93f0fa28f3231, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 27e6ee32cb725477eaa93f0fa28f3231, type: 3}
 --- !u!4 &1775164266561718686 stripped
 Transform:

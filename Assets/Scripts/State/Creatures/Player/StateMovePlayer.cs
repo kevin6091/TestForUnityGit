@@ -15,13 +15,15 @@ public class StateMovePlayer : StatePlayer, IKeyHandler
     {
         base.Enter();
 
-        Context.CrossFadeInFixedTimeAnim("RUN", 0.2f);
+        Context.CrossFadeInFixedTimeAnim("MOVE", 0.2f);
         Context.LeanStacker(Quaternion.Euler(-40f, 0f, 0f), 0.2f);
     }
 
     public override void Execute() 
     {
         base.Execute();
+
+        Context.Anim.SetFloat("speed", Context.Stat.MoveSpeed); 
 
         if(Context.MoveDirection.magnitude < Mathf.Epsilon)
         {

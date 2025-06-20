@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
-    [SerializeField] Define.CameraMode _mode = Define.CameraMode.QuarterView;
+    [SerializeField] Define.CameraMode _mode = Define.CameraMode.QuarterView_Idle;
     [SerializeField] Vector3 _delta = new Vector3(100f, 100f, 100f);
     [SerializeField] GameObject _player = null;
 
@@ -60,7 +60,7 @@ public class CameraController : MonoBehaviour
         //        transform.LookAt(_player.transform);
         //    }
         //}
-        if (_mode == Define.CameraMode.QuarterView)
+        if (_mode == Define.CameraMode.QuarterView_Idle)
         {
             transform.position = _player.transform.position + _delta;
             transform.LookAt(_player.transform);

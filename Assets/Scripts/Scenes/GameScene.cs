@@ -174,7 +174,7 @@ public class GameScene : BaseScene
 
         if (Input.GetKeyDown(KeyCode.R))
         {
-            Managers.UI.ShowPopupUI<UI_Popup_HR>();
+            Managers.UI.ShowPopupUI<UI_Popup_UpgradeEmployee>();
         }
     }
 

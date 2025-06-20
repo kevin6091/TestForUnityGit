@@ -32,6 +32,22 @@ public class MissionHandler : MonoBehaviour
         Mission[] missions = missionsObj.transform.GetComponentsInChildren<Mission>();
         _missions = new List<Mission>(missions);
 
+        List<Mission> clearedMissions = new List<Mission>();
+        foreach(Mission mission in _missions)
+        {
+            if(Managers.PlayData.IsClearedMission(mission.name))
+            {
+                clearedMissions.Add(mission);
+            }
+        }
+
+        foreach(Mission mission in clearedMissions)
+        {
+            _missions.Remove(mission);
+            mission.ForcedComplete();
+            Destroy(mission.gameObject);
+        }
+
         Mission firstMission = _missions.Find((mission) => mission.IsRequireMissionsComplete);
         StartCoroutine(Co_DelayedEnter(firstMission, _delayEnter));
     }
@@ -59,41 +75,5 @@ public class MissionHandler : MonoBehaviour
         }
 
         completeMission.OnCompleteHandler -= OnComplete;
-    }
-
-    private void FocusTargets(List<Mission> missions)
-    {
-        //CameraController camera = Camera.main.GetComponent<CameraController>();
-
-        //List<Transform> targets = new List<Transform>();
-        //foreach (GameObject go in _curObjects)
-        //{
-        //    targets.Add(go.transform);
-        //}
-
-        //camera.SetFocus(6f, targets, 0.5f, 2f, 0.5f);
-    }
-
-    private void OnUpgrade()
-    {
-        //int curUpgradeLevel = Managers.PlayData.InfraData.upgradeLevel;
-
-        //if (curUpgradeLevel <= _upgradeInfos.Count)
-        //{
-        //    int curPrice = _upgradeInfos[curUpgradeLevel].price;
-        //    string eventText = _upgradeInfos[curUpgradeLevel].eventText;
-        //    List<GameObject> nonActiveObjects = _upgradeInfos[curUpgradeLevel].nonActiveObjects;
-
-        //    int curMoney = Managers.PlayData.ResourceData.Money;
-        //    if (curMoney < curPrice)
-        //    {
-        //        return;
-        //    }
-
-        //    foreach (GameObject obj in nonActiveObjects)
-        //    {
-        //        obj.SetActive(true);
-        //    }
-        //}
     }
 }

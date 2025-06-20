@@ -25,7 +25,7 @@ public class TipBox : MonoBehaviour
     const int _numY = 10;
     const int _numZ = 3;
     const int _maxRenderMoney = 2000;
-    const int _moneySlice = 300;
+    const int _moneySlice = 5;
 
     private void Awake()
     {
@@ -126,14 +126,15 @@ public class TipBox : MonoBehaviour
 
     private IEnumerator Co_MoneyExclussive()
     {
-        const float coolTime = 0.1f;
+        const float duration = 0.1f;
+        int slicedMoney = _money / 3;
 
         while(_money > 0)
         {
             TransferMoneyToPlayer();
-            MoneyExclussive(Mathf.Min(_moneySlice, _money));
+            MoneyExclussive(Mathf.Min(slicedMoney, _money));
 
-            yield return new WaitForSeconds(coolTime);
+            yield return new WaitForSeconds(duration);
         }
 
         Managers.PlayData.SaveAll(); 

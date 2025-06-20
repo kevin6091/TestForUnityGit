@@ -43,7 +43,8 @@ public class StandController : ProbController, ITipBox
 
         State = Define.State.Idle;
 
-        WaitingLine.topReachedEvents += OnWaitingLineTopReached;
+        Stacker.MaxSize = 30;
+        Stacker.OverflowProc = Stacker.OverflowProcType.Discard;
 
         //  Todo : Refactoring
         WaitingLine.Offset = WaitingLine.transform.forward * -1f * 2f;
@@ -65,11 +66,6 @@ public class StandController : ProbController, ITipBox
             !WaitingLine.IsEmpty &&
             WaitingLine.Peek().State == Define.State.Idle;
         return value;
-    }
-
-    private void OnWaitingLineTopReached()
-    {
-
     }
 
     public void AddMoney(int money)

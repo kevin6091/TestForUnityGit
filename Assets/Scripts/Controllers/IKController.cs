@@ -45,4 +45,10 @@ public class IKController : MonoBehaviour
             _animator.SetIKRotation(AvatarIKGoal.RightHand, RightHandTarget.rotation);
         }
     }
+
+    public void LinkStackerSocket(Stacker stacker)
+    {
+        LeftHandTarget = stacker.LeftHandSocket;
+        RightHandTarget = stacker.RightHandSocket;
+    }
 }
