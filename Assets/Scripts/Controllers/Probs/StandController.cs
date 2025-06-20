@@ -47,7 +47,7 @@ public class StandController : ProbController, ITipBox
         Stacker.OverflowProc = Stacker.OverflowProcType.Discard;
 
         //  Todo : Refactoring
-        WaitingLine.Offset = WaitingLine.transform.forward * -1f * 2f;
+        WaitingLine.Offset = WaitingLine.transform.forward * -1f * 2.5f;
 
         #region Section Work Init
         // BugerSeving Stand

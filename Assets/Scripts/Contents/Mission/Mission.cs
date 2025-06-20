@@ -93,7 +93,7 @@ public class Mission : MonoBehaviour
             targets.Add(go.transform);
         }
 
-        const float targetSize = 6f, lerpTime = 0.5f, restTime = 2f, returnTime = 0.5f;
+        const float targetSize = 9.6f, lerpTime = 0.5f, restTime = 2f, returnTime = 0.5f;
         camera.SetFocus(targetSize, targets, lerpTime, restTime, returnTime);
 
         //  Script

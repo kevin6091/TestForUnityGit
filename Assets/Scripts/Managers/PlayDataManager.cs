@@ -122,8 +122,8 @@ public class PlayDataManager : BaseManager
     {
         string path = Application.persistentDataPath + $"/{fileName}.json";
 
-        //  if (File.Exists(path))
-        if (false)
+        if (File.Exists(path))
+        //  if (false)
         {
             string json = File.ReadAllText(path);
             return JsonUtility.FromJson<Loader>(json);

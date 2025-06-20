@@ -88,8 +88,8 @@ public class PlayerController : CreatureController
 
     private void OnMissionComplete()
     {
-        Emote.Type = Emote.EmoteType.Nice;
-        State = Define.State.Emote;
+        //Emote.Type = Emote.EmoteType.Nice;
+        //State = Define.State.Emote;
     }
 
     public void OnUpgrade(Define.UpgradeType type, int level)
