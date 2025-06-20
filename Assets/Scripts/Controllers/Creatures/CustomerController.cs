@@ -68,21 +68,19 @@ public class CustomerController : CreatureController
 
         UI_Needs = Managers.UI.MakeWorldSpaceUI<UI_Needs>(transform);
 
-        //  Sync Hand Socket Stacker
-        for (int i = 0; i < transform.childCount; ++i)
-        {
-            if (transform.GetChild(i).name == "Stacker")
-            {
-                _IKController.LeftHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().LeftHandSocket;
-                _IKController.RightHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().RightHandSocket;
-            }
+        Stat.MaxStackSize = 10;
 
-            else if(transform.GetChild(i).name == "InteractCollider")
-            {
-                InteractCollider = transform.GetChild(i).GetComponent<InteractCollider>();
-            }
-        }
+        InteractCollider = transform.GetComponentInChildren<InteractCollider>();
+        _IKController.LinkStackerSocket(Stacker); 
     }
+
+    public override void LateInit()
+    {
+        base.LateInit();
+
+        Stacker.MaxSize = Stat.MaxStackSize;
+    }
+
 
     private void OnStackerPush()
     {

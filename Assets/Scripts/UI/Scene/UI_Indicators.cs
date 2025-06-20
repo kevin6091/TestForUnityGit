@@ -31,6 +31,10 @@ public class UI_Indicators : UI_Base
         GameObject upgradeIndicatorObject = Get<GameObject>((int)GameObjects.UpgradeIndicator);
         UI_Indicator upgradeIndicator = upgradeIndicatorObject.GetComponent<UI_Indicator>();
         upgradeIndicator.Color = Color.red;
+
+
+        GameObject missionHandlerObject = GameObject.Find("@MissionHandler");
+        
     }
 
     public void OnCustomerUsePhoneEnter()

@@ -88,6 +88,12 @@ public class ItemManager : BaseManager
             }
 
             SetMaterial_BluePrint(item);
+
+            Renderer[] renderers = item.gameObject.GetComponentsInChildren<Renderer>();
+            foreach(Renderer renderer in renderers)
+            {
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
         }
 
         return item;

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,13 +10,19 @@ public class UI_WorldText : UI_World
     {
         get
         {
-            return GetText((int)Texts.Text).text;
+            return GetTMP((int)TMPs.Text).text;
         }
 
         set
         {
-            GetText((int)Texts.Text).text = value;
+            GetTMP((int)TMPs.Text).text = value;
         }
+    }
+
+    public float FontSize
+    {
+        get { return GetTMP((int)TMPs.Text).fontSize; }
+        set { GetTMP((int)TMPs.Text).fontSize = value; }
     }
 
     Vector3 _offset = Vector3.zero;
@@ -25,14 +32,14 @@ public class UI_WorldText : UI_World
         set { _offset = value; }
     }
 
-    enum Texts
+    enum TMPs
     {
         Text,
     }
 
     public void Awake()
     {
-        Bind<Text>(typeof(Texts));
+        Bind<TextMeshProUGUI>(typeof(TMPs));
     }
 
     public override void Init()

@@ -45,17 +45,7 @@ public class PlayerController : CreatureController
         Managers.Event.Unsubscribe(Define.Events.MissionComplete, OnMissionComplete);
         Managers.Event.Subscribe(Define.Events.MissionComplete, OnMissionComplete);
 
-
-        //  Sync Hand Socket Stacker
-        for (int i = 0; i < transform.childCount; ++i)
-        {
-            if (transform.GetChild(i).name == "Stacker")
-            {
-                _IKController.LeftHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().LeftHandSocket;
-                _IKController.RightHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().RightHandSocket;
-                break;
-            }
-        }
+        _IKController.LinkStackerSocket(Stacker);
 
         int SpeedLevel = Managers.PlayData.UpgradeData.PlayerSpeedLevel;
         int StackingLevel = Managers.PlayData.UpgradeData.PlayerStackingLevel;
@@ -65,12 +55,20 @@ public class PlayerController : CreatureController
 
         Stacker.MaxSize = Stat.MaxStackSize;
         Agent.speed = Stat.MoveSpeed;
+        Agent.autoRepath = false;
 
         Managers.Upgrade.OnUpgradeHandler -= OnUpgrade;
         Managers.Upgrade.OnUpgradeHandler += OnUpgrade;
 
         Stacker.pushEvent -= OnStackPushedSound;
         Stacker.pushEvent += OnStackPushedSound;
+    }
+
+    public override void LateInit()
+    {
+        base.LateInit();
+
+        Stacker.MaxSize = Stat.MaxStackSize;
     }
 
     public void OnFootSound()
@@ -90,8 +88,8 @@ public class PlayerController : CreatureController
 
     private void OnMissionComplete()
     {
-        Emote.Type = Emote.EmoteType.Nice;
-        State = Define.State.Emote;
+        //Emote.Type = Emote.EmoteType.Nice;
+        //State = Define.State.Emote;
     }
 
     public void OnUpgrade(Define.UpgradeType type, int level)
@@ -134,6 +132,7 @@ public class PlayerController : CreatureController
         State = Define.State.Move;
     }
 
+    #region OldMove
     void JoyStickMove(object[] objects)
     {
         Vector3 dir = ((Vector3)objects[0]).normalized;
@@ -162,6 +161,7 @@ public class PlayerController : CreatureController
     {
         State = Define.State.Idle;
     }
+    #endregion
 
     public void OnKeyboard()
     {

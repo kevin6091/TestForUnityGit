@@ -32,16 +32,7 @@ public class EmployeeController : CreatureController
 
         State = Define.State.Idle;
 
-        //  Sync Hand Socket Stacker
-        for (int i = 0; i < transform.childCount; ++i)
-        {
-            if (transform.GetChild(i).name == "Stacker")
-            {
-                _IKController.LeftHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().LeftHandSocket;
-                _IKController.RightHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().RightHandSocket;
-                break;
-            }
-        }
+        _IKController.LinkStackerSocket(Stacker);
 
         int SpeedLevel = Managers.PlayData.UpgradeData.EmployeeSpeedLevel;
         int StackingLevel = Managers.PlayData.UpgradeData.EmployeeStackingLevel;
@@ -55,6 +46,14 @@ public class EmployeeController : CreatureController
         Managers.Upgrade.OnUpgradeHandler -= OnUpgrade;
         Managers.Upgrade.OnUpgradeHandler += OnUpgrade;
     }
+
+    public override void LateInit()
+    {
+        base.LateInit();
+
+        Stacker.MaxSize = Stat.MaxStackSize;
+    }
+
 
     public void OnUpgrade(Define.UpgradeType type, int level)
     {
