@@ -34,7 +34,10 @@ public class InteractCollider_Counter : MonoBehaviour
         }
 
         if (_playerController.State == Define.State.Idle)
+        {
             _playerController.State = Define.State.Interact;
+        }
+
         _context.Holder.HoldObject = _playerController.gameObject;
     }
 

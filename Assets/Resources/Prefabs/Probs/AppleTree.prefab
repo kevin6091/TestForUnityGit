@@ -265,7 +265,6 @@ GameObject:
   - component: {fileID: 4277548140908180581}
   - component: {fileID: 4651203663963028564}
   - component: {fileID: 304157958964682547}
-  - component: {fileID: 8698110619948861080}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -341,20 +340,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8698110619948861080
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3666851639318853572}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -5563782004015228093, guid: bc9c24e84c7b24a58855d0043299d130, type: 3}
 --- !u!1 &5092533589167380615
 GameObject:
   m_ObjectHideFlags: 0
@@ -532,7 +517,6 @@ GameObject:
   - component: {fileID: 1160826359334506913}
   - component: {fileID: 6336803365432318498}
   - component: {fileID: 4057762203101862283}
-  - component: {fileID: 6597168345512791601}
   m_Layer: 0
   m_Name: Basket
   m_TagString: Untagged
@@ -610,20 +594,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &6597168345512791601
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6061048455939570091}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -2235054917353417507, guid: 89cb5b96da87746e1a089d6d2cbb376d, type: 3}
 --- !u!1 &8196970270775263850
 GameObject:
   m_ObjectHideFlags: 0

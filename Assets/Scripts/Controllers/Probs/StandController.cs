@@ -14,6 +14,10 @@ public class StandController : ProbController, ITipBox
     [SerializeField]
     private Define.ItemType _needsType = Define.ItemType.Apple;
 
+    [SerializeField]
+    private Transform _interactLookTarget = null;
+    public Transform InteractLookTarget {  get { return _interactLookTarget; } }
+
     #region Scetion Work Property
     [field: SerializeField] Work NextWork_BugerServing_Stand { get; set; } = null;
     [field: SerializeField] Work Work_Counter { get; set; } = null;

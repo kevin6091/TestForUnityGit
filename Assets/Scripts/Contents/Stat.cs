@@ -16,10 +16,10 @@ public class Stat : MonoBehaviour
 
     private void Awake()
     {
-        //  Todo: Need Get World StatLevel
-        MaxStackSize = Managers.Data.StatDict[1].maxStackSize;
-        MoveSpeed = Managers.Data.StatDict[1].moveSpeed;
-        RotateSpeed = Managers.Data.StatDict[1].rotateSpeed;
+        ////  Todo: Need Get World StatLevel
+        //MaxStackSize = Managers.Data.StatDict[1].maxStackSize;
+        //MoveSpeed = Managers.Data.StatDict[1].moveSpeed;
+        //RotateSpeed = Managers.Data.StatDict[1].rotateSpeed;
 
         //  Todo : Need Data Parse 
         //MaxStackSize = 4;
@@ -30,6 +30,6 @@ public class Stat : MonoBehaviour
     public void SyncNavMeshAgent(NavMeshAgent nma)
     {
         nma.speed = MoveSpeed;
-        nma.angularSpeed = RotateSpeed;
+        nma.angularSpeed = RotateSpeed = 1000f;
     }
 }

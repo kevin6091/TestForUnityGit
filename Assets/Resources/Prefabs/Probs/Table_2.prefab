@@ -247,7 +247,6 @@ GameObject:
   - component: {fileID: 3497802030459074480}
   - component: {fileID: 514936477078534165}
   - component: {fileID: 2360339987569364191}
-  - component: {fileID: 2234013106891486053}
   m_Layer: 0
   m_Name: Coffee-table
   m_TagString: Obstacle
@@ -321,20 +320,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &2234013106891486053
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4305829125393181962}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8034231319376777735, guid: de9e1a00b95304ac581677ce1a9078ea, type: 3}
 --- !u!1 &4971527676335315527
 GameObject:
   m_ObjectHideFlags: 0
@@ -517,7 +502,6 @@ GameObject:
   - component: {fileID: 8477731966483754886}
   - component: {fileID: 4758387099964792867}
   - component: {fileID: 7344764692497372393}
-  - component: {fileID: 1133772174039465132}
   m_Layer: 0
   m_Name: Rug
   m_TagString: Untagged
@@ -590,20 +574,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1133772174039465132
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9146006975124649276}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 5312465932507456056, guid: 805fdda1b46da41fd811cdf24a3b4662, type: 3}
 --- !u!1001 &215474772727615160
 PrefabInstance:
   m_ObjectHideFlags: 0

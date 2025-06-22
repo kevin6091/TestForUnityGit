@@ -25,9 +25,6 @@ public class Stacker : MonoBehaviour
     [SerializeField]
     int _maxSize = 999;
 
-    [SerializeField]
-    float _offsetFactor = 0.9f;
-
     public int MaxSize { get { return _maxSize; } set { _maxSize = value; } }
     private List<Vector3> Offsets { get; set; }
     private List<Transform> Roots { get; set; }

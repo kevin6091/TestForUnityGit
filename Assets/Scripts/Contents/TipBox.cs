@@ -17,11 +17,9 @@ public class TipBox : MonoBehaviour
 
     private List<Item> _moneyContainer = new List<Item>();
 
-    private Vector3 _startOffset = new Vector3(0.135f * -3.5f, 0.2f * 0.5f, 0.325f * -0.5f);
-    private Vector3 _unitOffset = new Vector3(0.135f, 0.2f, 0.325f);
     private int _maxCount;
 
-    const int _numX = 8;
+    const int _numX = 6;
     const int _numY = 10;
     const int _numZ = 3;
     const int _maxRenderMoney = 2000;
@@ -36,11 +34,21 @@ public class TipBox : MonoBehaviour
 
         GameObject moneyContainerObject = new GameObject { name = "MoneyRoot" };
         moneyContainerObject.transform.SetParent(transform);
-        moneyContainerObject.transform.position = transform.position;   
+        moneyContainerObject.transform.position = transform.position;
+
+        Item moneyTemp = Managers.Item.Create(Define.ItemType.Money);
+        Bounds bounds = Managers.Item.GetWorldBounds(moneyTemp.gameObject);
+
+        Vector3 startOffset = Vector3.zero;
+        startOffset.x += (bounds.size.x * _numX * -0.5f) + bounds.size.x * 0.5f;
+        startOffset.y += bounds.size.y * 0.5f;
+        startOffset.z += (bounds.size.z * _numZ * -0.5f) + bounds.size.z * 0.5f;
+
+        Vector3 unitOffset = bounds.size;
 
         int maxIdx = _numX * _numY * _numZ;
         _maxCount = maxIdx;
-        Vector3 startPos = transform.position + _startOffset;
+        Vector3 startPos = transform.position + startOffset;
 
         for (int i = 0; i < maxIdx; ++i)
         {
@@ -51,7 +59,7 @@ public class TipBox : MonoBehaviour
             int idxY = i / (_numX * _numZ);
             int idxZ = (i / _numX) % _numZ;
 
-            Vector3 curOffset = new Vector3(_unitOffset.x * idxX, _unitOffset.y * idxY, _unitOffset.z * idxZ) + _startOffset;
+            Vector3 curOffset = new Vector3(unitOffset.x * idxX, unitOffset.y * idxY, unitOffset.z * idxZ) + startOffset;
             money.transform.SetParent(moneyContainerObject.transform);
             money.transform.localPosition = curOffset;
 

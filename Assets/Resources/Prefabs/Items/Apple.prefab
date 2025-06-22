@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0081e664389f73447974d6894f614630, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _boundsFactor: 0.9
 --- !u!114 &4734839734984104828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,7 +69,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446567563804415280, guid: 27e6ee32cb725477eaa93f0fa28f3231, type: 3}
       propertyPath: m_CastShadows
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2446567563804415280, guid: 27e6ee32cb725477eaa93f0fa28f3231, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3582851961022705247, guid: 27e6ee32cb725477eaa93f0fa28f3231, type: 3}
       propertyPath: m_RootOrder

@@ -38,6 +38,13 @@ public class CustomerController : CreatureController
         }
     }
 
+    [SerializeField]
+    AudioClip _biteSound = null;
+    [SerializeField]
+    ParticleSystem _biteEffect = null;
+    [SerializeField]
+    GameObject _biteEffectPivot = null;
+
     private InteractCollider _interactCollider = null;
     public InteractCollider InteractCollider { get { return _interactCollider; } private set { _interactCollider = value; } }
 
@@ -69,6 +76,8 @@ public class CustomerController : CreatureController
         UI_Needs = Managers.UI.MakeWorldSpaceUI<UI_Needs>(transform);
 
         Stat.MaxStackSize = 10;
+        Stat.MoveSpeed = 3f;
+        Stat.RotateSpeed = 1000f;
 
         InteractCollider = transform.GetComponentInChildren<InteractCollider>();
         _IKController.LinkStackerSocket(Stacker); 
@@ -81,6 +90,20 @@ public class CustomerController : CreatureController
         Stacker.MaxSize = Stat.MaxStackSize;
     }
 
+    private void OnBite()
+    {
+        if(_biteSound)
+        {
+            Managers.Sound.Play(_biteSound);
+        }
+
+        if(_biteEffect &&
+            _biteEffectPivot)
+        {
+            _biteEffect.transform.position = _biteEffectPivot.transform.position;
+            _biteEffect.Play();
+        }
+    }
 
     private void OnStackerPush()
     {

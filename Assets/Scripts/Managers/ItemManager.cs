@@ -111,7 +111,7 @@ public class ItemManager : BaseManager
 
         if (_bounds.TryGetValue(type, out Bounds bounds) == false)
         {
-            AddBounds(gameObject, type);
+            AddBounds(gameObject, type, item.BoundFactor);
         }
 
         if (item != null)
@@ -155,7 +155,7 @@ public class ItemManager : BaseManager
         Managers.Resource.Destroy(gameObject, time);
     }
 
-    private void AddBounds(GameObject gameObject, Define.ItemType type)
+    private void AddBounds(GameObject gameObject, Define.ItemType type, float boundsFactor)
     {
         MeshRenderer[] renderers = gameObject.transform.GetComponentsInChildren<MeshRenderer>();
         Bounds combindWorldBounds = new Bounds();
@@ -170,6 +170,7 @@ public class ItemManager : BaseManager
 
         Bounds localBounds = new Bounds();
         localBounds.SetMinMax(localMin, localMax);
+        localBounds.size *= boundsFactor;
 
         _bounds.Add(type, localBounds);
     }
@@ -218,15 +219,18 @@ public class ItemManager : BaseManager
 
     void SetMaterialTransparent(Material mat)
     {
+        mat.SetFloat("_Surface", 1); // 0: Opaque, 1: Transparent
+        mat.SetFloat("_Blend", 0);   // Blend Mode (Alpha)
+        mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+
+        // 알파 프리멀티플이 적용되지 않게 설정
+        mat.SetFloat("_AlphaClip", 0);
+
         mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
         mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
         mat.SetInt("_ZWrite", 0);
-        mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent; // Transparent 큐 설정
 
-        mat.SetOverrideTag("RenderType", "Transparent");
-        mat.EnableKeyword("_ALPHABLEND_ON");
-        mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
-        mat.DisableKeyword("_ALPHATEST_ON");
     }
 
 }

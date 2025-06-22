@@ -65,7 +65,10 @@ public class UI_Indicator : UI_Base
             gameObject.SetActive(false);
             return;
         }
+    }
 
+    private void LateUpdate()
+    {
         LookTargetOnScreenSpace();
     }
 
@@ -76,13 +79,17 @@ public class UI_Indicator : UI_Base
             return;
         }
 
-        Vector3 screenCenterPos = new Vector3(Screen.width / 2, Screen.height / 2, 0f);
+        GameObject playerObject = (Managers.Scene.CurrentScene as GameScene).GamePlayer.gameObject;
+        Vector3 startPos = playerObject.transform.position;
+        Vector3 startScreenPos = Camera.main.WorldToScreenPoint(startPos);
+
+        //  Vector3 screenCenterPos = new Vector3(Screen.width / 2, Screen.height / 2, 0f);
 
         Vector3 targetPos = Target.transform.position;
         Vector3 targetScreenPos = Camera.main.WorldToScreenPoint(targetPos);
         targetScreenPos.z = 0f;
 
-        Vector3 dirToTarget = (targetScreenPos - screenCenterPos);
+        Vector3 dirToTarget = (targetScreenPos - startScreenPos);
         Vector3 originLook = Vector3.left;
 
         if (dirToTarget.magnitude < HideRange)
@@ -100,6 +107,7 @@ public class UI_Indicator : UI_Base
         float deltaAngle = Mathf.Acos(dot);
         Vector3 axis = Vector3.Cross(originLook, dirToTarget).normalized;
 
+        transform.position = startScreenPos;
         transform.rotation = Quaternion.AngleAxis(deltaAngle * Mathf.Rad2Deg, axis);
     }
 
