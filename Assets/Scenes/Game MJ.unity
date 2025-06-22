@@ -121,7 +121,7 @@ NavMeshSettings:
     preserveTilesOutsideBounds: 0
     debug:
       m_Flags: 0
-  m_NavMeshData: {fileID: 23800000, guid: d534a827ea2127c488f5a57e1f3453af, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: ff42e368e2aade1488bb612f5f1bfd2a, type: 2}
 --- !u!4 &7370919 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5733023922286739750, guid: 21de31aa2151f42f9a60bc2340b19c8d, type: 3}
@@ -620,8 +620,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   navMeshes:
-  - {fileID: 23800000, guid: 6b9a108bfbbb6df46aa4e329b4729aff, type: 2}
-  - {fileID: 23800000, guid: d534a827ea2127c488f5a57e1f3453af, type: 2}
+  - {fileID: 23800000, guid: 4fe9946b1fde0c546824f5518d1817be, type: 2}
+  - {fileID: 23800000, guid: f62f91742485fe849931c577368e7ddd, type: 2}
   _curIdx: 0
 --- !u!4 &210755307
 Transform:
@@ -13401,7 +13401,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7458699852541806594, guid: b154164866e7c9b47acbd423eb534c85, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11.044
+      value: -4.2
       objectReference: {fileID: 0}
     - target: {fileID: 7458699852541806594, guid: b154164866e7c9b47acbd423eb534c85, type: 3}
       propertyPath: m_LocalPosition.y
@@ -13409,7 +13409,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7458699852541806594, guid: b154164866e7c9b47acbd423eb534c85, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -38.606
+      value: -12.02
       objectReference: {fileID: 0}
     - target: {fileID: 7458699852541806594, guid: b154164866e7c9b47acbd423eb534c85, type: 3}
       propertyPath: m_LocalRotation.w

@@ -102,15 +102,14 @@ public class CoroutineHelper : MonoBehaviour
 
         Coroutine coroutine = Instance.StartCoroutine(routine);
 
-        //if (coroutine != null)
-        //{
+        if (coroutine != null)
+        {
             CoOutInfo info = new CoOutInfo(routineName, routine, coroutine);
             CoroutineDict[obj].Add(routineName, info);
             return info;
-        //}
+        }
 
-        //Debug.LogError("CoroutineHelper : Failed StartCoroutine");
-        //return new CoOutInfo();
+        return new CoOutInfo();
     }
 
     public static bool MyStopCoroutine(object obj, IEnumerator routine)
@@ -119,13 +118,11 @@ public class CoroutineHelper : MonoBehaviour
 
         if (CoroutineDict.ContainsKey(obj) == false)
         {
-            Debug.LogError("CoroutineHelper : Not contains key obj");
             return false;
         }
 
         if (CoroutineDict[obj].ContainsKey(routineName) == false)
         {
-            Debug.LogError("CoroutineHelper : Not contains key routine");
             return false;
         }
 

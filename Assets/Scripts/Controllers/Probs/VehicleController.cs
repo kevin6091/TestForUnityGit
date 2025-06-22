@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -33,12 +34,15 @@ public class VehicleController : ProbController
             }
         }
     }
-
     public int WaitingLineIndex { get; set; } = 0;
-
     public TargetHolder Target { get; set; } = null;
+    public bool IsStoped { get; set; } = false;
+    public bool IsTopReached { get { return IsStoped && WaitingLineIndex == 0; } }
+    public Action DequeueAction { get; set; } = null;
+    public bool IsSatisfiedNees { get; set; } = false;
+    public int NumItem { get; set; } = 0;
+    public Transform TargetTransform { get; set; } = null;
 
-    public bool IsFirst { get; set; } = false;
 
     public override void Init()
     {
@@ -53,6 +57,8 @@ public class VehicleController : ProbController
         State = Define.State.Idle;
 
         Target = gameObject.GetOrAddComponent<TargetHolder>();
+
+        TargetTransform = transform;
     }
 
     public bool MoveToTarget(float moveSpeed)
