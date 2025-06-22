@@ -7,8 +7,34 @@ using UnityEngine;
 
 public class GameScene : BaseScene
 {
-    public PlayerController GamePlayer { get; private set; } = null;
-    public UI_GameScene SceneUI { get; private set; } = null;
+    PlayerController _gamePlayer;
+    public PlayerController GamePlayer 
+    { 
+        get 
+        { 
+            if (_gamePlayer == null)
+            {
+                _gamePlayer = GameObject.Find("Player").GetComponent<PlayerController>();
+            }
+
+            return _gamePlayer; 
+        }
+    } 
+
+    private UI_GameScene _sceneUI;
+    public UI_GameScene SceneUI 
+    { 
+        get
+        {
+            if(_sceneUI == null)
+            {
+                _sceneUI = Managers.UI.ShowSceneUI<UI_GameScene>();
+                Managers.UI.ShowSceneUI<UI_Joystick>("UI_Joystick");
+            }
+
+            return _sceneUI;
+        }
+    }
 
     public Action WorldEvents { get; set; } = null;
 
@@ -23,17 +49,11 @@ public class GameScene : BaseScene
         //  TestZone
         TestInit();
 
-        GamePlayer = GameObject.Find("Player").GetComponent<PlayerController>();
-
         Managers.PlayData.SetAutoSave(true, 30f);
-        Managers.UI.ShowSceneUI<UI_GameScene>();
-        Managers.UI.ShowSceneUI<UI_Joystick>("UI_Joystick");
         Managers.Upgrade.OnUpgradeHandler -= OnUpgrade;
         Managers.Upgrade.OnUpgradeHandler += OnUpgrade;
         Managers.Event.Unsubscribe(Define.Events.OpeningBusiness, OnOpeningBusiness);
         Managers.Event.Subscribe(Define.Events.OpeningBusiness, OnOpeningBusiness);
-
-        SceneUI = GameObject.FindAnyObjectByType<UI_GameScene>();
 
         int numEmployee = Managers.PlayData.UpgradeData.EmployeeCountLevel - 1;
         for (int i = 0; i < numEmployee; ++i)
@@ -174,7 +194,7 @@ public class GameScene : BaseScene
 
         if (Input.GetKeyDown(KeyCode.R))
         {
-            Managers.UI.ShowPopupUI<UI_Popup_HR>();
+            Managers.UI.ShowPopupUI<UI_Popup_UpgradeEmployee>();
         }
     }
 

@@ -14,16 +14,18 @@ public class Mission : MonoBehaviour
     int _exp;
     [SerializeField]
     List<GameObject> _targetObjects;
+    [SerializeField]
+    List<GameObject> _destroyObjects;
 
     private List<MissionCondition> _conditions = new List<MissionCondition>();
 
-    public bool IsComplete 
-    { 
+    public bool IsComplete
+    {
         get
         {
-            foreach(MissionCondition condition in _conditions)
+            foreach (MissionCondition condition in _conditions)
             {
-                if(condition.State != MissionCondition.MissionState.Complete)
+                if (condition.State != MissionCondition.MissionState.Complete)
                 {
                     return false;
                 }
@@ -58,8 +60,11 @@ public class Mission : MonoBehaviour
     {
         MissionCondition[] missionConditions = GetComponentsInChildren<MissionCondition>();
         _conditions = new List<MissionCondition>(missionConditions);
+    }
 
-        foreach(MissionCondition condition in missionConditions)
+    private void Start()
+    {
+        foreach (MissionCondition condition in _conditions)
         {
             condition.OnCompleteHandler -= OnCompleteMissionCondition;
             condition.OnCompleteHandler += OnCompleteMissionCondition;
@@ -69,10 +74,6 @@ public class Mission : MonoBehaviour
         {
             mission.NextMissions.Add(this);
         }
-    }
-
-    private void Start()
-    {
     }
 
     public void Enter()
@@ -85,14 +86,15 @@ public class Mission : MonoBehaviour
         //  Focus
         CameraController camera = Camera.main.GetComponent<CameraController>();
 
-        yield return new WaitUntil(() => camera.Mode == Define.CameraMode.QuarterView);
+        yield return new WaitUntil(() => camera.Mode == Define.CameraMode.QuarterView_Idle);
         List<Transform> targets = new List<Transform>();
         foreach (GameObject go in _targetObjects)
         {
             targets.Add(go.transform);
         }
 
-        camera.SetFocus(6f, targets, 0.5f, 2f, 0.5f);
+        const float targetSize = 9.6f, lerpTime = 0.5f, restTime = 2f, returnTime = 0.5f;
+        camera.SetFocus(targetSize, targets, lerpTime, restTime, returnTime);
 
         //  Script
         GameScene scene = Managers.Scene.CurrentScene as GameScene;
@@ -102,20 +104,49 @@ public class Mission : MonoBehaviour
 
     public void OnCompleteMissionCondition(MissionCondition condition)
     {
-        if(_conditions.Contains(condition) == true)
+        if (_conditions.Contains(condition) == true)
         {
             condition.OnCompleteHandler -= OnCompleteMissionCondition;
         }
 
-        if(IsComplete)
+        if (IsComplete)
         {
-            Complete();
+            OnComplete();
         }
     }
 
-    public void Complete()
+    public void OnForcedCompleteMissionCondition(MissionCondition condition)
     {
+        if (_conditions.Contains(condition) == true)
+        {
+            condition.OnCompleteHandler -= OnCompleteMissionCondition;
+        }
+    }
+
+    public void ForcedComplete()
+    {
+        foreach (MissionCondition condition in _conditions)
+        {
+            condition.Complete(condition);
+        }
+    }
+
+    private void OnComplete()
+    {
+        foreach(GameObject destroyObject in _destroyObjects)
+        {
+            GameObject.Destroy(destroyObject);
+        }
+
+        if(Managers.PlayData.IsClearedMission(name))
+        {
+            return;
+        }
+
         OnCompleteHandler?.Invoke(this);
+
+        Managers.PlayData.AddClearMission(this.name);
+        Managers.PlayData.SaveAll();
         Managers.Event.TriggerEvent(Define.Events.MissionComplete);
     }
 }

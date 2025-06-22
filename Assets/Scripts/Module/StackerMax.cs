@@ -19,7 +19,8 @@ public class StackerMax : MonoBehaviour
     {
         textUIObject = Managers.Resource.Instantiate("UI/WorldSpace/UI_WorldText", transform);
         UI_WorldText text = textUIObject.GetComponent<UI_WorldText>();
-        text.Text = "Max";
+        text.Text = "MAX";
+        text.FontSize = 0.5f;
         text.Offset = _offset;
         textUIObject.name = "MaxTextUI";
 

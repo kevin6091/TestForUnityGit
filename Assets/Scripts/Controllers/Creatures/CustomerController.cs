@@ -38,6 +38,13 @@ public class CustomerController : CreatureController
         }
     }
 
+    [SerializeField]
+    AudioClip _biteSound = null;
+    [SerializeField]
+    ParticleSystem _biteEffect = null;
+    [SerializeField]
+    GameObject _biteEffectPivot = null;
+
     private InteractCollider _interactCollider = null;
     public InteractCollider InteractCollider { get { return _interactCollider; } private set { _interactCollider = value; } }
 
@@ -68,19 +75,33 @@ public class CustomerController : CreatureController
 
         UI_Needs = Managers.UI.MakeWorldSpaceUI<UI_Needs>(transform);
 
-        //  Sync Hand Socket Stacker
-        for (int i = 0; i < transform.childCount; ++i)
-        {
-            if (transform.GetChild(i).name == "Stacker")
-            {
-                _IKController.LeftHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().LeftHandSocket;
-                _IKController.RightHandTarget = transform.GetChild(i).gameObject.GetComponent<Stacker>().RightHandSocket;
-            }
+        Stat.MaxStackSize = 10;
+        Stat.MoveSpeed = 3f;
+        Stat.RotateSpeed = 1000f;
 
-            else if(transform.GetChild(i).name == "InteractCollider")
-            {
-                InteractCollider = transform.GetChild(i).GetComponent<InteractCollider>();
-            }
+        InteractCollider = transform.GetComponentInChildren<InteractCollider>();
+        _IKController.LinkStackerSocket(Stacker); 
+    }
+
+    public override void LateInit()
+    {
+        base.LateInit();
+
+        Stacker.MaxSize = Stat.MaxStackSize;
+    }
+
+    private void OnBite()
+    {
+        if(_biteSound)
+        {
+            Managers.Sound.Play(_biteSound);
+        }
+
+        if(_biteEffect &&
+            _biteEffectPivot)
+        {
+            _biteEffect.transform.position = _biteEffectPivot.transform.position;
+            _biteEffect.Play();
         }
     }
 

@@ -9,7 +9,6 @@ public class FireWoodsController : ProbController
     Coroutine _coroutineHandle = null;
 
     private int _remainWoods;
-    private int _originPlayerStackSize;
     List<GameObject> _dummyWoods = new List<GameObject>();
 
     protected override void Awake()
@@ -43,11 +42,6 @@ public class FireWoodsController : ProbController
 
         _interacCollider.TriggerEnterEvents += OnTriggerEnter;
         _interacCollider.TriggerExitEvents += OnTriggerExit;
-
-        GameScene scene = Managers.Scene.CurrentScene as GameScene;
-        PlayerController player = scene.GamePlayer;
-        _originPlayerStackSize = player.Stacker.MaxSize;
-        player.Stacker.MaxSize = _remainWoods;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -116,10 +110,5 @@ public class FireWoodsController : ProbController
 
             yield return new WaitForSeconds(0.1f);
         }
-
-        GameScene scene = Managers.Scene.CurrentScene as GameScene;
-        PlayerController player = scene.GamePlayer;
-
-        player.Stacker.MaxSize = _originPlayerStackSize;
     }
 }

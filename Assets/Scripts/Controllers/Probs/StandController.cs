@@ -14,6 +14,10 @@ public class StandController : ProbController, ITipBox
     [SerializeField]
     private Define.ItemType _needsType = Define.ItemType.Apple;
 
+    [SerializeField]
+    private Transform _interactLookTarget = null;
+    public Transform InteractLookTarget {  get { return _interactLookTarget; } }
+
     #region Scetion Work Property
     [field: SerializeField] Work NextWork_BugerServing_Stand { get; set; } = null;
     [field: SerializeField] Work Work_Counter { get; set; } = null;
@@ -43,10 +47,11 @@ public class StandController : ProbController, ITipBox
 
         State = Define.State.Idle;
 
-        WaitingLine.topReachedEvents += OnWaitingLineTopReached;
+        Stacker.MaxSize = 30;
+        Stacker.OverflowProc = Stacker.OverflowProcType.Discard;
 
         //  Todo : Refactoring
-        WaitingLine.Offset = WaitingLine.transform.forward * -1f * 2f;
+        WaitingLine.Offset = WaitingLine.transform.forward * -1f * 2.5f;
 
         #region Section Work Init
         // BugerSeving Stand
@@ -65,11 +70,6 @@ public class StandController : ProbController, ITipBox
             !WaitingLine.IsEmpty &&
             WaitingLine.Peek().State == Define.State.Idle;
         return value;
-    }
-
-    private void OnWaitingLineTopReached()
-    {
-
     }
 
     public void AddMoney(int money)

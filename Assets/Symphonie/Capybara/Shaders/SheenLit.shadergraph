@@ -792,9 +792,6 @@
     },
     "m_ActiveTargets": [
         {
-            "m_Id": "a85365c1c78249628c604a60e3bd9854"
-        },
-        {
             "m_Id": "58963597e2da4b96bbe9bae7afc5afa5"
         }
     ]
@@ -3902,23 +3899,6 @@
 }
 
 {
-    "m_SGVersion": 2,
-    "m_Type": "UnityEditor.Rendering.BuiltIn.ShaderGraph.BuiltInTarget",
-    "m_ObjectId": "a85365c1c78249628c604a60e3bd9854",
-    "m_ActiveSubTarget": {
-        "m_Id": "b84056980e554c609c393dc88e701166"
-    },
-    "m_AllowMaterialOverride": false,
-    "m_SurfaceType": 0,
-    "m_ZWriteControl": 0,
-    "m_ZTestMode": 4,
-    "m_AlphaMode": 0,
-    "m_RenderFace": 2,
-    "m_AlphaClip": false,
-    "m_CustomEditorGUI": ""
-}
-
-{
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
     "m_ObjectId": "a8e0e2b359924950ae97eff55e7b5e39",
@@ -4052,14 +4032,6 @@
     "m_Value": 0.0,
     "m_DefaultValue": 0.0,
     "m_Labels": []
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.BuiltIn.ShaderGraph.BuiltInLitSubTarget",
-    "m_ObjectId": "b84056980e554c609c393dc88e701166",
-    "m_WorkflowMode": 1,
-    "m_NormalDropOffSpace": 0
 }
 
 {

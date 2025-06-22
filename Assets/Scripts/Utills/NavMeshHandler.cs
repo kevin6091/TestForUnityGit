@@ -37,7 +37,20 @@ public class NavMeshHandler : MonoBehaviour
 
     private void Awake()
     {
-        Managers.Event.Subscribe(Define.Events.BuildBridge, OnBuildBridge);
+
+    }
+
+    private void Start()
+    {
+        if (Managers.PlayData.IsClearedMission("Mission_BuildBridge"))
+        {
+            OnBuildBridge();
+        }
+
+        else
+        {
+            Managers.Event.Subscribe(Define.Events.BuildBridge, OnBuildBridge);
+        }
 
         NavMesh.RemoveAllNavMeshData();
         NavMesh.AddNavMeshData(navMeshes[_curIdx]);

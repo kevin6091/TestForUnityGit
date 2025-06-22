@@ -129,7 +129,7 @@ namespace Define
 
     public enum CameraMode
     {
-        QuarterView,
+        QuarterView_Idle,
         QuarterView_Focus,
         TopView,
         Free,

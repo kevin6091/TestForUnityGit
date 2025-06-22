@@ -46,7 +46,7 @@ public class UpgradeTask : MonoBehaviour
         InteractCollider.TriggerStayEvents += OnTriggerStay;
         InteractCollider.TriggerExitEvents += OnTriggerExit;
 
-        UI = gameObject.GetComponentInChildren<UI_UpgradeTask>();
+        UI = gameObject.GetComponentInChildren<UI_UpgradeTask>();        
     }
 
     private void Start()
@@ -62,6 +62,25 @@ public class UpgradeTask : MonoBehaviour
         }
 
         UI.RemainCost = (int)(Progress.MaxProgress - Progress.CurProgress);
+
+
+        GameScene scene = Managers.Scene.CurrentScene as GameScene;
+        if (scene)
+        {
+            scene.SceneUI.AddUpgradeIndicator(gameObject);
+        }
+
+        Progress.OnCompleteHandler -= OnCompleteProgress;
+        Progress.OnCompleteHandler += OnCompleteProgress;
+    }
+
+    private void OnCompleteProgress(Progress progress)
+    {
+        GameScene scene = Managers.Scene.CurrentScene as GameScene;
+        if (scene)
+        {
+            scene.SceneUI.RemoveUpgradeIndicator(gameObject);
+        }
     }
 
     private void OnTriggerEnter(Collider collision)

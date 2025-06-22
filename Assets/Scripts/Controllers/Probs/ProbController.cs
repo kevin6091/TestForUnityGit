@@ -106,6 +106,7 @@ public abstract class ProbController : MonoBehaviour
         int upgradeLevel = Managers.PlayData.InfraData.upgradeLevel;
         if (_upgradeLevel <= upgradeLevel)
         {
+            DestroyUpgardeTask();
             return;
         }
         
@@ -156,6 +157,15 @@ public abstract class ProbController : MonoBehaviour
         upgradeTask.gameObject.SetActive(true);
 
         InitUpgradeTask(upgradeTask);
+    }
+
+    private void DestroyUpgardeTask()
+    {
+        UpgradeTask upgradeTask = GetComponentInChildren<UpgradeTask>();
+        if (upgradeTask != null)
+        {
+            Managers.Resource.Destroy(upgradeTask.gameObject, 0f);
+        }
     }
 
     protected virtual void InitUpgradeTask(UpgradeTask upgradeTask)

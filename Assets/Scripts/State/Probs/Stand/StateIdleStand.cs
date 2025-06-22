@@ -9,6 +9,7 @@ public class StateIdleStand : StateStand
     const int price = 120;
     int _numNeeds = 0;
 
+
     CustomerController _topCustomer = null;
     CustomerController TopCustomer
     {
@@ -31,6 +32,9 @@ public class StateIdleStand : StateStand
     {
         base.Execute();
         FindTopCustomer();
+
+        RotateHoldObject();
+
     }
 
     public override void Exit()
@@ -70,6 +74,30 @@ public class StateIdleStand : StateStand
         TopCustomer.Events[CreatureController.EventType.NeedsEnough] -= OnTopCustomerNeedsEnough;
     }
 
+    private void RotateHoldObject()
+    {
+        if (!TopCustomer || Context.WaitingLine.IsEmpty || !Context.Holder.HoldObject)
+        {
+            return;
+        }
+
+        Transform src = Context.Holder.HoldObject.transform;
+        Transform dst = Context.InteractLookTarget;
+
+        if (!src || !dst)
+        {
+            return;
+        }
+
+        Vector3 dir = dst.position - src.position;
+        Vector3 dirXZ = dir;
+        dirXZ.y = 0f;
+        dirXZ = dirXZ.normalized;
+
+        Quaternion lookRotation = Quaternion.LookRotation(dirXZ);
+        src.transform.rotation = Quaternion.Slerp(src.transform.rotation, lookRotation, 3f * Time.deltaTime);
+    }
+
     private IEnumerator Co_TransferToCustomer()
     {
         float accTime = 0f;
@@ -91,7 +119,7 @@ public class StateIdleStand : StateStand
                     yield break;
                 }
 
-                if (Context.Stacker.IsEmpty || 
+                if (Context.Stacker.IsEmpty ||
                     Context.Holder.HoldObject == null)
                 {
                     continue;

@@ -12,7 +12,20 @@ using UnityEngine.UIElements;
 public class Stacker : MonoBehaviour
 {
     private List<Stack<GameObject>> _stacks = new List<Stack<GameObject>> { new Stack<GameObject>() };
-    public int MaxSize { get; set; } = 999;
+    private HashSet<Define.ItemType> _nonCountableTypes = new HashSet<Define.ItemType>();
+
+    public enum OverflowProcType
+    {
+        Block,
+        Discard,
+    }
+
+    public OverflowProcType OverflowProc { get; set; } = OverflowProcType.Block;
+
+    [SerializeField]
+    int _maxSize = 999;
+
+    public int MaxSize { get { return _maxSize; } set { _maxSize = value; } }
     private List<Vector3> Offsets { get; set; }
     private List<Transform> Roots { get; set; }
     private int NumLine { get { return _stacks.Count; } }
@@ -31,9 +44,31 @@ public class Stacker : MonoBehaviour
         }
     }
     public bool IsEmpty { get { return Count == 0; } }
-    public bool IsFull { get { return Count >= MaxSize; } }
+    public bool IsFull
+    {
+        get
+        {
+            if (IsEmpty ||
+                !IsCountable(ItemType))
+            {
+                return false;
+            }
+
+            return Count >= MaxSize;
+        }
+    }
     private int LastIndex { get { return (Count % NumLine); } }
     private int NextIndex { get { return (LastIndex + 1) % NumLine; } }
+
+    private bool IsCountable(Define.ItemType type)
+    {
+        return !_nonCountableTypes.Contains(type);
+    }
+
+    private bool IsCountable(GameObject gameObject)
+    {
+        return IsCountable(Managers.Item.GetType(gameObject));
+    }
 
     private Dictionary<GameObject, Coroutine> _moveCoroutinHandles = new Dictionary<GameObject, Coroutine>();
     private Dictionary<GameObject, Coroutine> _rotateCoroutinHandles = new Dictionary<GameObject, Coroutine>();
@@ -42,10 +77,10 @@ public class Stacker : MonoBehaviour
     {
         set
         {
-            if(value == true)
+            if (value == true)
             {
                 Renderer[] renderers = GetComponentsInChildren<Renderer>();
-                foreach(Renderer renderer in renderers)
+                foreach (Renderer renderer in renderers)
                 {
                     renderer.enabled = true;
                 }
@@ -135,14 +170,14 @@ public class Stacker : MonoBehaviour
             return null;
         }
 
-        return _stacks[LastIndex].Pop(); 
+        return _stacks[LastIndex].Pop();
     }
 
     private void PushNextStack(GameObject gameObject)
     {
         _stacks[NextIndex].Push(gameObject);
 
-        if(Count == 1)
+        if (Count == 1)
         {
             Bounds bounds = Managers.Item.GetWorldBounds(gameObject);
 
@@ -204,7 +239,7 @@ public class Stacker : MonoBehaviour
     //  time == 물건을 하나씩 빼서 전달하는 시간
     public void TransferOtherStacker(Stacker other, float time)
     {
-        StartCoroutine(Co_TransferOtherStacker(other, time));
+        StartCoroutine(Co_TransferAll(other, time));
     }
 
     private void Awake()
@@ -228,6 +263,10 @@ public class Stacker : MonoBehaviour
         root.parent = transform;
         root.localPosition = Vector3.zero;
         Roots.Add(root);
+
+        _nonCountableTypes.Add(Define.ItemType.Trash);
+        _nonCountableTypes.Add(Define.ItemType.Wood);
+        _nonCountableTypes.Add(Define.ItemType.Money);
     }
 
     private void Start()
@@ -237,6 +276,8 @@ public class Stacker : MonoBehaviour
 
     public bool Push(GameObject gameObject)
     {
+        const float lerpTime = 0.2f;
+
         if (null == gameObject)
         {
             return false;
@@ -249,28 +290,28 @@ public class Stacker : MonoBehaviour
             return false;
         }
 
-        if (Count >= MaxSize && 
-            ItemType != Define.ItemType.Trash)
+        if (IsFull)
         {
-            return false;
+            if (OverflowProc == OverflowProcType.Discard)
+            {
+                SetParentObject(gameObject);
+                gameObject.transform.localScale = new Vector3(1f, 1f, 1f);
+                StartCoroutine(Co_MoveToStackingPosition(gameObject, lerpTime));
+                Item.Destroy(gameObject, lerpTime);
+
+                return true;
+            }
+
+            else if (OverflowProc == OverflowProcType.Discard)
+            {
+                return false;
+            }
         }
 
         ItemType = newItemType;
 
-        GameObject parentObject = PeekNextIndex();
-        Transform parent = null;
-        if (null == parentObject)
-        {
-            parent = Roots[NextIndex];
-        }
-        else
-        {
-            parent = parentObject.transform;
-        }
+        SetParentObject(gameObject);
 
-        const float lerpTime = 0.2f;
-
-        gameObject.transform.SetParent(parent);
         gameObject.transform.localScale = new Vector3(1f, 1f, 1f);
         Coroutine moveCoroutine = StartCoroutine(Co_MoveToStackingPosition(gameObject, lerpTime));
         if (moveCoroutine != null)
@@ -287,8 +328,7 @@ public class Stacker : MonoBehaviour
         PushNextStack(gameObject);
         pushEvent?.Invoke();
 
-        if (IsFull &&
-            ItemType != Define.ItemType.Trash)
+        if (IsFull)
         {
             fullEvent?.Invoke();
         }
@@ -340,6 +380,22 @@ public class Stacker : MonoBehaviour
         Quaternion resultRotation = Quaternion.identity;
 
         return resultRotation;
+    }
+
+    private void SetParentObject(GameObject gameObject)
+    {
+        GameObject parentObject = PeekNextIndex();
+        Transform parent = null;
+        if (null == parentObject)
+        {
+            parent = Roots[NextIndex];
+        }
+        else
+        {
+            parent = parentObject.transform;
+        }
+
+        gameObject.transform.SetParent(parent);
     }
 
     public void Lean(Quaternion targetRotation, float time, float waitTime)
@@ -459,7 +515,7 @@ public class Stacker : MonoBehaviour
             Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
             Vector3 parentPos = gameObject.transform.parent.position;
 
-            if(gameObject.transform.parent.name.Contains("Root") == true)
+            if (gameObject.transform.parent.name.Contains("Root") == true)
             {
                 Vector3 targetPos = parentPos + curAdditonalForce;
                 gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
@@ -480,7 +536,7 @@ public class Stacker : MonoBehaviour
         }
     }
 
-    private IEnumerator Co_TransferOtherStacker(Stacker other, float time, Func<bool> func = null)
+    private IEnumerator Co_TransferAll(Stacker other, float time, Func<bool> func = null)
     {
         while (other.MaxSize > other.Count &&
             !IsEmpty)
@@ -497,10 +553,28 @@ public class Stacker : MonoBehaviour
                 Push(popObject);
                 yield break;
             }
+
             yield return new WaitForSeconds(time);
         }
 
         yield break;
+    }
+
+    public bool Transfer(Stacker other)
+    {
+        if (IsFull ||
+            other.IsEmpty)
+        {
+            return false;
+        }
+
+        if (!IsEmpty &&
+            ItemType != other.ItemType)
+        {
+            return false;
+        }
+
+        return Push(other.Pop());
     }
 
     //  Todo : Player의 경우에만 충돌로인한 오브젝트와의 협업이 이루어져야함

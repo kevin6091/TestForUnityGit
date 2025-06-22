@@ -12,7 +12,7 @@ public class StateEatCustomer : StateCustomer
     {
         base.Enter();
 
-        Context.CrossFadeInFixedTimeSeparateAnim("EAT", "SIT", 0.2f);
+        Context.CrossFadeInFixedTimeAnim("EAT", 0.2f);
 
         Context.Agent.updatePosition = false;
         Context.StartCoroutine(Context.Co_LerpToObject_Wrap(Context.Target.TargetObj, 0.2f));
@@ -31,7 +31,5 @@ public class StateEatCustomer : StateCustomer
         base.Exit();
 
         Context.Agent.updatePosition = true;
-
-        Context.EndSeparateAnim(0.2f);
     }
 }

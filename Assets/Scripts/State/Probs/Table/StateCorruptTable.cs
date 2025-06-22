@@ -13,13 +13,17 @@ public class StateCorruptTable : StateTable
     {
         base.Enter();
 
-        for(int i = 0; i < Context.Holders.Count; ++i)
-        {
-            GameObject trashObject = Managers.Item.Create(Define.ItemType.Trash).gameObject;
-            trashObject.transform.position = Context.Holders[i].transform.position;
+        //for(int i = 0; i < Context.Holders.Count; ++i)
+        //{
+        //    GameObject trashObject = Managers.Item.Create(Define.ItemType.Trash).gameObject;
+        //    trashObject.transform.position = Context.Holders[i].transform.position;
 
-            _renderTrashes.Add(trashObject);
-        }
+        //    _renderTrashes.Add(trashObject);
+        //}
+
+        GameObject trashObject = Managers.Item.Create(Define.ItemType.Trash).gameObject;
+        trashObject.transform.position = Context.Stacker.transform.position;
+        _renderTrashes.Add(trashObject);
 
         //  TODO: RenderTrash, Chair Anim
     }

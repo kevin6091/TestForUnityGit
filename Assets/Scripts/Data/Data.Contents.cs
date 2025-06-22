@@ -150,11 +150,18 @@ namespace Data
     }
 
     [Serializable]
+    public class MissionClear
+    {
+        public string[] clearMissions;
+    }
+
+    [Serializable]
     public class PlayData
     {
         public Infra Infra;
         public Upgrade Upgrade;
         public Resource Resource;
+        public MissionClear MissionClear;
     }
 
     #endregion
