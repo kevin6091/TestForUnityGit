@@ -137,10 +137,10 @@ public class CameraController : MonoBehaviour
 
             Vector3 curPos = Vector3.Lerp(startPos, target.transform.position + _delta, ratio);
             Vector3 direction = (target.transform.position - curPos).normalized;
-            Quaternion curRotation = Quaternion.Slerp(startQuat, Quaternion.LookRotation(direction), ratio);
+            //  Quaternion curRotation = Quaternion.Slerp(startQuat, Quaternion.LookRotation(direction), ratio);
 
             transform.position = curPos;
-            transform.rotation = curRotation;
+            //  transform.rotation = curRotation;
 
             if (ratio >= 1f)
             {

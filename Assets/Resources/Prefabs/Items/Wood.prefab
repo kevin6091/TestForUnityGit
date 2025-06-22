@@ -59,6 +59,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0081e664389f73447974d6894f614630, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <ItemType>k__BackingField: 5
+  _boundsFactor: 1
 --- !u!1 &2586865801853603333
 GameObject:
   m_ObjectHideFlags: 0
@@ -171,6 +173,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0081e664389f73447974d6894f614630, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <ItemType>k__BackingField: 6
+  _boundsFactor: 1
 --- !u!1 &5149813195823889267
 GameObject:
   m_ObjectHideFlags: 0

@@ -68,6 +68,11 @@ public class SoundManager : BaseManager
         }
     }
 
+    public void SetVolume(Define.Sound type, float volume)
+    {
+        _audioSources[(int)type].volume = Mathf.Clamp(volume, 0f, 1f);
+    }
+
     AudioClip GetOrAddAudioClip(string path)
     {
         if (path.Contains("Sounds/") == false)

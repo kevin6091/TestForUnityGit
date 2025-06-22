@@ -30,7 +30,7 @@ public class UI_MissionText : UI_Base
 
     public override void Init()
     {
-        
+        GetTMP((int)TMPs.Text).text = "";
     }
 
     void EnterAnim()

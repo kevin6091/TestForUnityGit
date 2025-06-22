@@ -65,6 +65,8 @@ public class TipBox : MonoBehaviour
 
             money.gameObject.SetActive(false);
         }
+
+        Managers.Item.Destoy(moneyTemp.gameObject);
     }
 
     public void AddMoney(int money)

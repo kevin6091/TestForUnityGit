@@ -94,6 +94,7 @@ public class CustomerController : CreatureController
     {
         if(_biteSound)
         {
+            Managers.Sound.SetVolume(Define.Sound.Effect, 0.2f);
             Managers.Sound.Play(_biteSound);
         }
 

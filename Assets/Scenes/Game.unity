@@ -4583,7 +4583,7 @@ MonoBehaviour:
   _text: Selling
   _exp: 10
   _targetObjects:
-  - {fileID: 1994707486}
+  - {fileID: 0}
   _destroyObjects: []
   <RequireMissions>k__BackingField:
   - {fileID: 74932105}
@@ -5697,11 +5697,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a54f48444b2484a4ebce9bca33d64ce4, type: 3}
---- !u!1 &1994707486 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1646935552718586079, guid: c08aabdf5e6f60246bb14bbc6ac8c127, type: 3}
-  m_PrefabInstance: {fileID: 988307127282983555}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2007235394 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6857121493215387632, guid: 5c607d2fd54654f3dbbecbd041070f24, type: 3}

@@ -116,6 +116,11 @@ public class ItemManager : BaseManager
 
         if (item != null)
         {
+            if(item.ItemType != type)
+            {
+                Debug.Log($"ItemType not setup {gameObject.name} ");
+            }
+
             item.ItemType = type;
             Items.Add(gameObject, item);
             return item;
