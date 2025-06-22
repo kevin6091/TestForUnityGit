@@ -43,7 +43,7 @@ public class Stand_DTController : ProbController // Todo : ITipBox
         bool value = Holder.IsEmpty &&
             !Stacker.IsEmpty &&
             !WaitingLine.IsEmpty &&
-            WaitingLine.Peek.IsFirst == true;
+            WaitingLine.Peek.IsTopReached;
         return value;
     }
 

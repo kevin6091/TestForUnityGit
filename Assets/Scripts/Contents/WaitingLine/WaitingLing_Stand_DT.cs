@@ -42,7 +42,12 @@ public class WaitingLing_Stand_DT : MonoBehaviour
         vehicle.gameObject.SetActive(true); // 대기 큐에서 뺐으니 Active켜준다.
         Line.Enqueue(vehicle); // 실제 Line에 넣는다.
         vehicle.WaitingLineIndex = Line.Count - 1; // Index를 설정해준다.
-        vehicle.IsFirst = false;
+        vehicle.IsSatisfiedNees = false;
+        vehicle.NumItem = 0;
+        vehicle.IsStoped = false;
+
+        vehicle.DequeueAction -= DequeueLine;
+        vehicle.DequeueAction += DequeueLine;
 
         // vehicle의 Needs를 설정한다. - 랜덤
         vehicle.Needs = new Needs(Define.ItemType.Apple, UnityEngine.Random.Range(1, 5));
@@ -91,7 +96,7 @@ public class WaitingLing_Stand_DT : MonoBehaviour
                 accTime = 0.0f;
                 if (targetIndex == curVehicle.WaitingLineIndex)
                 {
-                    curVehicle.IsFirst = true;
+                    curVehicle.IsStoped = true;
                     yield break;
                 }
                 else
@@ -123,13 +128,16 @@ public class WaitingLing_Stand_DT : MonoBehaviour
 
             foreach (VehicleController vehicle in Line)
             {
+                vehicle.IsStoped = false;
                 GameObject curWayPoint = WayPoints[vehicle.WaitingLineIndex];
                 GameObject targetWayPoint = WayPoints[vehicle.WaitingLineIndex - 1];
                 vehicle.transform.position = Vector3.Lerp(curWayPoint.transform.position, targetWayPoint.transform.position, ratio);
                 vehicle.transform.rotation =Quaternion.Slerp(curWayPoint.transform.rotation, targetWayPoint.transform.rotation, ratio);
+
                 if (ratio >= 1.0f)
                 {
                     vehicle.WaitingLineIndex--;
+                    vehicle.IsStoped = true;
                 }
             }
 

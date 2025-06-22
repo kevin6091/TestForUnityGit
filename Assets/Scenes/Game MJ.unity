@@ -14,7 +14,7 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 9
-  m_Fog: 1
+  m_Fog: 0
   m_FogColor: {r: 0.83921576, g: 0.9568628, b: 0.9725491, a: 1}
   m_FogMode: 3
   m_FogDensity: 0.011
@@ -121,7 +121,7 @@ NavMeshSettings:
     preserveTilesOutsideBounds: 0
     debug:
       m_Flags: 0
-  m_NavMeshData: {fileID: 23800000, guid: d534a827ea2127c488f5a57e1f3453af, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: ff42e368e2aade1488bb612f5f1bfd2a, type: 2}
 --- !u!4 &7370919 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5733023922286739750, guid: 21de31aa2151f42f9a60bc2340b19c8d, type: 3}
@@ -327,6 +327,7 @@ MonoBehaviour:
   _targetObjects:
   - {fileID: 1169807096}
   - {fileID: 1281728998}
+  _destroyObjects: []
   <RequireMissions>k__BackingField:
   - {fileID: 1809627538}
 --- !u!114 &74932106
@@ -620,8 +621,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   navMeshes:
-  - {fileID: 23800000, guid: 6b9a108bfbbb6df46aa4e329b4729aff, type: 2}
-  - {fileID: 23800000, guid: d534a827ea2127c488f5a57e1f3453af, type: 2}
+  - {fileID: 23800000, guid: 4fe9946b1fde0c546824f5518d1817be, type: 2}
+  - {fileID: 23800000, guid: f62f91742485fe849931c577368e7ddd, type: 2}
   _curIdx: 0
 --- !u!4 &210755307
 Transform:
@@ -709,6 +710,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _interactCollider: {fileID: 1449726811}
+  _type: 0
 --- !u!23 &243229026
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -972,6 +974,7 @@ MonoBehaviour:
   _targetObjects:
   - {fileID: 1928082096}
   - {fileID: 272651863}
+  _destroyObjects: []
   <RequireMissions>k__BackingField:
   - {fileID: 1034898174}
 --- !u!114 &263009887
@@ -1914,6 +1917,7 @@ MonoBehaviour:
   _exp: 0
   _targetObjects:
   - {fileID: 6086760276998942785}
+  _destroyObjects: []
   <RequireMissions>k__BackingField:
   - {fileID: 1600871772}
 --- !u!1 &490241395
@@ -2931,6 +2935,7 @@ MonoBehaviour:
   _targetObjects:
   - {fileID: 190966075}
   - {fileID: 533800667}
+  _destroyObjects: []
   <RequireMissions>k__BackingField: []
 --- !u!4 &1034898175
 Transform:
@@ -3630,6 +3635,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1377714066}
   - component: {fileID: 1377714065}
+  - component: {fileID: 1377714067}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -3714,6 +3720,26 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 129.5, y: -26.4, z: 0}
+--- !u!114 &1377714067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377714064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Version: 1
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_LightLayerMask: 1
+  m_CustomShadowLayers: 0
+  m_ShadowLayerMask: 1
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
 --- !u!4 &1399867618 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 165076515498807427, guid: c2cef064f7bad44cabb664d113cce949, type: 3}
@@ -4382,6 +4408,7 @@ MonoBehaviour:
   _targetObjects:
   - {fileID: 1169807096}
   - {fileID: 1281728998}
+  _destroyObjects: []
   <RequireMissions>k__BackingField:
   - {fileID: 74932105}
 --- !u!114 &1600871773
@@ -4898,6 +4925,7 @@ MonoBehaviour:
   _targetObjects:
   - {fileID: 1533641236}
   - {fileID: 359083144}
+  _destroyObjects: []
   <RequireMissions>k__BackingField:
   - {fileID: 263009886}
 --- !u!1 &1847361978
@@ -13401,7 +13429,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7458699852541806594, guid: b154164866e7c9b47acbd423eb534c85, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11.044
+      value: -4.2
       objectReference: {fileID: 0}
     - target: {fileID: 7458699852541806594, guid: b154164866e7c9b47acbd423eb534c85, type: 3}
       propertyPath: m_LocalPosition.y
@@ -13409,7 +13437,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7458699852541806594, guid: b154164866e7c9b47acbd423eb534c85, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -38.606
+      value: -12.02
       objectReference: {fileID: 0}
     - target: {fileID: 7458699852541806594, guid: b154164866e7c9b47acbd423eb534c85, type: 3}
       propertyPath: m_LocalRotation.w
@@ -13597,6 +13625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _interactCollider: {fileID: 1122624275}
+  _type: 0
 --- !u!1001 &8523807375648869227
 PrefabInstance:
   m_ObjectHideFlags: 0

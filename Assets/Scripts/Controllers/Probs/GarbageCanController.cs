@@ -9,7 +9,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 class GarbageCanController : ProbController
-{
+{   
     [SerializeField]
     private Transform _targetTransform = null;
 

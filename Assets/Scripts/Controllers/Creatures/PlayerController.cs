@@ -62,6 +62,9 @@ public class PlayerController : CreatureController
 
         Stacker.pushEvent -= OnStackPushedSound;
         Stacker.pushEvent += OnStackPushedSound;
+
+        // Test
+        Stat.MoveSpeed = 10;
     }
 
     public override void LateInit()
