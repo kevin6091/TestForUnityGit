@@ -11,6 +11,8 @@ public class UI_Joystick : UI_Scene
 {
     [SerializeField] float _joystickRadius = 5.0f;
 
+    bool _isBlocked = false;
+
     enum Images
     {
         JoystickOutline,
@@ -34,10 +36,28 @@ public class UI_Joystick : UI_Scene
         panel.BindEvent(ShowJoystick, Define.UIEvent.Down);
         panel.BindEvent(HideJoystick, Define.UIEvent.Up);
         panel.BindEvent(DragJoystickHandle, Define.UIEvent.Drag);
+
+        Managers.Event.Subscribe(Define.Events.BlockJoyStiack, OnBlockJoyStick);
+        Managers.Event.Subscribe(Define.Events.UnBlockJoyStiack, OnUnBlockJoyStick);
+    }
+
+    private void OnBlockJoyStick()
+    {
+        _isBlocked = true;
+    }
+
+    private void OnUnBlockJoyStick()
+    {
+        _isBlocked = false;
     }
 
     private void ShowJoystick(PointerEventData data)
     {
+        if(_isBlocked)
+        {
+            return;
+        }
+
         GameObject outline = GetImage((int)Images.JoystickOutline).gameObject;
         GameObject handle = GetImage((int)Images.JoystickHandle).gameObject;
 
@@ -64,6 +84,11 @@ public class UI_Joystick : UI_Scene
 
     private void DragJoystickHandle(PointerEventData data)
     {
+        if (_isBlocked)
+        {
+            return;
+        }
+
         GameObject handle = GetImage((int)Images.JoystickHandle).gameObject;
         GameObject outline = GetImage((int)Images.JoystickOutline).gameObject;
 

@@ -159,6 +159,8 @@ namespace Define
         UpgradeInfra,
         BuildBridge,
         NavMeshChanged,
+        BlockJoyStiack,
+        UnBlockJoyStiack,
         END,
     }
 }
