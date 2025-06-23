@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using UnityEngine;
 
 public class Stand_DTController : ProbController // Todo : ITipBox
@@ -8,6 +9,7 @@ public class Stand_DTController : ProbController // Todo : ITipBox
     public Stacker Stacker { get; private set; } = null;
     public ObjectHolder Holder { get; private set; } = null;
     public WaitingLing_Stand_DT WaitingLine { get; private set; } = null;
+    public GameObject PackageMoveParabolicTarget { get; private set; } = null;
     //public TipBox TipBox { get; private set; } = null;
 
     #region Section Work Property
@@ -22,6 +24,7 @@ public class Stand_DTController : ProbController // Todo : ITipBox
         Holder = GetComponentInChildren<ObjectHolder>();
         Stacker = GetComponentInChildren<Stacker>();
         WaitingLine = GetComponentInChildren<WaitingLing_Stand_DT>();
+        PackageMoveParabolicTarget = transform.Find("PackageMoveParabolicTarget").gameObject;
         //TipBox = GetComponentInChildren<TipBox>();
 
         StateMachine.RegisterState<StateIdleStand_DT>(Define.State.Idle, this);

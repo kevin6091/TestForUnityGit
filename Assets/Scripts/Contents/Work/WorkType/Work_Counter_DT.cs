@@ -34,7 +34,7 @@ public class Work_Counter_DT : Work
             }
 
             VehicleController vehicle = stand_DTController.WaitingLine.Peek;
-            const float coolTime = 1.5f;
+            const float coolTime = 1.0f;
             const float lerpTime = 0.2f;
 
             if (stand_DTController.WaitingLine.Peek.IsTopReached == true && (accTime % coolTime <= Time.deltaTime - 0.001f || accTime % coolTime >= coolTime - Time.deltaTime + 0.001f))
@@ -43,7 +43,11 @@ public class Work_Counter_DT : Work
 
                 if (gameObject != null)
                 {
-                    StartCoroutine(Util.Co_MoveParabolic(gameObject, vehicle.TargetTransform, lerpTime));
+                    StartCoroutine(Util.Co_MoveParabolic(gameObject, stand_DTController.PackageMoveParabolicTarget.transform, lerpTime));
+
+                    yield return new WaitForSeconds(lerpTime + 0.4f);
+
+                    StartCoroutine(Util.Co_MoveParabolic(gameObject, vehicle.TargetTransform, lerpTime, 5.0f));
                     Managers.Item.Destoy(gameObject, lerpTime);
                     vehicle.NumItem++;
                 }

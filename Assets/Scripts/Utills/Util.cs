@@ -77,21 +77,21 @@ public class Util
         }
     }
 
-    public static IEnumerator Co_MoveParabolic(GameObject gameObject, Transform targetTransform, float lerpTime)
+    public static IEnumerator Co_MoveParabolic(GameObject gameObject, Transform targetTransform, float lerpTime, float additionalForce = 2.0f)
     // 이후 범용 함수가 있다면 그것으로 교체
     {
         float accTime = 0f;
         float maxTime = lerpTime;
 
         Vector3 startPos = gameObject.transform.position;
-        Vector3 additionalForce = new Vector3(0f, 2f, 0);
+        Vector3 additionalForceVector = new Vector3(0f, additionalForce, 0);
 
         while (gameObject != null)
         {
             accTime += Time.deltaTime;
             float ratio = Mathf.Min(accTime / maxTime, 1f);
 
-            Vector3 curAdditonalForce = additionalForce * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
+            Vector3 curAdditonalForce = additionalForceVector * Mathf.Sin(ratio * Mathf.Deg2Rad * 180f);
             Vector3 targetPos = targetTransform.position + curAdditonalForce;
             gameObject.transform.position = Vector3.Lerp(startPos, targetPos, ratio);
 
