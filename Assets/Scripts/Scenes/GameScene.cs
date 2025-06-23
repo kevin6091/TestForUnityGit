@@ -29,6 +29,7 @@ public class GameScene : BaseScene
             if(_sceneUI == null)
             {
                 _sceneUI = Managers.UI.ShowSceneUI<UI_GameScene>();
+
                 Managers.UI.ShowSceneUI<UI_Joystick>("UI_Joystick");
             }
 
@@ -44,6 +45,8 @@ public class GameScene : BaseScene
 
         SceneType = Define.Scene.Game;
         Dictionary<int, Data.Stat> dict = Managers.Data.StatDict;
+
+        UI_GameScene sceneUI = SceneUI;
 
         //  Todo : Refactoring
         //  TestZone
