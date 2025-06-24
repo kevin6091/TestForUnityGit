@@ -2,34 +2,34 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MissionCondition_Get : MissionCondition
+public class MC_TransferItem : MissionCondition
 {
     [SerializeField] Stacker _stacker = null;
-    [SerializeField] int _numGet = 0;
+    [SerializeField] int _numTranfer = 0;
     [SerializeField] Define.ItemType _type = Define.ItemType.END;
 
     private Needs _needs = null;
 
     private void Awake()
     {
-        _needs = new Needs(_type, _numGet);
+        _needs = new Needs(_type, _numTranfer);
     }
 
     private void Start()
     {
-        _stacker.pushEvent += OnPushedPlayerStacker;
+        _stacker.popEvent += OnPushedPlayerStacker;
     }
 
     private void OnPushedPlayerStacker()
     {
-        if(_stacker.ItemType != _needs.NeedType)
+        if (_stacker.ItemType != _needs.NeedType)
         {
             return;
         }
 
         _needs.AquireNeed();
 
-        if(_needs.IsEnough)
+        if (_needs.IsEnough)
         {
             Complete(this);
         }

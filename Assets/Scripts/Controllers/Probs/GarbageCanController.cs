@@ -137,20 +137,28 @@ class GarbageCanController : ProbController
 
     private IEnumerator Co_DeleteItem(Stacker stacker)
     {
-        const float coolTime = 0.1f;
+        const float betTime = 0.05f;
         const float lerpTime = 0.2f;
+
+        float accTime = 0f;
 
         while (!stacker.IsEmpty)
         {
-            GameObject gameObject = stacker.Pop();
+            accTime += Time.deltaTime;
 
-            if (gameObject != null)
+            if(accTime >= betTime)
             {
-                StartCoroutine(Util.Co_MoveParabolic(gameObject, _targetTransform, lerpTime));
-                Managers.Item.Destoy(gameObject, lerpTime);
+                accTime -= betTime;
+                GameObject gameObject = stacker.Pop();
+
+                if (gameObject != null)
+                {
+                    StartCoroutine(Util.Co_MoveParabolic(gameObject, _targetTransform, lerpTime));
+                    Managers.Item.Destoy(gameObject, lerpTime);
+                }
             }
 
-            yield return new WaitForSeconds(coolTime);
+            yield return null;
         }
 
         yield break;

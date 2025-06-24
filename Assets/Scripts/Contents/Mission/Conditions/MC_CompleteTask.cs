@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MissionCondition_CompleteTask : MissionCondition
+public class MC_CompleteTask : MissionCondition
 {
     [SerializeField] UpgradeTask _upgradeTask = null;
 

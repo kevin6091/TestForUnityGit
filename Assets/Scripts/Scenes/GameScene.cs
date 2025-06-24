@@ -143,10 +143,10 @@ public class GameScene : BaseScene
         #endregion
 
         #region Employee
-        for (int i = 0; i < 6; ++i)
-        {
-            Managers.Employee.GenerateEmployee();
-        }
+        //for (int i = 0; i < 6; ++i)
+        //{
+        //    Managers.Employee.GenerateEmployee();
+        //}
         #endregion
     }
 

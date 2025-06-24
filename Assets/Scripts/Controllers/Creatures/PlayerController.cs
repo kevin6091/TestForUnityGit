@@ -74,6 +74,17 @@ public class PlayerController : CreatureController
         Stacker.MaxSize = Stat.MaxStackSize;
     }
 
+    protected override void Update()
+    {
+        base.Update();
+        
+        if(!Agent.isOnNavMesh)
+        {
+            int a = 0;
+            a++;
+        }
+    }
+
     public void OnFootSound()
     {
         Managers.Sound.Play("SFX_Footstep");

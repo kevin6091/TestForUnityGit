@@ -16,6 +16,8 @@ public class Mission : MonoBehaviour
     List<GameObject> _targetObjects;
     [SerializeField]
     List<GameObject> _destroyObjects;
+    [SerializeField]
+    List<GameObject> _activeObjects;
 
     private List<MissionCondition> _conditions = new List<MissionCondition>();
 
@@ -60,6 +62,11 @@ public class Mission : MonoBehaviour
     {
         MissionCondition[] missionConditions = GetComponentsInChildren<MissionCondition>();
         _conditions = new List<MissionCondition>(missionConditions);
+
+        foreach (GameObject activeObject in _activeObjects)
+        {
+            activeObject.SetActive(false);
+        }
     }
 
     private void Start()
@@ -91,6 +98,11 @@ public class Mission : MonoBehaviour
         foreach (GameObject go in _targetObjects)
         {
             targets.Add(go.transform);
+        }
+
+        foreach (GameObject activeObject in _activeObjects)
+        {
+            activeObject.SetActive(true);
         }
 
         const float targetSize = 9.6f, lerpTime = 0.5f, restTime = 2f, returnTime = 0.5f;
@@ -133,12 +145,12 @@ public class Mission : MonoBehaviour
 
     private void OnComplete()
     {
-        foreach(GameObject destroyObject in _destroyObjects)
+        foreach (GameObject destroyObject in _destroyObjects)
         {
             GameObject.Destroy(destroyObject);
         }
 
-        if(Managers.PlayData.IsClearedMission(name))
+        if (Managers.PlayData.IsClearedMission(name))
         {
             return;
         }

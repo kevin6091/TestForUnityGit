@@ -101,6 +101,35 @@ public class ProbManager : BaseManager
 
     //  외부에서 selectorFunc 를 추가로 던지면 제약조건이된다. 
     //  ex) Table의 빈좌석이있는지 확인하는 함수를 던진다.
+
+    public ProbController GetNearestProb(List<Define.ProbType> types, Vector3 pos, Func<ProbController, bool> selectFunc = null)
+    {
+        List<ProbController> probsControllers = new List<ProbController>();
+
+        foreach(Define.ProbType type in types)
+        {
+            ProbController controller = GetNearestProb(type, pos, selectFunc);
+            if(controller)
+            {
+                probsControllers.Add(controller);
+            }
+        }
+
+        float minDist = Mathf.Infinity;
+        ProbController retController = null;
+        foreach(ProbController controller in probsControllers)
+        {
+            float curDist = (controller.transform.position - pos).magnitude;
+            if (minDist >= curDist)
+            {
+                minDist=  curDist;
+                retController = controller;
+            }
+        }
+
+        return retController;
+    }
+
     public ProbController GetNearestProb(Define.ProbType type, Vector3 pos, Func<ProbController, bool> selectFunc = null)
     {
         ProbController prob = null;

@@ -5,7 +5,8 @@ using UnityEngine;
 
 public class ObjectHolder : MonoBehaviour
 {
-    public Action LeavEvents;
+    public Action EnterEvents;
+    public Action LeaveEvents;
 
     private GameObject _holdObject = null;
     public GameObject HoldObject
@@ -14,8 +15,15 @@ public class ObjectHolder : MonoBehaviour
         set 
         {
             bool isLeave = false;
+            bool isEnter = false;
+
+            if(null != value)
+            {
+                isEnter = true;
+            }
             
-            if (null == value && _holdObject != null)
+            if (null == value && 
+                _holdObject != null)
             {
                 isLeave = true;
             }
@@ -29,7 +37,12 @@ public class ObjectHolder : MonoBehaviour
 
             if(isLeave)
             {
-                LeavEvents?.Invoke();
+                LeaveEvents?.Invoke();
+            }
+
+            if(isEnter)
+            {
+                EnterEvents?.Invoke();
             }
         }
     }

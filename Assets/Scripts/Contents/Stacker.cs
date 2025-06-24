@@ -326,6 +326,7 @@ public class Stacker : MonoBehaviour
         }
 
         PushNextStack(gameObject);
+
         pushEvent?.Invoke();
 
         if (IsFull)
@@ -413,7 +414,7 @@ public class Stacker : MonoBehaviour
         Quaternion preRoatation = Quaternion.identity;
         Quaternion curTargetRotation = Quaternion.identity;
 
-        float baseUnit = 30;
+        float baseUnit = 20;
 
         for (int i = 0; i < NumLine; ++i)
         {

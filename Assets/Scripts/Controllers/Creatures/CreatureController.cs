@@ -59,7 +59,7 @@ public abstract class CreatureController : MonoBehaviour
         LateInit();
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         StateMachine.Execute();
     }

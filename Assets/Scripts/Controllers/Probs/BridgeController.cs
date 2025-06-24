@@ -25,7 +25,7 @@ public class BridgeController : ProbController
 
     protected override void InitUpgradeTask(UpgradeTask upgradeTask)
     {
-        upgradeTask.Progress.MaxProgress = (float)_numNeeds + Mathf.Epsilon;
+        upgradeTask.Progress.MaxProgress = (float)_numNeeds - Mathf.Epsilon;
         upgradeTask.Progress.OnCompleteHandler += OnProgressComplete;
         upgradeTask.Progress.ProgressDecorator += ProgressDeco;
 
@@ -54,9 +54,11 @@ public class BridgeController : ProbController
         }
 
         int aquired = _numNeeds - UpgradeTaskNeeds.NumNeeds;
+
         if(aquired <= (int)Mathf.Floor(progress.CurProgress))
         {
             UpgradeTaskNeeds.AquireNeed();
+            progress.AddProgress(1);
 
             GameObject woodObject = player.Stacker.Pop();
             progress.StartCoroutine(Util.Co_MoveParabolic(woodObject, progress.transform, 0.1f));

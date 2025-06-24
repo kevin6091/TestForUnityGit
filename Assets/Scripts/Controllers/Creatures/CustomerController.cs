@@ -17,7 +17,7 @@ public class CustomerController : CreatureController
         set
         {
             _needs = value;
-            if(_UI_Needs != null)
+            if (_UI_Needs != null)
             {
                 _UI_Needs.SetUpNeeds(Needs);
             }
@@ -80,7 +80,7 @@ public class CustomerController : CreatureController
         Stat.RotateSpeed = 1000f;
 
         InteractCollider = transform.GetComponentInChildren<InteractCollider>();
-        _IKController.LinkStackerSocket(Stacker); 
+        _IKController.LinkStackerSocket(Stacker);
     }
 
     public override void LateInit()
@@ -92,13 +92,13 @@ public class CustomerController : CreatureController
 
     private void OnBite()
     {
-        if(_biteSound)
+        if (_biteSound)
         {
             Managers.Sound.SetVolume(Define.Sound.Effect, 0.2f);
             Managers.Sound.Play(_biteSound);
         }
 
-        if(_biteEffect &&
+        if (_biteEffect &&
             _biteEffectPivot)
         {
             _biteEffect.transform.position = _biteEffectPivot.transform.position;
@@ -113,7 +113,6 @@ public class CustomerController : CreatureController
         if (Needs.IsEnough)
         {
             SetActiveUINeeds(false);
-            StartCoroutine(Co_FindEmptyTable());
         }
     }
 
@@ -149,10 +148,11 @@ public class CustomerController : CreatureController
         GameObject dialogueBoxObject = Managers.Resource.Instantiate("UI/WorldSpace/UI_DialogueBox", transform);
         dialogueBoxObject.transform.localPosition = Vector3.zero;
 
-        while(true)
+        while (true)
         {
-            ProbController nearestProb = Managers.Prob.GetNearestProb(Define.ProbType.Table_2, transform.position, TableController.HasEmptySeat);
-            if(nearestProb != null)
+            List<Define.ProbType> types = new List<Define.ProbType> { Define.ProbType.Table_2, Define.ProbType.Table_3 };
+            ProbController nearestProb = Managers.Prob.GetNearestProb(types, transform.position, TableController.HasEmptySeat);
+            if (nearestProb != null)
             {
                 TableController table = nearestProb as TableController;
                 ObjectHolder emptySeat = table.GetEmptySeat();
@@ -160,7 +160,9 @@ public class CustomerController : CreatureController
                 {
                     Managers.Resource.Destroy(dialogueBoxObject, 0f);
 
-                    StartCoroutine(Co_EatSequence(table, emptySeat));
+                    Target.TargetObj = table.gameObject;
+                    Target.Range = 1f;
+
                     yield break;
                 }
             }
@@ -169,17 +171,13 @@ public class CustomerController : CreatureController
         }
     }
 
-    public IEnumerator Co_EatSequence(TableController table, ObjectHolder emptySeat)
+    public IEnumerator Co_WaitNeedsEnough()
     {
-        Target.TargetObj = emptySeat.gameObject;
-        Target.Range = 1f;
-        State = Define.State.Move;
+        SetActiveUINeeds(true);
 
-        emptySeat.HoldObject = gameObject;
-
-        while(true)
+        while (true)
         {
-            if(State != Define.State.Move)
+            if (Needs.IsEnough)
             {
                 break;
             }
@@ -187,36 +185,59 @@ public class CustomerController : CreatureController
             yield return null;
         }
 
-        Target.Range = 0f;
-        Stacker.TransferOtherStacker(table.Stacker, 0f);
+        StartCoroutine(Co_EatSequence());
+    }
 
-        State = Define.State.Eat;
-        float accTime = 0f;
+    public IEnumerator Co_EatSequence()
+    {
+        TableController table = Target.TargetObj.GetComponent<TableController>();
+        ObjectHolder emptySeat = table.GetEmptySeat();
+        State = Define.State.Move;
+
+        emptySeat.HoldObject = gameObject;
 
         while (true)
         {
-            accTime += Time.deltaTime;
-            if(accTime >= 3f)
+            if (State != Define.State.Move)
             {
-                accTime -= 3f;
+                break;
+            }
+
+            yield return null;
+        }
+
+        Target.Range = 0.5f;
+        Target.TargetObj = emptySeat.gameObject;
+        Stacker.TransferOtherStacker(table.Stacker, 0f);
+
+        State = Define.State.Eat;
+        float lastTime = Time.time;
+
+        while (true)
+        {
+            if (lastTime + 3f <= Time.time)
+            {
+                lastTime += 3f;
                 GameObject eatObject = table.Stacker.Pop();
-                if(eatObject != null)
+                if (eatObject != null)
                 {
                     Managers.Item.Destoy(eatObject);
                     table.AddMoney(30);
                 }
 
-                if(table.Stacker.IsEmpty)
+                if (table.Stacker.IsEmpty)
                 {
                     ProbController nearestStand = Managers.Prob.GetNearestProb(Define.ProbType.Stand, transform.position);
                     (nearestStand as StandController).WaitingLine.Enqueue(this);
                     Needs = new Needs(Define.ItemType.Apple, UnityEngine.Random.Range(3, 5));
+
                     emptySeat.HoldObject = null;
+
                     yield break;
                 }
             }
 
-            yield return null;
+            yield return new WaitForSeconds(0.5f);
         }
     }
 }

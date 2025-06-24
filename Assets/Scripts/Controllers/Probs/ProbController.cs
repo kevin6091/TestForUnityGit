@@ -1,3 +1,4 @@
+using Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -109,7 +110,7 @@ public abstract class ProbController : MonoBehaviour
             DestroyUpgardeTask();
             return;
         }
-        
+
         if (_upgradeLevel == upgradeLevel + 1)
         {
             CreateUpgradeTask();
@@ -139,7 +140,7 @@ public abstract class ProbController : MonoBehaviour
     {
         UpgradeTask upgradeTask = GetComponentInChildren<UpgradeTask>();
 
-        if(upgradeTask == null)
+        if (upgradeTask == null)
         {
             GameObject upgradeTaskObj = Managers.Resource.Instantiate("UpgradeTask");
             upgradeTask = upgradeTaskObj.GetComponent<UpgradeTask>();
@@ -148,7 +149,7 @@ public abstract class ProbController : MonoBehaviour
 
         //  부모객체가 비활성화되면 함께 비활성화 되므로 대신 활성화되어야할 부모, 컨테이너 역할
         GameObject root = GameObject.Find("@UpgradeTask");
-        if(root == null)
+        if (root == null)
         {
             root = new GameObject { name = "@UpgradeTask" };
         }
@@ -197,32 +198,43 @@ public abstract class ProbController : MonoBehaviour
 
     private IEnumerator Co_DelayedBuild(float time)
     {
+        Obstacle.carving = false;
         yield return new WaitForSeconds(time);
 
+        Obstacle.carving = true;
         Managers.Prob.Register(this, ProbType);
     }
 
     protected virtual bool ProgressDeco(Progress progress)
     {
         int curMoney = Managers.PlayData.ResourceData.Money;
-        int curProgress = (int)Mathf.Ceil(progress.ProgressPerSec * Time.deltaTime * progress.MaxProgress);
+        float totalProgressTime = 1f;
+        float progressPerSec = progress.MaxProgress / totalProgressTime;
+        int curProgress = Mathf.CeilToInt(progressPerSec * Time.deltaTime);
 
         if (curMoney < curProgress)
         {
+            curProgress = curMoney;
+        }
+
+        if (curProgress == 0)
+        {
             return false;
         }
+
+        progress.AddProgress(curProgress);
 
         GameScene scene = Managers.Scene.CurrentScene as GameScene;
 
         Item money = Managers.Item.Create(Define.ItemType.Money);
         money.transform.position = scene.GamePlayer.transform.position;
 
-        progress.StartCoroutine(Util.Co_MoveParabolic(money.gameObject, progress.transform, 0.1f));
-        Managers.Item.Destoy(money.gameObject, 0.1f);
+        progress.StartCoroutine(Util.Co_MoveParabolic(money.gameObject, progress.transform, 0.2f));
+        Managers.Item.Destoy(money.gameObject, 0.2f);
 
         Managers.PlayData.ResourceData.Money -= curProgress;
         Managers.Event.TriggerEvent(Define.Events.MoneyChanged);
 
         return true;
-    }   
+    }
 }

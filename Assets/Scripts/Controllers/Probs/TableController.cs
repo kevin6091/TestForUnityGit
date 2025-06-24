@@ -26,7 +26,7 @@ public class TableController : ProbController, ITipBox
         ObjectHolder[] holders = transform.GetComponentsInChildren<ObjectHolder>();
         foreach (ObjectHolder holder in holders)
         {
-            holder.LeavEvents += OnLeaveCustomer;
+            holder.LeaveEvents += OnLeaveCustomer;
             _holders.Add(holder);
         }
 

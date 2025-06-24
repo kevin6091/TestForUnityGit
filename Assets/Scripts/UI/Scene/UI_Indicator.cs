@@ -10,7 +10,7 @@ public class UI_Indicator : UI_Base
         ArrowIcon,
     }
 
-    public float HideRange { get; set; } = 80f;
+    public float HideRange { get; set; } = 500f;
     public GameObject Target { get; set; } = null;
     bool _isHide = false;
     public bool IsHide

@@ -19,16 +19,23 @@ public class Stand_DT_PackageControllder : ProbController
     [field : SerializeField] Work Work_GetPackage { get; set; } = null;
     #endregion
 
-    public override void Init()
+    protected override void Awake()
     {
-        base.Init();
+        base.Awake();
 
         Holder = GetComponentInChildren<ObjectHolder>();
         Stacker = transform.Find("Stacker").GetComponent<Stacker>();
         Stacker_Package = transform.Find("Stacker_Package").GetComponent<Stacker>();
         PackageMaker = transform.Find("PackageMaker").gameObject;
 
-        ProbType = Define.ProbType.Stand;
+        ProbType = Define.ProbType.Stand_DT_Package;
+
+        //  StateMachine.RegisterState<StateIdleStand_DT>(Define.State.Idle, this);
+    }
+
+    public override void Init()
+    {
+        base.Init();
 
         InstantiateBasket();
 

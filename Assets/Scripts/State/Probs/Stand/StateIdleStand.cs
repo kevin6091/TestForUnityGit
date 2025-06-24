@@ -1,4 +1,6 @@
+using NUnit.Framework;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class StateIdleStand : StateStand
@@ -34,7 +36,6 @@ public class StateIdleStand : StateStand
         FindTopCustomer();
 
         RotateHoldObject();
-
     }
 
     public override void Exit()
@@ -62,7 +63,6 @@ public class StateIdleStand : StateStand
         TopCustomer.Events[CreatureController.EventType.NeedsEnough] -= OnTopCustomerNeedsEnough;
         TopCustomer.Events[CreatureController.EventType.NeedsEnough] += OnTopCustomerNeedsEnough;
 
-        TopCustomer.SetActiveUINeeds(true);
         Context.StartCoroutine(Co_TransferToCustomer());
     }
 
@@ -100,6 +100,10 @@ public class StateIdleStand : StateStand
 
     private IEnumerator Co_TransferToCustomer()
     {
+        yield return Context.StartCoroutine(TopCustomer.Co_FindEmptyTable());
+
+        Context.StartCoroutine(TopCustomer.Co_WaitNeedsEnough());
+
         float accTime = 0f;
         const float coolTime = 0.5f;
 

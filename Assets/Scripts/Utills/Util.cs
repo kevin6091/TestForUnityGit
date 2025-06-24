@@ -77,6 +77,45 @@ public class Util
         }
     }
 
+    public static IEnumerator Co_LerpLocalPosSin(GameObject gameObject, Vector3 startPos, Vector3 topPos, Vector3 targetPos, float lerpTime, bool isLoop = false)
+    {
+        float accTime = 0f;
+        float lerpTimeInv = 1f / lerpTime;
+        
+        while(true)
+        {
+            accTime += Time.deltaTime;
+            float ratio = Mathf.Min(accTime * lerpTimeInv, 1f);
+
+            float sinValue = Mathf.Sin(ratio * 180f * Mathf.Deg2Rad);
+            Vector3 curPos = startPos;
+            if (ratio < 0.5f)
+            {
+                curPos = Vector3.Lerp(startPos, topPos, sinValue);
+            }
+            else
+            {
+                curPos = Vector3.Lerp(targetPos, topPos, sinValue);
+            }
+
+            gameObject.transform.localPosition = curPos;
+
+            if(ratio >= 1f - Mathf.Epsilon)
+            {
+                if(isLoop)
+                {
+                    accTime -= lerpTime;
+                }
+                else
+                {
+                    yield break;
+                }
+            }
+
+            yield return null;
+        }
+    }
+
     public static IEnumerator Co_MoveParabolic(GameObject gameObject, Transform targetTransform, float lerpTime)
     // 이후 범용 함수가 있다면 그것으로 교체
     {
@@ -156,31 +195,39 @@ public class Util
     }
 
     //  Sin 그래프를 따라 시작 크기 => 최대 크기 => 목표 크기 순으로 적용
-    public static IEnumerator Co_LerpLocalScaleSin(GameObject gameObject, Vector3 startScale, Vector3 maxScale, Vector3 targetScale, float time)
+    public static IEnumerator Co_LerpLocalScaleSin(GameObject gameObject, Vector3 startScale, Vector3 topScale, Vector3 targetScale, float lerpTime, bool isLoop = false)
     {
         float accTime = 0f;
+        float lerpTimeInv = 1f / lerpTime;
 
         while (true)
         {
             accTime += Time.deltaTime;
-            float ratio = Mathf.Min(accTime / time, 1f);
+            float ratio = Mathf.Min(accTime * lerpTimeInv, 1f);
 
             float sinValue = Mathf.Sin(ratio * 180f * Mathf.Deg2Rad);
             Vector3 curScale = Vector3.zero;
             if (ratio < 0.5f)
             {
-                curScale = Vector3.Lerp(startScale, maxScale, sinValue);
+                curScale = Vector3.Lerp(startScale, topScale, sinValue);
             }
             else
             {
-                curScale = Vector3.Lerp(targetScale, maxScale, sinValue);
+                curScale = Vector3.Lerp(targetScale, topScale, sinValue);
             }
 
             gameObject.transform.localScale = curScale;
 
             if (ratio >= 1f - Mathf.Epsilon)
             {
-                yield break;
+                if (isLoop)
+                {
+                    accTime -= lerpTime;
+                }
+                else
+                {
+                    yield break;
+                }
             }
 
             yield return null;

@@ -15,18 +15,25 @@ public class Stand_DTController : ProbController // Todo : ITipBox
     [field: SerializeField] Work Work_Counter_DT { get; set; } = null;
     #endregion
 
-    public override void Init()
+    protected override void Awake()
     {
-        base.Init();
+        base.Awake();
+
 
         Holder = GetComponentInChildren<ObjectHolder>();
         Stacker = GetComponentInChildren<Stacker>();
         WaitingLine = GetComponentInChildren<WaitingLing_Stand_DT>();
         //TipBox = GetComponentInChildren<TipBox>();
 
-        StateMachine.RegisterState<StateIdleStand_DT>(Define.State.Idle, this);
+        ProbType = Define.ProbType.Stand_DT;
 
-        ProbType = Define.ProbType.Stand;
+        StateMachine.RegisterState<StateIdleStand_DT>(Define.State.Idle, this);
+    }
+
+    public override void Init()
+    {
+        base.Init();
+
         State = Define.State.Idle;
 
         #region Section Work Init

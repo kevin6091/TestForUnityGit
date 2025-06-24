@@ -39,10 +39,8 @@ public class StateIdlePlayer : StatePlayer, IKeyHandler
         return;
     }
 
-    private IEnumerator Co_RandAnimLoop(float waitTime = 0f)
+    private IEnumerator Co_RandAnimLoop()
     {
-        yield return new WaitForSeconds(Mathf.Max(waitTime - 0.4f, 0f));
-
         int rand = UnityEngine.Random.Range(1, 7);
         string animTag = $"IDLE_{rand}";
 
@@ -54,16 +52,16 @@ public class StateIdlePlayer : StatePlayer, IKeyHandler
             yield return null;
         }
 
-        AnimatorClipInfo[] clipInfo = Context.Anim.GetCurrentAnimatorClipInfo(0);
-        if (clipInfo.Length > 0)
+        while(true)
         {
-            _animLoopCoroutine = Context.StartCoroutine(Co_RandAnimLoop(clipInfo[0].clip.length));
-        }
-        else
-        {
-            Debug.LogWarning("No AnimatorClipInfo found on layer 0.");
-            _animLoopCoroutine = Context.StartCoroutine(Co_RandAnimLoop(1.0f)); // fallback duration
-        }
+            AnimatorStateInfo info = Context.Anim.GetCurrentAnimatorStateInfo(0);
+            if (info.normalizedTime >= 1f)
+            {
+                _animLoopCoroutine = Context.StartCoroutine(Co_RandAnimLoop());
+                yield break;
+            }
 
+            yield return null;
+        }
     }
 }

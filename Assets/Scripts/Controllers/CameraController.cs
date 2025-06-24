@@ -13,6 +13,7 @@ public class CameraController : MonoBehaviour
     public Define.CameraMode Mode { get { return _mode; } }
 
     Coroutine _focusHandle = null;
+    Coroutine _deltaHandle = null;
 
     Camera _camera;
     Coroutine _coInterpolateFov;
@@ -148,6 +149,20 @@ public class CameraController : MonoBehaviour
             }
 
             yield return null;
+        }
+    }
+
+    private IEnumerator Co_LerpDelta(Vector3 targetDelta, float time)
+    {
+        float timeInv = 1f / time;
+        float accTime = 0f;
+
+        Vector3 startDelta = _delta;
+
+        while(true)
+        {
+            accTime += Time.deltaTime;
+
         }
     }
 }
