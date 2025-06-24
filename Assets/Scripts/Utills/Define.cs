@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -159,6 +160,12 @@ namespace Define
         UpgradeInfra,
         BuildBridge,
         NavMeshChanged,
+        END,
+    }
+
+    public enum WorldEvents
+    {
+        DT,
         END,
     }
 }

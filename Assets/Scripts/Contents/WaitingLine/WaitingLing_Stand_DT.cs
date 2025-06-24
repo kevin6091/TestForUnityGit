@@ -32,12 +32,15 @@ public class WaitingLing_Stand_DT : MonoBehaviour
         }
 
         // AddWorldEvent
-        (Managers.Scene.CurrentScene as GameScene).WorldEvents -= EnqueueLine;
-        (Managers.Scene.CurrentScene as GameScene).WorldEvents += EnqueueLine;
+        (Managers.Scene.CurrentScene as GameScene).WorldEventsAction -= EnqueueLine;
+        (Managers.Scene.CurrentScene as GameScene).WorldEventsAction += EnqueueLine;
     }
     
-    public void EnqueueLine()
+    public void EnqueueLine(Define.WorldEvents worldEvents)
     {
+        if (worldEvents != Define.WorldEvents.DT)
+            return;
+
         VehicleController vehicle = Prepares.Dequeue(); // 실제 Line에 넣어야하기 때문에 대기 큐에서 뺀다
         vehicle.gameObject.SetActive(true); // 대기 큐에서 뺐으니 Active켜준다.
         Line.Enqueue(vehicle); // 실제 Line에 넣는다.

@@ -1,3 +1,4 @@
+using Define;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -37,7 +38,9 @@ public class GameScene : BaseScene
         }
     }
 
-    public Action WorldEvents { get; set; } = null;
+    public Action<Define.WorldEvents> WorldEventsAction { get; set; } = null;
+
+    [SerializeField] public List<(Define.WorldEvents, int)> WorldEventsList { get; set; }
 
     protected override void Init()
     {
@@ -185,20 +188,17 @@ public class GameScene : BaseScene
 
     private void Update() // Test Update
     {
+#if DEBUG
         if (Input.GetMouseButtonDown(1))
         {
-            WorldEvents.Invoke();
-        }
-
-        if (Input.GetKeyDown(KeyCode.K))
-        {
-
+            WorldEventsAction.Invoke(Define.WorldEvents.DT);
         }
 
         if (Input.GetKeyDown(KeyCode.R))
         {
             Managers.UI.ShowPopupUI<UI_Popup_UpgradeEmployee>();
         }
+#endif
     }
 
     private void OnUpgrade(Define.UpgradeType type, int level)
@@ -209,5 +209,29 @@ public class GameScene : BaseScene
                 Managers.Employee.GenerateEmployee();
                 break;
         }
+    }
+    
+    struct TEST
+    {
+        int i;
+        string s;
+        char c;
+    }
+
+    private IEnumerator Co_WorldEvents()
+    {
+        yield return null;
+
+        float accTime = 0.0f;
+        accTime += Time.deltaTime;
+
+        foreach((Define.WorldEvents worldEvent, int time) in WorldEventsList)
+        {
+            //if(accTime % time)
+        }
+
+        List<TEST> list = new List<TEST>();
+
+        
     }
 }
