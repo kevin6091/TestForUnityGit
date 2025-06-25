@@ -38,10 +38,6 @@ public class GameScene : BaseScene
         }
     }
 
-    public Action<Define.WorldEvents> WorldEventsAction { get; set; } = null;
-
-    [SerializeField] public List<(Define.WorldEvents, int)> WorldEventsList { get; set; }
-
     protected override void Init()
     {
         base.Init();
@@ -146,10 +142,10 @@ public class GameScene : BaseScene
         #endregion
 
         #region Employee
-        for (int i = 0; i < 6; ++i)
-        {
-            Managers.Employee.GenerateEmployee();
-        }
+        //for (int i = 0; i < 6; ++i)
+        //{
+        //    Managers.Employee.GenerateEmployee();
+        //}
         #endregion
     }
 
@@ -191,7 +187,6 @@ public class GameScene : BaseScene
 #if DEBUG
         if (Input.GetMouseButtonDown(1))
         {
-            WorldEventsAction.Invoke(Define.WorldEvents.DT);
         }
 
         if (Input.GetKeyDown(KeyCode.R))
@@ -209,29 +204,5 @@ public class GameScene : BaseScene
                 Managers.Employee.GenerateEmployee();
                 break;
         }
-    }
-    
-    struct TEST
-    {
-        int i;
-        string s;
-        char c;
-    }
-
-    private IEnumerator Co_WorldEvents()
-    {
-        yield return null;
-
-        float accTime = 0.0f;
-        accTime += Time.deltaTime;
-
-        foreach((Define.WorldEvents worldEvent, int time) in WorldEventsList)
-        {
-            //if(accTime % time)
-        }
-
-        List<TEST> list = new List<TEST>();
-
-        
     }
 }

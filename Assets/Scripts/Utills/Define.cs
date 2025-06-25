@@ -160,12 +160,7 @@ namespace Define
         UpgradeInfra,
         BuildBridge,
         NavMeshChanged,
-        END,
-    }
-
-    public enum WorldEvents
-    {
-        DT,
+        DTVehicleSpawn,
         END,
     }
 }
