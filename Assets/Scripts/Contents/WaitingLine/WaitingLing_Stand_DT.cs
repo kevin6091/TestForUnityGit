@@ -31,9 +31,7 @@ public class WaitingLing_Stand_DT : MonoBehaviour
             Prepares.Enqueue(vehicleObject.GetComponent<VehicleController>());
         }
 
-        // AddWorldEvent
-        (Managers.Scene.CurrentScene as GameScene).WorldEvents -= EnqueueLine;
-        (Managers.Scene.CurrentScene as GameScene).WorldEvents += EnqueueLine;
+        Managers.Event.Subscribe(Define.Events.DTVehicleSpawn, EnqueueLine);
     }
     
     public void EnqueueLine()

@@ -1,3 +1,4 @@
+using Define;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -36,8 +37,6 @@ public class GameScene : BaseScene
             return _sceneUI;
         }
     }
-
-    public Action WorldEvents { get; set; } = null;
 
     protected override void Init()
     {
@@ -143,10 +142,10 @@ public class GameScene : BaseScene
         #endregion
 
         #region Employee
-        for (int i = 0; i < 0; ++i)
-        {
-            Managers.Employee.GenerateEmployee();
-        }
+        //for (int i = 0; i < 6; ++i)
+        //{
+        //    Managers.Employee.GenerateEmployee();
+        //}
         #endregion
     }
 
@@ -185,20 +184,16 @@ public class GameScene : BaseScene
 
     private void Update() // Test Update
     {
+#if DEBUG
         if (Input.GetMouseButtonDown(1))
         {
-            WorldEvents.Invoke();
-        }
-
-        if (Input.GetKeyDown(KeyCode.K))
-        {
-
         }
 
         if (Input.GetKeyDown(KeyCode.R))
         {
             Managers.UI.ShowPopupUI<UI_Popup_UpgradeEmployee>();
         }
+#endif
     }
 
     private void OnUpgrade(Define.UpgradeType type, int level)

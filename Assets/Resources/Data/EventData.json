@@ -4,6 +4,11 @@
       "sceneName": "Game",
       "coolTime": "60000f",
       "eventName": "CustomerUsePhone"
+    },
+    {
+      "sceneName": "Game",
+      "coolTime": "20f",
+      "eventName": "DTVehicleSpawn"
     }
   ]
 }
