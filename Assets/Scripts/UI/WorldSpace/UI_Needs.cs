@@ -1,13 +1,14 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class UI_Needs : UI_World
 {
-    enum Texts
+    enum TMPs
     {
         NumberText,
     }
@@ -38,7 +39,7 @@ public class UI_Needs : UI_World
 
     public override void Init()
     {       
-        Bind<Text>(typeof(Texts));
+        Bind<TextMeshProUGUI>(typeof(TMPs));
         Bind<Image>(typeof(Images));
 
         Image itemIcon = GetImage((int)Images.ItemIcon);
@@ -51,7 +52,7 @@ public class UI_Needs : UI_World
         transform.position = parent.position + Vector3.up * 2f;
         Billboard();
 
-        Text numberText = GetText((int)Texts.NumberText);
+        TextMeshProUGUI numberText = GetTMP((int)TMPs.NumberText);
         numberText.text = $"{_needs.NumNeeds}";
     }
 

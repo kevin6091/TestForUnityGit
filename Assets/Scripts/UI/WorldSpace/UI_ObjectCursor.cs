@@ -39,6 +39,7 @@ public class UI_ObjectCursor : UI_World
 
     private void Update()
     {
-        Billboard();
+        //  Billboard();
+        BilldboardY();
     }
 }

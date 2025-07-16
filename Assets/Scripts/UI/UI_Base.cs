@@ -75,7 +75,7 @@ public abstract class UI_Base : MonoBehaviour
 		}
 	}
 
-    protected IEnumerator Co_FadeoutImage(int imageIdx, float time)
+    protected IEnumerator Co_FadeoutImage(int imageIdx, float time, float targetAlpha = 0f)
     {
         float timeInv = 1f / time;
         float accTime = 0f;
@@ -87,6 +87,7 @@ public abstract class UI_Base : MonoBehaviour
         }
 
         Color startColor = image.color;
+        float startAlpha = startColor.a;
 
         while (true)
         {
@@ -95,8 +96,7 @@ public abstract class UI_Base : MonoBehaviour
             float ratio = Mathf.Min(accTime * timeInv, 1f);
 
             Color curColor = startColor;
-            curColor.a = (ratio - 1f) * -1f;
-
+			curColor.a = Mathf.Lerp(startAlpha, targetAlpha, ratio);
             image.color = curColor;
 
             if (ratio >= 1f)
@@ -108,7 +108,7 @@ public abstract class UI_Base : MonoBehaviour
         }
     }
 
-    protected IEnumerator Co_FadeinImage(int imageIdx, float time)
+    protected IEnumerator Co_FadeinImage(int imageIdx, float time, float targetAlpha = 1f)
 	{
 		float timeInv = 1f / time;
 		float accTime = 0f;
@@ -119,7 +119,8 @@ public abstract class UI_Base : MonoBehaviour
 			yield break;
 		}
 
-		Color startColor = image.color;		
+		Color startColor = image.color;
+		float startAlpha = startColor.a;
 
 		while(true)
 		{
@@ -128,8 +129,7 @@ public abstract class UI_Base : MonoBehaviour
 			float ratio = Mathf.Min(accTime * timeInv, 1f);
 
 			Color curColor = startColor;
-			curColor.a = ratio;
-
+			curColor.a = Mathf.Lerp(startAlpha, targetAlpha, ratio);
 			image.color = curColor;
 
 			if(ratio >= 1f)

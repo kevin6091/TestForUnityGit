@@ -4,8 +4,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Unity.AI.Navigation;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem.Android;
 using UnityEngine.UIElements;
 
 public abstract class ProbController : MonoBehaviour
@@ -97,6 +99,15 @@ public abstract class ProbController : MonoBehaviour
 
         Obstacle.size = combinedBounds.size;
         Obstacle.center = combinedBounds.center;
+
+        //List<NavMeshAgent> employeeAgents = Managers.Employee.GetAgents();
+        //GameScene scene = Managers.Scene.CurrentScene as GameScene;
+        //PlayerController player = scene.GamePlayer;
+        //NavMeshAgent playerAgent = player.GetComponent<NavMeshAgent>();
+
+        //List<NavMeshAgent> allAgents = new List<NavMeshAgent>();
+        //allAgents.AddRange(employeeAgents);
+        //allAgents.Add(playerAgent);
 
         Obstacle.carving  = true;
     }

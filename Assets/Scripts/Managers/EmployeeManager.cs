@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class EmployeeManager : BaseManager
 {
@@ -43,5 +44,17 @@ public class EmployeeManager : BaseManager
         Managers.Character.AddCharacter(gameObject, _characterIndex++);
 
         return gameObject.GetOrAddComponent<EmployeeController>();
+    }
+
+    public List<NavMeshAgent> GetAgents()
+    {
+        EmployeeController[] employees = Employees.ToArray(); 
+        List<NavMeshAgent> agents = new List<NavMeshAgent>();   
+        foreach( EmployeeController employee in employees )
+        {
+            agents.Add(employee.GetComponent<NavMeshAgent>());
+        }
+
+        return agents;
     }
 }

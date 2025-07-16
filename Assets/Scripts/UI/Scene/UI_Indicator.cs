@@ -10,10 +10,13 @@ public class UI_Indicator : UI_Base
         ArrowIcon,
     }
 
-    public float HideRange { get; set; } = 500f;
+    [SerializeField]
+    float _maxAlpha = 0.75f;
+
+    public float HideRange { get; set; } = 4f;
     public GameObject Target { get; set; } = null;
     bool _isHide = false;
-    public bool IsHide
+    public bool isHide
     {
         get { return _isHide; }
         set
@@ -27,7 +30,7 @@ public class UI_Indicator : UI_Base
                 }
                 else
                 {
-                    StartCoroutine(Co_FadeinImage((int)Images.ArrowIcon, 0.2f));
+                    StartCoroutine(Co_FadeinImage((int)Images.ArrowIcon, 0.2f, _maxAlpha));
                 }
             }
         }
@@ -43,6 +46,7 @@ public class UI_Indicator : UI_Base
         set
         {
             Image image = GetImage((int)Images.ArrowIcon);
+            value.a = image.color.a;
             image.color = value;
         }
     }
@@ -55,7 +59,12 @@ public class UI_Indicator : UI_Base
 
     public override void Init()
     {
+        Image arrowIcon = GetImage((int)Images.ArrowIcon);
+        Color color = arrowIcon.color;
+        color.a = _maxAlpha;
+        arrowIcon.color = color;
 
+        isHide = false;
     }
 
     private void Update()
@@ -92,13 +101,15 @@ public class UI_Indicator : UI_Base
         Vector3 dirToTarget = (targetScreenPos - startScreenPos);
         Vector3 originLook = Vector3.left;
 
-        if (dirToTarget.magnitude < HideRange)
+        float worldDist = (startPos - targetPos).magnitude;
+
+        if (worldDist < HideRange)
         {
-            IsHide = true;
+            isHide = true;
         }
         else
         {
-            IsHide = false;
+            isHide = false;
         }
 
         dirToTarget = dirToTarget.normalized;
